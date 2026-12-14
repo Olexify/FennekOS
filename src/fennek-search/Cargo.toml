@@ -7,7 +7,7 @@ description = "Fennek OS instant file search, one per user"
 
 # Built in the image from Fedora's packaged crates (offline, see build.sh); no crates.io downloads.
 [dependencies]
-zbus = "5"
+zbus = ">=5, <7"          # Fedora 44 moved to 6; the API used here is the same
 
 [target.'cfg(target_os = "linux")'.dependencies]
 inotify = "0.11"
