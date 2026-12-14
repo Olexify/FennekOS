@@ -1164,3 +1164,51 @@ msgstr "Багато комп'ютерів не зможуть відкрити 
 
 msgid "With ZipCrypto, use only English letters, digits and common symbols in the password, or other computers won't accept it."
 msgstr "Для ZipCrypto використовуйте в паролі лише англійські літери, цифри та звичайні символи, інакше інші комп'ютери його не приймуть."
+
+msgid "Blocking an app's internet isn't available on this computer yet. Nothing was changed."
+msgstr "Блокування доступу програм до Інтернету на цьому комп'ютері ще недоступне. Нічого не змінено."
+
+msgid "%1: internet blocked."
+msgstr "%1: доступ до Інтернету заблоковано."
+
+msgid "%1: internet allowed."
+msgstr "%1: доступ до Інтернету дозволено."
+
+msgid "Backup didn't finish"
+msgstr "Резервне копіювання не завершилося"
+
+msgid "Your last backup is old"
+msgstr "Ваша остання резервна копія застаріла"
+
+msgid "It's from %1. Connect %2 to back up."
+msgstr "Вона від %1. Під'єднайте %2, щоб створити резервну копію."
+
+msgid "the backup drive"
+msgstr "диск для резервних копій"
+
+msgid "One step left for your NVIDIA card"
+msgstr "Залишився один крок для вашої відеокарти NVIDIA"
+
+msgid "Restart to finish your NVIDIA setup"
+msgstr "Перезавантажте комп'ютер, щоб завершити налаштування NVIDIA"
+
+msgid "A blue screen asks you to confirm the driver's key: Enroll MOK, Continue, Yes, then the password fennek."
+msgstr "На синьому екрані потрібно підтвердити ключ драйвера: «Enroll MOK», «Continue», «Yes», а потім ввести пароль fennek."
+
+msgid "This computer has an NVIDIA graphics card"
+msgstr "На цьому комп'ютері встановлено відеокарту NVIDIA"
+
+msgid "The NVIDIA edition of Fennek OS brings NVIDIA's own driver: full speed for games and video apps."
+msgstr "Версія Fennek OS для NVIDIA містить власний драйвер NVIDIA: повна швидкість для ігор і відеопрограм."
+
+msgid "Show me"
+msgstr "Показати"
+
+msgid "%1 was installed"
+msgstr "%1 встановлено"
+
+msgid "It can reach: %1"
+msgstr "Має доступ до: %1"
+
+msgid "Review"
+msgstr "Перевірити"

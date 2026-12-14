@@ -16,6 +16,15 @@ import hashlib, json, os, re, shutil, subprocess, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+
+def tr(msg, *args):
+    """Text in the user's language from Fennek's catalog (domain fennek); %1, %2 are filled in. English if there's none."""
+    import gettext
+    s = gettext.translation("fennek", fallback=True).gettext(msg)
+    for i, a in enumerate(args, 1):
+        s = s.replace(f"%{i}", str(a))
+    return s
+
 RULES = Path("/etc/opensnitchd/rules")
 PREFIX = "fennek-block-"
 OFFLINE = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "fennek" / "offline-exes"
@@ -24,7 +33,7 @@ GUI = bool(os.environ.get("WAYLAND_DISPLAY") or os.environ.get("DISPLAY"))
 
 def tell(text):
     if GUI and sys.stdout is not None and not sys.stdout.isatty():
-        subprocess.run(["notify-send", "-a", "Fennek Firewall", "Firewall", text], check=False)
+        subprocess.run(["notify-send", "-a", "Fennek Firewall", tr("Firewall"), text], check=False)
     print(text)
 
 
@@ -256,14 +265,14 @@ def main(argv):
         sys.exit(__doc__)
     cmd, prog = argv[0], resolve(argv[1])
     if cmd == "block" and not engine_installed():
-        tell("Blocking an app's internet isn't available on this computer yet. Nothing was changed.")
+        tell(tr("Blocking an app's internet isn't available on this computer yet. Nothing was changed."))
         return 1
     if is_exe(prog):
         set_offline(prog, cmd == "block")                 # sandboxed runs: no network at all
     root = [os.path.realpath(sys.argv[0]), "--root", cmd, prog]
     rc = subprocess.run(root if os.geteuid() == 0 else ["pkexec", *root]).returncode
     if rc == 0:
-        tell(f"{Path(prog).name}: internet {'blocked' if cmd == 'block' else 'allowed'}.")
+        tell(tr("%1: internet blocked." if cmd == "block" else "%1: internet allowed.", Path(prog).name))
     return rc
 
 

@@ -16,6 +16,15 @@ import json, os, re, shutil, socket, subprocess, sys, time
 from datetime import datetime, timedelta
 from pathlib import Path
 
+
+def tr(msg, *args):
+    """Text in the user's language from Fennek's catalog (domain fennek); %1, %2 are filled in. English if there's none."""
+    import gettext
+    s = gettext.translation("fennek", fallback=True).gettext(msg)
+    for i, a in enumerate(args, 1):
+        s = s.replace(f"%{i}", str(a))
+    return s
+
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "fennek" / "backup.json"
 FOLDERS = ("DOCUMENTS", "PICTURES", "MUSIC", "VIDEOS", "DESKTOP")
 KEEP_DAYS = 365
@@ -107,10 +116,16 @@ def warn(cfg, result, now=None):
     seen = cfg.setdefault("noticed", {})
     if result.startswith(("Backup incomplete", "Backup stopped", "This isn't your")) and notice_due(seen, "failed", now, 86400):
         seen["failed"] = now
-        notify("Backup didn't finish", result)
+        notify(tr("Backup didn't finish"), result)
     elif cfg.get("last") and now - cfg["last"] > 14 * 86400 and notice_due(seen, "old", now, 7 * 86400):
         seen["old"] = now
-        notify("Your last backup is old", f"It's from {datetime.fromtimestamp(cfg['last']):%d %B}. Connect {cfg.get('label', 'the backup drive')} to back up.")
+        try:
+            import locale
+            locale.setlocale(locale.LC_TIME, "")  # month name in the user's language
+        except locale.Error:
+            pass
+        notify(tr("Your last backup is old"), tr("It's from %1. Connect %2 to back up.",
+                                                  f"{datetime.fromtimestamp(cfg['last']):%d %B}", cfg.get('label') or tr("the backup drive")))
     else:
         return
     save(cfg)

@@ -17,6 +17,15 @@ fennek-run-exe's sandbox choices and the no-internet list).
 import configparser, html, json, os, re, subprocess, sys
 from pathlib import Path
 
+
+def tr(msg, *args):
+    """Text in the user's language from Fennek's catalog (domain fennek); %1, %2 are filled in. English if there's none."""
+    import gettext
+    s = gettext.translation("fennek", fallback=True).gettext(msg)
+    for i, a in enumerate(args, 1):
+        s = s.replace(f"%{i}", str(a))
+    return s
+
 CFG = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "fennek"
 APP_ID = re.compile(r"^[A-Za-z0-9_.-]{3,255}$")
 DIGEST = re.compile(r"^[0-9a-f]{64}$")
@@ -241,9 +250,9 @@ def notice_new_apps():
     write("known-apps", sorted({a["id"] for a in found} | set(known or [])))
     for a in found:
         if fresh and a["id"] in fresh:
-            subprocess.Popen(["sh", "-c", 'r=$(notify-send -a "App permissions" -i "$1" --action=review=Review --wait "$2" "$3"); '
+            subprocess.Popen(["sh", "-c", 'r=$(notify-send -a "App permissions" -i "$1" --action=review="$4" --wait "$2" "$3"); '
                               '[ "$r" = review ] && exec fennek-app settings permissions', "sh",
-                              a["id"], html.escape(a["name"]) + " was installed", "It can reach: " + html.escape(summary_text(a["perms"]))],
+                              a["id"], tr("%1 was installed", html.escape(a["name"])), tr("It can reach: %1", html.escape(summary_text(a["perms"]))), tr("Review")],
                              start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 

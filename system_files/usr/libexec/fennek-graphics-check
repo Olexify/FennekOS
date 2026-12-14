@@ -8,6 +8,15 @@ secure_boot: off | ok (the driver's signing key is trusted) | needs-key | pendin
 """
 import glob, json, os, re, subprocess, sys
 
+
+def tr(msg, *args):
+    """Text in the user's language from Fennek's catalog (domain fennek); %1, %2 are filled in. English if there's none."""
+    import gettext
+    s = gettext.translation("fennek", fallback=True).gettext(msg)
+    for i, a in enumerate(args, 1):
+        s = s.replace(f"%{i}", str(a))
+    return s
+
 EDITION = "/usr/share/fennek/edition"
 KEY = "/etc/pki/akmods/certs/akmods-ublue.der"
 PCI = "/sys/bus/pci/devices"
@@ -67,21 +76,21 @@ def at_sign_in():
         return
     if edition() == "nvidia":
         state = secure_boot()
-        if state == "needs-key" and notify("One step left for your NVIDIA card",
-                                           "Secure Boot is on, so this computer first has to trust the NVIDIA driver's "
-                                           "signature. It takes a minute and one restart.", "Set it up"):
+        if state == "needs-key" and notify(tr("One step left for your NVIDIA card"),
+                                           tr("Secure Boot is on, so this computer first has to trust the NVIDIA driver's "
+                                              "signature. It takes a minute and one restart."), tr("Set it up")):
             os.execv("/usr/libexec/fennek-secure-boot-setup", ["fennek-secure-boot-setup"])
         if state == "pending":
-            notify("Restart to finish your NVIDIA setup", "A blue screen asks you to confirm the driver's key: "
-                   "Enroll MOK, Continue, Yes, then the password fennek.")
+            notify(tr("Restart to finish your NVIDIA setup"), tr("A blue screen asks you to confirm the driver's key: "
+                   "Enroll MOK, Continue, Yes, then the password fennek."))
         return
     stamp = os.path.join(os.environ.get("XDG_STATE_HOME") or os.path.expanduser("~/.local/state"), "fennek/nvidia-edition-noticed")
     if os.path.exists(stamp):
         return
     os.makedirs(os.path.dirname(stamp), exist_ok=True)
     open(stamp, "w").close()
-    if notify("This computer has an NVIDIA graphics card", "The NVIDIA edition of Fennek OS brings NVIDIA's own driver: "
-              "full speed for games and video apps.", "Show me"):
+    if notify(tr("This computer has an NVIDIA graphics card"), tr("The NVIDIA edition of Fennek OS brings NVIDIA's own driver: "
+              "full speed for games and video apps."), tr("Show me")):
         subprocess.run(["fennek-app", "updates"])
 
 
