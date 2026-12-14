@@ -5,6 +5,8 @@
   2. A password zip can use ZipCrypto, which every computer's built-in zip support opens. AES-256 stays the default;
      the warning under the choice says, in plain words, who can open which, and ZipCrypto takes only a plain
      (ASCII) password, because other computers read typed passwords in their own code page.
+  3. Old zips with Cyrillic DOS-code-page names (CP866) show and extract with their real names on a Ukrainian,
+     Russian or Belarusian desktop.
 
 The new wording is in Fennek's catalog (domain "fennek"). Each change looks for an exact piece of Ark's code; if a new
 version changed it, the build stops here with the piece named.
@@ -75,3 +77,54 @@ patch("kerfuffle/createdialog.cpp", """    switch (m_ui->optionsWidget->password
     case KNewPasswordWidget::WeakPassword:
 """)
 print("ark: Fennek changes applied")
+
+# 3. Old zips whose names are in the Cyrillic DOS code page (CP866, what older Cyrillic systems wrote) show and
+#    extract with their real names when the language is Ukrainian, Russian or Belarusian. libzip reads such names
+#    as CP437; when its guess differs from the raw bytes, they are CP866 instead. CP866 maps one byte to one letter,
+#    so encoding a shown name back gives the exact raw name, and every lookup (open, extract, delete, rename) finds
+#    it. UTF-8 names never differ, so they are untouched. Ceiling: on an English desktop such a zip stays garbled.
+import re
+zp = "plugins/libzipplugin/libzipplugin.cpp"
+patch(zp, "#include <QThread>\n", "#include <QLocale>\n#include <QStringDecoder>\n#include <QStringEncoder>\n#include <QThread>\n")
+patch(zp, 'K_PLUGIN_CLASS_WITH_JSON(LibzipPlugin, "kerfuffle_libzip.json")\n', '''K_PLUGIN_CLASS_WITH_JSON(LibzipPlugin, "kerfuffle_libzip.json")
+
+// Fennek OS: names in the Cyrillic DOS code page (see src/ark-fennek/patch.py).
+static bool fennekCyrillic()
+{
+    const auto l = QLocale::system().language();
+    return (l == QLocale::Ukrainian || l == QLocale::Russian || l == QLocale::Belarusian) && QStringDecoder("IBM866").isValid();
+}
+
+static QString fennekName(zip_t *archive, zip_uint64_t index, const char *guessed)
+{
+    const char *raw = zip_get_name(archive, index, ZIP_FL_ENC_RAW);
+    if (guessed && raw && qstrcmp(raw, guessed) != 0 && fennekCyrillic()) {
+        return QStringDecoder("IBM866").decode(QByteArray(raw));
+    }
+    return QString::fromUtf8(guessed);
+}
+
+static zip_int64_t fennekLocate(zip_t *archive, const QString &name)
+{
+    zip_int64_t index = zip_name_locate(archive, name.toUtf8().constData(), ZIP_FL_ENC_GUESS);
+    if (index < 0 && fennekCyrillic()) {
+        const QByteArray raw = QStringEncoder("IBM866").encode(name);
+        index = zip_name_locate(archive, raw.constData(), ZIP_FL_ENC_RAW);
+    }
+    return index;
+}
+''')
+t = (root / zp).read_text(encoding="utf-8")
+t, n = re.subn(r"zip_name_locate\((archive(?:\.get\(\))?), (fromUnixSeparator\([^;]*?\))\.toUtf8\(\)\.constData\(\), ZIP_FL_ENC_GUESS\)", r"fennekLocate(\1, \2)", t)
+assert n == 4, f"{zp}: expected 4 name lookups, found {n}"
+(root / zp).write_text(t, encoding="utf-8")
+patch(zp, "    auto name = toUnixSeparator(QString::fromUtf8(statBuffer.name));\n\n    if (statBuffer.valid & ZIP_STAT_NAME) {",
+      "    auto name = toUnixSeparator(fennekName(archive, index, statBuffer.name));\n\n    if (statBuffer.valid & ZIP_STAT_NAME) {")
+patch(zp, "toUnixSeparator(QString::fromUtf8(zip_get_name(archive.get(), i, ZIP_FL_ENC_GUESS))),",
+      "toUnixSeparator(fennekName(archive.get(), i, zip_get_name(archive.get(), i, ZIP_FL_ENC_GUESS))),")
+patch(zp, "    if (zip_stat(archive, fromUnixSeparator(entry).toUtf8().constData(), 0, &statBuffer) != 0) {",
+      "    const zip_int64_t fennekIndex = fennekLocate(archive, fromUnixSeparator(entry));\n"
+      "    if (fennekIndex < 0 || zip_stat_index(archive, fennekIndex, 0, &statBuffer) != 0) {")
+patch(zp, "            zipFile.reset(zip_fopen(archive, fromUnixSeparator(entry).toUtf8().constData(), 0));",
+      "            zipFile.reset(zip_fopen_index(archive, fennekIndex, 0));")
+print("ark: Cyrillic DOS names")
