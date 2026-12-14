@@ -3,3 +3,5 @@ src/*/Cargo.lock
 src/*/target/
 # NVIDIA edition: prebuilt kernel module RPMs fetched by CI
 akmods/
+__pycache__/
+*.pyc
