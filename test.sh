@@ -316,6 +316,7 @@ for x in org.fennek.dark.desktop/contents/logout org.fennek.amber.desktop/conten
 [ "$(kreadconfig6 --file /etc/xdg/kdeglobals --group PreviewSettings --key MaximumRemoteSize)" = 26214400 ] && grep -q '^PreviewsShown=true' /etc/skel/.local/share/dolphin/view_properties/remote/.directory || fail "Files: pictures on network shares"
 grep -q '^BorderActivate=9' /etc/xdg/kwinrc || fail "no hot corner in the top left"
 rpm -q ffmpegthumbs kdegraphics-thumbnailers >/dev/null && [ "$(kreadconfig6 --file /etc/xdg/kdeglobals --group PreviewSettings --key MaximumSize)" = 4294967296 ] || fail "Files: thumbnails for videos, PDFs and camera photos, big files too"
+grep -aq "For a zip anyone can open" "$(ls /usr/lib64/libkerfuffle.so.*.* | head -1)" && grep -aq ZipCrypto /usr/lib64/qt6/plugins/kerfuffle/kerfuffle_libzip.so || fail "Archives: zip first, ZipCrypto for password zips anyone can open"
 python3 -c 'import sys,glob; sys.exit("thispc:/".encode("utf-16-le") not in open(sorted(glob.glob("/usr/lib64/libdolphinprivate.so.*.*"))[0], "rb").read())' || fail "Files: Fennek's patched view (Home page, no group lines)"
 python3 -c 'import sys; sys.exit("Files".encode("utf-16-le") not in open("/usr/bin/dolphin", "rb").read())' || fail "Files: its windows are titled Files, not Dolphin"
 # Taskbar button right-click > App permissions: the task manager rebuilt with the item (its QML is compiled in, so the

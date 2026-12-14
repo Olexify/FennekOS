@@ -943,6 +943,8 @@ from_source() (
 # it, Home as the start page, details only on purpose (the view library, from dolphin-libs), and the name Files in
 # window titles (the program).
 from_source dolphin "$files/../src/dolphin-fennek/patch.py" "$(ls /usr/lib64/libdolphinprivate.so.*.* 2>/dev/null | head -1):dolphinprivate" /usr/bin/dolphin:dolphin
+# Archives (Ark), src/ark-fennek/patch.py: zip first, and a password zip can use ZipCrypto, which every computer opens.
+from_source ark "$files/../src/ark-fennek/patch.py" "$(ls /usr/lib64/libkerfuffle.so.*.* 2>/dev/null | head -1):kerfuffle" /usr/lib64/qt6/plugins/kerfuffle/kerfuffle_libzip.so:kerfuffle_libzip /usr/lib64/qt6/plugins/kf6/kfileitemaction/compressfileitemaction.so:compressfileitemaction
 # Taskbar, src/taskmanager-fennek/patch.py: "App permissions" in a taskbar button's right-click menu.
 from_source plasma-desktop "$files/../src/taskmanager-fennek/patch.py" /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.taskmanager.so:org.kde.plasma.taskmanager
 # Opening an .exe: always through fennek-run-exe, whichever way it's opened and wherever it lies (src/kio-fennek).
