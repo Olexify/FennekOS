@@ -23,6 +23,9 @@ def classify(text):
     if not t:
         return "empty", ""
     low = t.lower()
+    if t.startswith("\\\\"):   # \\server\share\folder, the classic way to name a network folder
+        from urllib.parse import quote
+        return "url", "smb://" + quote(t[2:].replace("\\", "/"), safe="/")
     if "://" in t.split()[0] or low.startswith(("www.", "mailto:")):
         return "url", t if "://" in t or low.startswith("mailto:") else "https://" + t
     p = os.path.expanduser(t)
@@ -102,6 +105,8 @@ def selftest():
     assert classify("https://kitsumi.org") == ("url", "https://kitsumi.org")
     assert classify("www.example.com") == ("url", "https://www.example.com")
     assert classify("/") == ("path", "/")
+    assert classify("\\\\nas\\Family Photos\\2024") == ("url", "smb://nas/Family%20Photos/2024")
+    assert classify("\\\\nas") == ("url", "smb://nas")
     assert classify("sh -c true") == ("command", "sh -c true")
     assert classify("surely-not-a-program-xyz")[0] == "missing"
     assert argv("command", "top", terminal=True)[:3] == ["konsole", "--hold", "-e"]

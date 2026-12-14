@@ -13,6 +13,7 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QHash>
+#include <QMap>
 #include <QXmlStreamReader>
 #include <algorithm>
 #include <QLocale>
@@ -27,7 +28,7 @@
 namespace
 {
 struct Item {
-    QString key, label, icon, mime, target;
+    QString key, label, icon, mime, target;   // target: a local path, or a URL for network locations
     bool real = false;   // a real entry of the home folder (its file:// URL), not a link
 };
 
@@ -53,6 +54,54 @@ QHash<QString, int> xbelFolders(const QString &file, bool parentsOfFiles)
                 out[current] += 1;
         } else if (parentsOfFiles && x.name() == QLatin1String("application") && !current.isEmpty()) {
             out[current] += qMax(0, x.attributes().value(QLatin1String("count")).toInt() - 1);   // opened N times
+        }
+    }
+    return out;
+}
+
+// A target -> its URL (network locations keep theirs; everything else is a local path).
+QUrl targetUrl(const QString &target)
+{
+    return target.contains(QLatin1String("://")) ? QUrl(target) : QUrl::fromLocalFile(target);
+}
+
+// Network locations: folders saved with Add Network Folder (remoteview/*.desktop: Name=, URL=) and network places pinned
+// to the sidebar. url -> name, sorted by url so a key names the same place each time.
+QMap<QString, QString> networkPlaces(const QString &data)
+{
+    QMap<QString, QString> out;
+    const auto links = QDir(data + QStringLiteral("/remoteview")).entryInfoList({QStringLiteral("*.desktop")}, QDir::Files);
+    for (const QFileInfo &fi : links) {
+        QFile f(fi.absoluteFilePath());
+        if (!f.open(QIODevice::ReadOnly | QIODevice::Text))
+            continue;
+        QString name, url;
+        for (const QString &line : QString::fromUtf8(f.readAll()).split(QLatin1Char('\n'))) {
+            if (line.startsWith(QLatin1String("Name=")))
+                name = line.mid(5).trimmed();
+            else if (line.startsWith(QLatin1String("URL=")))
+                url = line.mid(4).trimmed();
+        }
+        if (url.contains(QLatin1String("://")) && !url.startsWith(QLatin1String("file:")))
+            out.insert(url, name.isEmpty() ? QUrl(url).host() : name);
+    }
+    QFile places(data + QStringLiteral("/user-places.xbel"));
+    if (places.open(QIODevice::ReadOnly)) {
+        static const QStringList network{QStringLiteral("smb"), QStringLiteral("sftp"), QStringLiteral("fish"), QStringLiteral("ftp"),
+                                         QStringLiteral("webdav"), QStringLiteral("webdavs"), QStringLiteral("nfs")};
+        QXmlStreamReader x(&places);
+        QString href;
+        while (!x.atEnd()) {
+            if (x.readNext() != QXmlStreamReader::StartElement)
+                continue;
+            if (x.name() == QLatin1String("bookmark")) {
+                href = x.attributes().value(QLatin1String("href")).toString();
+                if (!network.contains(QUrl(href).scheme()))
+                    href.clear();
+            } else if (x.name() == QLatin1String("title") && !href.isEmpty() && !out.contains(href)) {
+                out.insert(href, x.readElementText());
+                href.clear();
+            }
         }
     }
     return out;
@@ -201,6 +250,14 @@ QList<Item> items()
                         QStringLiteral("drive-harddisk-encrypted"), QStringLiteral("inode/x-fennek-drive"), QString()});
         }
     }
+
+    // Network locations (folders on other computers), and a tile to add one (Add Network Folder, ThisPC::listDir).
+    n = 0;
+    const auto net = networkPlaces(data);
+    for (auto it = net.cbegin(); it != net.cend(); ++it)
+        out.append({QStringLiteral("@net-%1").arg(++n), it.value(), QStringLiteral("folder-network"), QStringLiteral("inode/x-fennek-network"), it.key()});
+    out.append({QStringLiteral("@add-network"), QStringLiteral("Add a network location"), QStringLiteral("list-add"),
+                QStringLiteral("inode/x-fennek-network"), QString()});
     return out;
 }
 
@@ -224,12 +281,12 @@ KIO::UDSEntry entry(const Item &i)
         e.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, S_IFDIR);
         e.fastInsert(KIO::UDSEntry::UDS_ACCESS, 0500);
         if (!i.target.isEmpty())   // a locked drive has none until it's opened
-            e.fastInsert(KIO::UDSEntry::UDS_TARGET_URL, QUrl::fromLocalFile(i.target).toString());
+            e.fastInsert(KIO::UDSEntry::UDS_TARGET_URL, targetUrl(i.target).toString());
     }
     if (!i.icon.isEmpty())
         e.fastInsert(KIO::UDSEntry::UDS_ICON_NAME, i.icon);
     e.fastInsert(KIO::UDSEntry::UDS_MIME_TYPE, i.mime);
-    if (!i.target.isEmpty())
+    if (!i.target.isEmpty() && !i.target.contains(QLatin1String("://")))
         e.fastInsert(KIO::UDSEntry::UDS_LOCAL_PATH, i.target);
     return e;
 }
@@ -261,7 +318,7 @@ std::optional<QUrl> resolve(const QUrl &url)
     const auto all = items();
     for (const Item &i : all) {
         if (i.key == key && !i.target.isEmpty()) {
-            QUrl target = QUrl::fromLocalFile(i.target);
+            QUrl target = targetUrl(i.target);
             const QString rest = path.section(QLatin1Char('/'), 1);
             if (!rest.isEmpty())
                 target.setPath(target.path() + QLatin1Char('/') + rest);
@@ -284,6 +341,10 @@ public:
     {
         if (url.path().length() > 1) { // inside a folder or drive: hand over to the real place
             const QString path = url.path().mid(1);
+            if (path == QLatin1String("@add-network")) {   // KDE's Add Network Folder; the new place shows on Home after it
+                QProcess::startDetached(QStringLiteral("knetattach"), {});
+                return KIO::WorkerResult::fail(KIO::ERR_USER_CANCELED, QString());
+            }
             if (path.startsWith(QLatin1String("@locked-"))) {   // ask for the key, open the drive, go there
                 QProcess open;
                 open.start(QStringLiteral("/usr/libexec/fennek-open-locked-drive"),
@@ -321,7 +382,7 @@ public:
         }
         // A locked drive: only described here, never unlocked (stat comes before every open, and on mere hovering).
         const QString key = url.path().mid(1).section(QLatin1Char('/'), 0, 0);
-        if (key.startsWith(QLatin1String("@locked-"))) {
+        if (key.startsWith(QLatin1String("@locked-")) || key == QLatin1String("@add-network")) {
             const auto all = items();
             for (const Item &i : all)
                 if (i.key == key) {
