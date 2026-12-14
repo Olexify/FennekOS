@@ -8,15 +8,17 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 Item {
     id: root
+    KI18nContext { id: tr; translationDomain: "fennek" }   // Fennek's own words in the person's language
     signal openSetting(string kcm)   // "More …" links: Settings opens the KDE page in place
 
     // id, name, wallpaper, taskbar colour, accent
     readonly property var themes: [
-        ["org.fennek.desktop", "Light", "Fennek", "#f2f2f5", "#8b5cf6"],
-        ["org.fennek.dark.desktop", "Dark", "Fennek", "#1d1d24", "#8b5cf6"],
+        ["org.fennek.desktop", tr.i18n("Light"), "Fennek", "#f2f2f5", "#8b5cf6"],
+        ["org.fennek.dark.desktop", tr.i18n("Dark"), "Fennek", "#1d1d24", "#8b5cf6"],
         ["org.fennek.amber.desktop", "Amber", "Amber", "#221e1c", "#e0a84a"],
         ["org.fennek.sakura.desktop", "Sakura", "Sakura", "#1a2040", "#f096b4"],
         ["org.fennek.royal.desktop", "Royal", "Royal", "#261a3a", "#d9a441"],
@@ -72,7 +74,7 @@ Item {
                     const out = data.stdout.trim()
                     if (out.startsWith("org.fennek.")) root.look = out
                 } else {
-                    root.failedMsg = (data.stderr || "").trim() || "That didn't work. Check the internet connection."
+                    root.failedMsg = (data.stderr || "").trim() || tr.i18n("That didn't work. Check the internet connection.")
                 }
                 root.busy = ""
                 connectSource(root.wallsCmd)
@@ -100,8 +102,8 @@ Item {
                 Layout.margins: Kirigami.Units.largeSpacing * 2
                 Layout.bottomMargin: 0
                 spacing: Kirigami.Units.largeSpacing
-                Kirigami.Heading { text: "Theme"; level: 2 }
-                QQC2.Label { text: "Wallpaper, colours and taskbar together."; opacity: 0.7 }
+                Kirigami.Heading { text: tr.i18n("Theme"); level: 2 }
+                QQC2.Label { text: tr.i18n("Wallpaper, colours and taskbar together."); opacity: 0.7 }
                 Flow {
                     Layout.fillWidth: true
                     spacing: Kirigami.Units.largeSpacing
@@ -172,7 +174,7 @@ Item {
                 Layout.rightMargin: Kirigami.Units.largeSpacing * 2
                 visible: root.busy !== "" || root.failedMsg !== ""
                 type: root.failedMsg !== "" ? Kirigami.MessageType.Warning : Kirigami.MessageType.Information
-                text: root.failedMsg !== "" ? root.failedMsg : "Downloading " + root.busy + "… (once; then it's on this PC)"
+                text: root.failedMsg !== "" ? root.failedMsg : tr.i18n("Downloading %1… (once; then it's on this PC)", root.busy)
             }
 
             // More wallpapers: fetched the first time they're picked
@@ -182,8 +184,8 @@ Item {
                 Layout.rightMargin: Kirigami.Units.largeSpacing * 2
                 visible: root.walls.length > 0
                 spacing: Kirigami.Units.largeSpacing
-                Kirigami.Heading { text: "More wallpapers"; level: 2 }
-                QQC2.Label { text: "Downloaded the first time you pick one."; opacity: 0.7 }
+                Kirigami.Heading { text: tr.i18n("More wallpapers"); level: 2 }
+                QQC2.Label { text: tr.i18n("Downloaded the first time you pick one."); opacity: 0.7 }
                 Flow {
                     Layout.fillWidth: true
                     spacing: Kirigami.Units.largeSpacing
@@ -229,14 +231,14 @@ Item {
                                             anchors.centerIn: parent
                                             spacing: 4
                                             Kirigami.Icon { source: "download"; color: "white"; isMask: true; Layout.preferredWidth: 14; Layout.preferredHeight: 14 }
-                                            QQC2.Label { text: "Get"; color: "white"; font: Kirigami.Theme.smallFont }
+                                            QQC2.Label { text: tr.i18n("Get"); color: "white"; font: Kirigami.Theme.smallFont }
                                         }
                                     }
                                     ColumnLayout {   // not on this PC yet and no preview (offline)
                                         anchors.centerIn: parent
                                         visible: !wcard.modelData.installed && !wcard.modelData.preview
                                         Kirigami.Icon { source: "download"; Layout.alignment: Qt.AlignHCenter; Layout.preferredWidth: 28; Layout.preferredHeight: 28; opacity: 0.7 }
-                                        QQC2.Label { text: "Get"; opacity: 0.7; Layout.alignment: Qt.AlignHCenter }
+                                        QQC2.Label { text: tr.i18n("Get"); opacity: 0.7; Layout.alignment: Qt.AlignHCenter }
                                     }
                                 }
                                 QQC2.Label { text: wcard.modelData.name }
@@ -252,7 +254,7 @@ Item {
                 Layout.leftMargin: Kirigami.Units.largeSpacing * 2
                 Layout.rightMargin: Kirigami.Units.largeSpacing * 2
                 spacing: Kirigami.Units.largeSpacing
-                Kirigami.Heading { text: "Text size"; level: 2 }
+                Kirigami.Heading { text: tr.i18n("Text size"); level: 2 }
                 Rectangle {   // live sample
                     Layout.fillWidth: true
                     Layout.preferredHeight: sample.implicitHeight + Kirigami.Units.largeSpacing * 3
@@ -261,7 +263,7 @@ Item {
                     QQC2.Label {
                         id: sample
                         anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: Kirigami.Units.largeSpacing * 1.5 }
-                        text: "Everything you read on the screen: menus, windows, Files and the taskbar."
+                        text: tr.i18n("Everything you read on the screen: menus, windows, Files and the taskbar.")
                         wrapMode: Text.Wrap
                         font.family: root.family
                         font.pointSize: root.textSize
@@ -296,7 +298,7 @@ Item {
                 Layout.leftMargin: Kirigami.Units.largeSpacing * 2
                 Layout.rightMargin: Kirigami.Units.largeSpacing * 2
                 spacing: Kirigami.Units.largeSpacing
-                Kirigami.Heading { text: "Typeface"; level: 2 }
+                Kirigami.Heading { text: tr.i18n("Typeface"); level: 2 }
                 Flow {
                     Layout.fillWidth: true
                     spacing: Kirigami.Units.largeSpacing
@@ -333,12 +335,12 @@ Item {
                 Layout.margins: Kirigami.Units.largeSpacing * 2
                 Layout.topMargin: 0
                 spacing: 0
-                Kirigami.Heading { text: "More"; level: 2; Layout.bottomMargin: Kirigami.Units.smallSpacing }
+                Kirigami.Heading { text: tr.i18n("More"); level: 2; Layout.bottomMargin: Kirigami.Units.smallSpacing }
                 Repeater {
-                    model: [["Background picture", "fennek-set-background", "kcm_wallpaper"],
-                            ["Colors and accent", "fennek-set-colors", "kcm_colors"],
-                            ["All font options", "fennek-set-fonts", "kcm_fonts"],
-                            ["More themes", "fennek-set-themes", "kcm_lookandfeel"]]
+                    model: [[tr.i18n("Background picture"), "fennek-set-background", "kcm_wallpaper"],
+                            [tr.i18n("Colors and accent"), "fennek-set-colors", "kcm_colors"],
+                            [tr.i18n("All font options"), "fennek-set-fonts", "kcm_fonts"],
+                            [tr.i18n("More themes"), "fennek-set-themes", "kcm_lookandfeel"]]
                     delegate: QQC2.ItemDelegate {
                         required property var modelData
                         Layout.fillWidth: true

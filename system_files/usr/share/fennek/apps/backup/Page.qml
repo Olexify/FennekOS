@@ -6,9 +6,11 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 Item {
     id: root
+    KI18nContext { id: tr; translationDomain: "fennek" }   // Fennek's own words in the person's language
 
     property var status: ({ on: false, label: "", connected: false, last: 0, folder: "" })
     property var drives: []
@@ -20,8 +22,8 @@ Item {
     function q(s) { return "'" + String(s).replace(/'/g, "'\\''") + "'" }
     function act(cmd) { busy = true; message = ""; run.connectSource(cmd) }
     function lastText() {
-        if (!status.last) return "Not backed up yet"
-        return "Last backup: " + new Date(status.last * 1000).toLocaleString(Qt.locale(), Locale.ShortFormat)
+        if (!status.last) return tr.i18n("Not backed up yet")
+        return tr.i18n("Last backup: %1", new Date(status.last * 1000).toLocaleString(Qt.locale(), Locale.ShortFormat))
     }
 
     P5Support.DataSource {
@@ -56,10 +58,10 @@ Item {
                 Kirigami.Icon { source: "drive-removable-media"; Layout.preferredWidth: 48; Layout.preferredHeight: 48 }
                 ColumnLayout {
                     spacing: 2
-                    Kirigami.Heading { text: "Backup"; level: 1 }
+                    Kirigami.Heading { text: tr.i18n("Backup"); level: 1 }
                     QQC2.Label {
-                        text: root.status.on ? (root.status.label + (root.status.connected ? " · connected" : " · not connected"))
-                                             : "Off"
+                        text: root.status.on ? (root.status.label + (root.status.connected ? tr.i18n(" · connected") : tr.i18n(" · not connected")))
+                                             : tr.i18n("Off")
                         opacity: 0.75
                     }
                 }
@@ -67,9 +69,9 @@ Item {
             QQC2.Label {
                 Layout.fillWidth: true
                 wrapMode: Text.Wrap
-                text: "Keeps a copy of your Documents, Pictures, Music, Videos and Desktop on a USB drive. Every hour while "
+                text: tr.i18n("Keeps a copy of your Documents, Pictures, Music, Videos and Desktop on a USB drive. Every hour while "
                     + "the drive is connected, the copy is brought up to date. Files you change or delete are not lost: "
-                    + "their earlier versions are kept on the drive for a year."
+                    + "their earlier versions are kept on the drive for a year.")
             }
 
             // On: last backup + actions.
@@ -80,28 +82,28 @@ Item {
                 QQC2.Label { text: root.lastText(); font.weight: Font.DemiBold }
                 RowLayout {
                     QQC2.Button {
-                        text: "Back up now"
+                        text: tr.i18n("Back up now")
                         icon.name: "view-refresh"
                         enabled: !root.busy && root.status.connected
                         onClicked: root.act("fennek-backup run")
                     }
                     QQC2.Button {
-                        text: "Open backup"
+                        text: tr.i18n("Open backup")
                         icon.name: "document-open-folder"
                         enabled: root.status.connected
                         onClicked: run.connectSource("fennek-backup open")
                     }
                     QQC2.Button {
-                        text: "Restore files"
+                        text: tr.i18n("Restore files")
                         icon.name: "edit-undo"
                         enabled: !root.busy && root.status.connected
-                        QQC2.ToolTip.text: "Brings back what's missing here. Nothing you have now is replaced."
+                        QQC2.ToolTip.text: tr.i18n("Brings back what's missing here. Nothing you have now is replaced.")
                         QQC2.ToolTip.visible: hovered
                         onClicked: root.act("fennek-backup restore")
                     }
                     Item { Layout.fillWidth: true }
                     QQC2.Button {
-                        text: "Turn off"
+                        text: tr.i18n("Turn off")
                         enabled: !root.busy
                         onClicked: root.act("fennek-backup off")
                     }
@@ -109,7 +111,7 @@ Item {
             }
 
             // Pick a drive (also to switch drives).
-            Kirigami.Heading { text: root.status.on ? "Back up to another drive" : "Choose a drive"; level: 3 }
+            Kirigami.Heading { text: root.status.on ? tr.i18n("Back up to another drive") : tr.i18n("Choose a drive"); level: 3 }
             ListView {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
@@ -127,11 +129,11 @@ Item {
                             Layout.fillWidth: true
                             QQC2.Label { text: modelData.label; font.weight: Font.DemiBold }
                             QQC2.Label {
-                                text: modelData.path === "" ? Qt.locale().formattedDataSize(modelData.size, 1) : Qt.locale().formattedDataSize(modelData.free, 1) + " free of " + Qt.locale().formattedDataSize(modelData.size, 1)
+                                text: modelData.path === "" ? Qt.locale().formattedDataSize(modelData.size, 1) : tr.i18n("%1 free of %2", Qt.locale().formattedDataSize(modelData.free, 1), Qt.locale().formattedDataSize(modelData.size, 1))
                                 opacity: 0.7
                             }
                         }
-                        QQC2.Label { text: modelData.uuid === root.status.uuid ? "In use" : "Use this drive"; opacity: 0.8 }
+                        QQC2.Label { text: modelData.uuid === root.status.uuid ? tr.i18n("In use") : tr.i18n("Use this drive"); opacity: 0.8 }
                     }
                 }
                 QQC2.Label {
@@ -141,13 +143,13 @@ Item {
                     wrapMode: Text.Wrap
                     visible: root.drives.length === 0
                     opacity: 0.7
-                    text: "Connect a USB drive to back up to."
+                    text: tr.i18n("Connect a USB drive to back up to.")
                 }
             }
             RowLayout {
                 visible: root.busy
                 QQC2.BusyIndicator { running: root.busy; Layout.preferredHeight: Kirigami.Units.gridUnit * 1.5 }
-                QQC2.Label { text: "Backing up… this can take a while the first time." }
+                QQC2.Label { text: tr.i18n("Backing up… this can take a while the first time.") }
             }
             QQC2.Label {
                 visible: root.message !== "" && !root.busy

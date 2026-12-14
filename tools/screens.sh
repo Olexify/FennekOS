@@ -161,6 +161,9 @@ LANGUAGE=uk LANG=uk_UA.UTF-8 fennek-app updates >/out/updates-uk.log 2>&1 & shot
 LANGUAGE=uk LANG=uk_UA.UTF-8 fennek-app firewall >/out/firewall-uk.log 2>&1 & shot 55-firewall-uk 10; close
 LANGUAGE=uk LANG=uk_UA.UTF-8 fennek-app taskmanager >/out/taskmanager-uk.log 2>&1 & shot 56-taskmanager-uk 10; close
 LANGUAGE=uk LANG=uk_UA.UTF-8 fennek-app quarantine >/out/quarantine-uk.log 2>&1 & shot 57-quarantine-uk 10; close
+LANGUAGE=uk LANG=uk_UA.UTF-8 fennek-app backup >/out/backup-uk.log 2>&1 & shot 58-backup-uk 10; close
+LANGUAGE=uk LANG=uk_UA.UTF-8 fennek-app permissions >/out/permissions-uk.log 2>&1 & shot 59-permissions-uk 10; close
+LANGUAGE=uk LANG=uk_UA.UTF-8 fennek-app personalize >/out/personalize-uk.log 2>&1 & shot 60-personalize-uk 10; close
 EOF
 } >/tmp/session2.sh
 timeout 240 runuser -u anna -- env XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" HOME=/home/anna dbus-run-session -- bash /tmp/session2.sh

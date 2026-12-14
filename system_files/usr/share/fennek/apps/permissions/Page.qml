@@ -6,9 +6,11 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 Item {
     id: root
+    KI18nContext { id: tr; translationDomain: "fennek" }   // Fennek's own words in the person's language
     signal openSetting(string kcm)
 
     readonly property string helper: "/usr/libexec/fennek-permissions"
@@ -21,30 +23,30 @@ Item {
 
     // [key, label, explanation]
     readonly property var appSwitches: [
-        ["network", "Internet", "Can go online"],
-        ["sound", "Sound and microphone", "Can play sound and hear the microphone"],
-        ["devices", "Camera, controllers and other devices", "Webcam, game controllers, USB devices"],
-        ["launch", "Start other programs on this PC", "For launchers: find and start emulators, games and tools outside its box"]
+        ["network", tr.i18n("Internet"), tr.i18n("Can go online")],
+        ["sound", tr.i18n("Sound and microphone"), tr.i18n("Can play sound and hear the microphone")],
+        ["devices", tr.i18n("Camera, controllers and other devices"), tr.i18n("Webcam, game controllers, USB devices")],
+        ["launch", tr.i18n("Start other programs on this PC"), tr.i18n("For launchers: find and start emulators, games and tools outside its box")]
     ]
-    readonly property var folders: [["documents", "Documents"], ["downloads", "Downloads"], ["pictures", "Pictures"],
-                                    ["music", "Music"], ["videos", "Videos"], ["home", "Everything in your home"],
-                                    ["host", "The whole computer"]]
-    readonly property var runModes: [["ask", "Ask each time"], ["sandbox", "In a sandbox"],
-                                     ["sandbox-sound", "In a sandbox, with sound"], ["trusted", "Without a sandbox (you trust it)"]]
+    readonly property var folders: [["documents", tr.i18n("Documents")], ["downloads", tr.i18n("Downloads")], ["pictures", tr.i18n("Pictures")],
+                                    ["music", tr.i18n("Music")], ["videos", tr.i18n("Videos")], ["home", tr.i18n("Everything in your home")],
+                                    ["host", tr.i18n("The whole computer")]]
+    readonly property var runModes: [["ask", tr.i18n("Ask each time")], ["sandbox", tr.i18n("In a sandbox")],
+                                     ["sandbox-sound", tr.i18n("In a sandbox, with sound")], ["trusted", tr.i18n("Without a sandbox (you trust it)")]]
 
     function q(s) { return "'" + String(s).replace(/'/g, "'\\''") + "'" }
     function act(args) { run.connectSource(helper + " " + args) }
     function summary(p) {
         const parts = []
-        if (p.network) parts.push("Internet")
-        if (p.host) parts.push("Whole computer")
-        else if (p.home) parts.push("Your home")
+        if (p.network) parts.push(tr.i18n("Internet"))
+        if (p.host) parts.push(tr.i18n("Whole computer"))
+        else if (p.home) parts.push(tr.i18n("Your home"))
         else root.folders.slice(0, 5).forEach(f => { if (p[f[0]]) parts.push(f[1]) })
-        if (p.sound) parts.push("Sound")
-        if (p.devices) parts.push("Devices")
-        if (p.launch) parts.push("Starts programs")
-        if (p.other && p.other.length) parts.push("More (see below)")
-        return parts.length ? parts.join(" · ") : "Nothing outside its box"
+        if (p.sound) parts.push(tr.i18n("Sound"))
+        if (p.devices) parts.push(tr.i18n("Devices"))
+        if (p.launch) parts.push(tr.i18n("Starts programs"))
+        if (p.other && p.other.length) parts.push(tr.i18n("More (see below)"))
+        return parts.length ? parts.join(" · ") : tr.i18n("Nothing outside its box")
     }
 
     P5Support.DataSource {
@@ -79,15 +81,15 @@ Item {
                 Layout.bottomMargin: 0
                 wrapMode: Text.Wrap
                 opacity: 0.75
-                text: "Apps run in their own box. Here you choose what each one may reach outside it. "
-                    + "Changes are saved at once and count from the app's next start."
+                text: tr.i18n("Apps run in their own box. Here you choose what each one may reach outside it. "
+                    + "Changes are saved at once and count from the app's next start.")
             }
 
             // ---- Store apps ----
-            Kirigami.Heading { text: "Apps"; level: 2; Layout.leftMargin: Kirigami.Units.largeSpacing * 2 }
+            Kirigami.Heading { text: tr.i18n("Apps"); level: 2; Layout.leftMargin: Kirigami.Units.largeSpacing * 2 }
             QQC2.Label {
                 visible: root.loaded && root.apps.length === 0
-                text: "No apps from the Store yet."
+                text: tr.i18n("No apps from the Store yet.")
                 opacity: 0.6
                 Layout.leftMargin: Kirigami.Units.largeSpacing * 2
             }
@@ -143,7 +145,7 @@ Item {
                                 }
                             }
                         }
-                        QQC2.Label { text: "Files it can see"; Layout.topMargin: Kirigami.Units.smallSpacing }
+                        QQC2.Label { text: tr.i18n("Files it can see"); Layout.topMargin: Kirigami.Units.smallSpacing }
                         Flow {
                             Layout.fillWidth: true
                             spacing: Kirigami.Units.smallSpacing
@@ -167,12 +169,12 @@ Item {
                             Layout.fillWidth: true
                             wrapMode: Text.Wrap
                             textFormat: Text.PlainText
-                            text: "Also: " + (appRow.modelData.perms.other || []).join("; ")
+                            text: tr.i18n("Also: %1", (appRow.modelData.perms.other || []).join("; "))
                             color: Kirigami.Theme.neutralTextColor
                         }
                         QQC2.Button {
                             visible: appRow.modelData.changed
-                            text: "Back to the app's own settings"
+                            text: tr.i18n("Back to the app's own settings")
                             icon.name: "edit-undo"
                             flat: true
                             onClicked: root.act("reset " + root.q(appRow.modelData.id))
@@ -184,7 +186,7 @@ Item {
 
             // ---- Classic programs ----
             Kirigami.Heading {
-                text: "Classic programs"
+                text: tr.i18n("Classic programs")
                 level: 2
                 Layout.topMargin: Kirigami.Units.largeSpacing
                 Layout.leftMargin: Kirigami.Units.largeSpacing * 2
@@ -195,8 +197,8 @@ Item {
                 Layout.rightMargin: Kirigami.Units.largeSpacing * 2
                 wrapMode: Text.Wrap
                 opacity: 0.6
-                text: root.programs.length ? "Programs (.exe) you have run. In a sandbox they see only their own folder in Sandbox."
-                                           : "Programs (.exe) appear here after you run them once."
+                text: root.programs.length ? tr.i18n("Programs (.exe) you have run. In a sandbox they see only their own folder in Sandbox.")
+                                           : tr.i18n("Programs (.exe) appear here after you run them once.")
             }
             Repeater {
                 model: root.programs
@@ -224,13 +226,13 @@ Item {
                         onActivated: index => root.act("program " + progRow.modelData.sha256 + " run " + root.runModes[index][0])
                     }
                     QQC2.Switch {
-                        text: "Internet"
+                        text: tr.i18n("Internet")
                         visible: progRow.modelData.run === "sandbox" || progRow.modelData.run === "sandbox-sound"
                         checked: progRow.modelData.internet
                         onToggled: root.act("program " + progRow.modelData.sha256 + " internet " + (checked ? "on" : "off"))
                     }
                     QQC2.Switch {   // the in-game overlay: frames per second, frame times, processor and graphics load
-                        text: "Frame rate"
+                        text: tr.i18n("Frame rate")
                         checked: progRow.modelData.hud
                         onToggled: root.act("program " + progRow.modelData.sha256 + " hud " + (checked ? "on" : "off"))
                     }
@@ -241,7 +243,7 @@ Item {
                         Layout.fillWidth: true
                         Layout.leftMargin: Kirigami.Units.iconSizes.medium + Kirigami.Units.largeSpacing
                         spacing: Kirigami.Units.smallSpacing
-                        QQC2.Label { text: "Also sees:"; opacity: 0.7; height: implicitHeight; topPadding: Kirigami.Units.smallSpacing }
+                        QQC2.Label { text: tr.i18n("Also sees:"); opacity: 0.7; height: implicitHeight; topPadding: Kirigami.Units.smallSpacing }
                         Repeater {
                             model: root.folders.slice(0, 5)
                             delegate: QQC2.CheckBox {
@@ -258,7 +260,7 @@ Item {
 
             QQC2.Button {
                 Layout.margins: Kirigami.Units.largeSpacing * 2
-                text: "Every permission, in detail…"
+                text: tr.i18n("Every permission, in detail…")
                 icon.name: "configure"
                 flat: true
                 onClicked: root.openSetting("kcm_app-permissions")

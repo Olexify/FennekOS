@@ -903,3 +903,210 @@ msgid_plural "%1 files"
 msgstr[0] "%1 файл"
 msgstr[1] "%1 файли"
 msgstr[2] "%1 файлів"
+
+msgid "Not backed up yet"
+msgstr "Резервну копію ще не створено"
+
+msgid "Last backup: %1"
+msgstr "Остання резервна копія: %1"
+
+msgid " · connected"
+msgstr " · під'єднано"
+
+msgid " · not connected"
+msgstr " · не під'єднано"
+
+msgid "Keeps a copy of your Documents, Pictures, Music, Videos and Desktop on a USB drive. Every hour while the drive is connected, the copy is brought up to date. Files you change or delete are not lost: their earlier versions are kept on the drive for a year."
+msgstr "Зберігає копію ваших Документів, Зображень, Музики, Відео та Стільниці на USB-накопичувачі. Щогодини, поки накопичувач під'єднано, копія оновлюється. Змінені або видалені файли не зникають: їхні попередні версії зберігаються на накопичувачі протягом року."
+
+msgid "Back up now"
+msgstr "Створити копію зараз"
+
+msgid "Open backup"
+msgstr "Відкрити резервну копію"
+
+msgid "Restore files"
+msgstr "Відновити файли"
+
+msgid "Brings back what's missing here. Nothing you have now is replaced."
+msgstr "Повертає те, чого тут бракує. Нічого з наявних файлів не буде замінено."
+
+msgid "Turn off"
+msgstr "Вимкнути"
+
+msgid "Back up to another drive"
+msgstr "Зберігати на інший накопичувач"
+
+msgid "Choose a drive"
+msgstr "Виберіть накопичувач"
+
+msgid "%1 free of %2"
+msgstr "Вільно %1 з %2"
+
+msgid "Use this drive"
+msgstr "Використовувати цей накопичувач"
+
+msgid "Connect a USB drive to back up to."
+msgstr "Під'єднайте USB-накопичувач для створення резервної копії."
+
+msgid "Backing up… this can take a while the first time."
+msgstr "Створення резервної копії… уперше це може тривати деякий час."
+
+msgid "Internet"
+msgstr "Інтернет"
+
+msgid "Can go online"
+msgstr "Може виходити в мережу"
+
+msgid "Sound and microphone"
+msgstr "Звук і мікрофон"
+
+msgid "Can play sound and hear the microphone"
+msgstr "Може відтворювати звук і використовувати мікрофон"
+
+msgid "Camera, controllers and other devices"
+msgstr "Камера, контролери та інші пристрої"
+
+msgid "Webcam, game controllers, USB devices"
+msgstr "Вебкамера, ігрові контролери, USB-пристрої"
+
+msgid "Start other programs on this PC"
+msgstr "Запускати інші програми на цьому ПК"
+
+msgid "For launchers: find and start emulators, games and tools outside its box"
+msgstr "Для лаунчерів: знаходити й запускати емулятори, ігри та інструменти за межами пісочниці"
+
+msgid "Documents"
+msgstr "Документи"
+
+msgid "Downloads"
+msgstr "Завантаження"
+
+msgid "Pictures"
+msgstr "Зображення"
+
+msgid "Music"
+msgstr "Музика"
+
+msgid "Videos"
+msgstr "Відео"
+
+msgid "Everything in your home"
+msgstr "Усе у вашій домашній теці"
+
+msgid "The whole computer"
+msgstr "Увесь комп'ютер"
+
+msgid "Ask each time"
+msgstr "Питати щоразу"
+
+msgid "In a sandbox"
+msgstr "У пісочниці"
+
+msgid "In a sandbox, with sound"
+msgstr "У пісочниці, зі звуком"
+
+msgid "Without a sandbox (you trust it)"
+msgstr "Без пісочниці (ви їй довіряєте)"
+
+msgid "Whole computer"
+msgstr "Увесь комп'ютер"
+
+msgid "Your home"
+msgstr "Ваша домашня тека"
+
+msgid "Sound"
+msgstr "Звук"
+
+msgid "Starts programs"
+msgstr "Запускає програми"
+
+msgid "More (see below)"
+msgstr "Більше (див. нижче)"
+
+msgid "Nothing outside its box"
+msgstr "Нічого за межами пісочниці"
+
+msgid "Apps run in their own box. Here you choose what each one may reach outside it. Changes are saved at once and count from the app's next start."
+msgstr "Програми працюють у власній пісочниці. Тут ви вибираєте, до чого кожна з них має доступ за її межами. Зміни зберігаються одразу й набувають чинності після наступного запуску програми."
+
+msgid "No apps from the Store yet."
+msgstr "Програм із Магазину ще немає."
+
+msgid "Files it can see"
+msgstr "Файли, які вона бачить"
+
+msgid "Also: %1"
+msgstr "Також: %1"
+
+msgid "Back to the app's own settings"
+msgstr "Назад до параметрів програми"
+
+msgid "Classic programs"
+msgstr "Класичні програми"
+
+msgid "Programs (.exe) you have run. In a sandbox they see only their own folder in Sandbox."
+msgstr "Програми (.exe), які ви запускали. У пісочниці вони бачать лише власну теку в Sandbox."
+
+msgid "Programs (.exe) appear here after you run them once."
+msgstr "Програми (.exe) з'являються тут після першого запуску."
+
+msgid "Frame rate"
+msgstr "Частота кадрів"
+
+msgid "Also sees:"
+msgstr "Також бачить:"
+
+msgid "Every permission, in detail…"
+msgstr "Усі дозволи докладно…"
+
+msgid "Light"
+msgstr "Світла"
+
+msgid "Dark"
+msgstr "Темна"
+
+msgid "That didn't work. Check the internet connection."
+msgstr "Не вдалося. Перевірте з'єднання з інтернетом."
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "Wallpaper, colours and taskbar together."
+msgstr "Шпалери, кольори та панель завдань разом."
+
+msgid "Downloading %1… (once; then it's on this PC)"
+msgstr "Завантаження %1… (один раз; потім зберігатиметься на цьому ПК)"
+
+msgid "More wallpapers"
+msgstr "Більше шпалер"
+
+msgid "Downloaded the first time you pick one."
+msgstr "Завантажуються під час першого вибору."
+
+msgid "Get"
+msgstr "Отримати"
+
+msgid "Text size"
+msgstr "Розмір тексту"
+
+msgid "Everything you read on the screen: menus, windows, Files and the taskbar."
+msgstr "Усе, що ви читаєте на екрані: меню, вікна, Файли та панель завдань."
+
+msgid "Typeface"
+msgstr "Шрифт"
+
+msgid "More"
+msgstr "Більше"
+
+msgid "Background picture"
+msgstr "Фонове зображення"
+
+msgid "Colors and accent"
+msgstr "Кольори та акцент"
+
+msgid "All font options"
+msgstr "Усі параметри шрифту"
+
+msgid "More themes"
+msgstr "Більше тем"
