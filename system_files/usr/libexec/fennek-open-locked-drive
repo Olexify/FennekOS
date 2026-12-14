@@ -1,0 +1,60 @@
+#!/usr/bin/bash
+# Opens an encrypted classic drive (Home's "Locked drive" tile, the sign-in notice): asks for its recovery key or password,
+# unlocks it and opens it read-only, then prints where it opened. Read-only: bringing files over only needs reading, and
+# a classic system that's hibernated (fast startup) keeps files open that writing could damage.
+#   fennek-open-locked-drive /dev/sdXN        (exit 1: cancelled or couldn't open)
+#   fennek-open-locked-drive --selftest
+set -u
+
+t() { local s i=1 a; s=$(gettext -d fennek -- "$1" 2>/dev/null) || s=$1; shift; for a; do s=${s//%$i/$a}; i=$((i + 1)); done; printf '%s' "$s"; }
+
+# What was typed -> what cryptsetup takes: a 48-digit recovery key in 8 groups of 6 with dashes (people type it with
+# spaces, without dashes or with them); anything else is the drive's password and stays as typed.
+key_of() {
+    local d=${1//[[:space:]-]/}
+    if [[ $d =~ ^[0-9]{48}$ ]]; then
+        printf '%s-%s-%s-%s-%s-%s-%s-%s' "${d:0:6}" "${d:6:6}" "${d:12:6}" "${d:18:6}" "${d:24:6}" "${d:30:6}" "${d:36:6}" "${d:42:6}"
+    else
+        printf '%s' "$1"
+    fi
+}
+
+if [ "${1:-}" = --selftest ]; then
+    k=123456-123456-123456-123456-123456-123456-123456-123456
+    [ "$(key_of 123456123456123456123456123456123456123456123456)" = "$k" ] || exit 1
+    [ "$(key_of "$k")" = "$k" ] || exit 1
+    [ "$(key_of "123456 123456 123456 123456 123456 123456 123456 123456")" = "$k" ] || exit 1
+    [ "$(key_of 'my pass-word')" = 'my pass-word' ] || exit 1
+    [ "$(key_of 12345612345612345612345612345612345612345612345)" = 12345612345612345612345612345612345612345612345 ] || exit 1
+    echo "selftest ok"; exit 0
+fi
+
+dev=$(readlink -f -- "${1:-}")
+[ "$(lsblk -ndro FSTYPE "$dev" 2>/dev/null)" = BitLocker ] || { echo "not a BitLocker drive: ${1:-}" >&2; exit 1; }
+size=$(lsblk -ndro SIZE "$dev")
+
+# Already unlocked (opened before, or a mount that failed): only open it.
+opened() { lsblk -nrpo PATH "$dev" | sed -n 2p; }
+clear=$(opened)
+hint=$(t "This drive (%1) is locked with BitLocker. Type its recovery key: 48 digits, kept in the online account of whoever set up the computer, on a printout or on a USB stick. Its password works too." "$size")
+while [ -z "$clear" ]; do
+    typed=$(kdialog --title "$(t "Locked drive")" --password "$hint") || exit 1
+    [ -n "$typed" ] || continue
+    # The key goes through a pipe, never on a command line other programs can read.
+    if out=$(udisksctl unlock -b "$dev" --key-file <(key_of "$typed") 2>&1); then
+        clear=$(opened)
+    else
+        hint=$(t "That key didn't open the drive. Check the digits and try again.")
+        printf '%s\n' "$out" >&2
+    fi
+done
+
+where=$(findmnt -nro TARGET -S "$clear" | head -1)
+if [ -z "$where" ]; then
+    udisksctl mount -b "$clear" -o ro >/dev/null || {
+        kdialog --title "$(t "Locked drive")" --sorry "$(t "The drive is unlocked, but it couldn't be opened.")"
+        exit 1
+    }
+    where=$(findmnt -nro TARGET -S "$clear" | head -1)
+fi
+printf '%b\n' "$where"   # findmnt -r writes spaces as \x20

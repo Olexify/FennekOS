@@ -67,10 +67,16 @@ if [ -n "$read_only" ] && [ "$(cat "$state/windows-read-only-noticed" 2>/dev/nul
     notify-send -a "Files" -i drive-harddisk "Windows drive is read-only for now" \
         "Windows wasn't fully shut down, so you can open its files here but not change them. To change them: start Windows, hold Shift and click Shut down." || true
 fi
-# BitLocker: once ever. The drive is there, and Files asks for its recovery key when you open it.
-if [ ! -e "$state/bitlocker-noticed" ] && lsblk -nro FSTYPE | grep -qx BitLocker; then
+# An encrypted classic drive: once ever. It's a "Locked drive" tile on Files' Home page, which asks for its recovery key; the
+# notice's Open does the same right away. In the background: sign-in doesn't wait for an answer.
+locked=$(lsblk -nrpo PATH,FSTYPE | awk '$2 == "BitLocker" { print $1; exit }')
+if [ ! -e "$state/bitlocker-noticed" ] && [ -n "$locked" ]; then
     mkdir -p "$state" && touch "$state/bitlocker-noticed"
-    notify-send -a "Files" -i drive-harddisk-encrypted "A drive is locked with BitLocker" \
-        "To open it here, click it in Files and type its BitLocker recovery key." || true
+    t() { local s; s=$(gettext -d fennek -- "$1" 2>/dev/null) || s=$1; printf '%s' "$s"; }
+    (
+        a=$(notify-send -a "Files" -i drive-harddisk-encrypted --action=open="$(t "Open")" --wait "$(t "A drive is locked with BitLocker")" \
+            "$(t "To open it here, choose Open or the Locked drive tile on the Home page in Files, then type its BitLocker recovery key.")")
+        [ "$a" = open ] && where=$(/usr/libexec/fennek-open-locked-drive "$locked") && exec dolphin "$where"
+    ) >/dev/null 2>&1 &
 fi
 exit 0

@@ -17,6 +17,7 @@
 #include <algorithm>
 #include <QLocale>
 #include <QMimeDatabase>
+#include <QProcess>
 #include <QStandardPaths>
 #include <QStorageInfo>
 #include <QUrl>
@@ -170,12 +171,35 @@ QList<Item> items()
         // No label of its own: not the folder's name, which is then a hex code.
         const bool usb = QFileInfo(QStringLiteral("/sys/class/block/") + QFileInfo(QString::fromLocal8Bit(s.device())).fileName())
                              .canonicalFilePath().contains(QLatin1String("/usb"));
+        // An encrypted classic drive opened here has no udev name: the classic system drive, by what's on it.
         const QString label = dir.startsWith(QLatin1String("Windows (")) ? dir
+            : QFileInfo(root + QStringLiteral("/Windows/System32")).isDir() ? QStringLiteral("Windows (C:)")
             : !s.name().isEmpty()                                        ? s.name()
             : usb                                                        ? QStringLiteral("USB Drive")
                                                                          : QStringLiteral("Local Disk");
         out.append({QStringLiteral("@drive-%1").arg(++n), describe(label, s), usageIcon(s),
                     QStringLiteral("inode/x-fennek-drive"), root});
+    }
+
+    // Encrypted classic drives: a tile that asks for the key when opened (fennek-open-locked-drive, see
+    // ThisPC::listDir). Once open, the drive is one of the mounted volumes above and its tile goes.
+    QProcess lsblk;
+    lsblk.start(QStringLiteral("lsblk"), {QStringLiteral("-nrpo"), QStringLiteral("PATH,FSTYPE,SIZE,PKNAME,MOUNTPOINT")});
+    if (lsblk.waitForFinished(3000)) {
+        // Raw output: one row per device, columns split by single spaces, empty ones kept (spaces in values are \x20).
+        QList<QStringList> rows;
+        for (const QString &line : QString::fromLocal8Bit(lsblk.readAllStandardOutput()).split(QLatin1Char('\n'), Qt::SkipEmptyParts))
+            rows.append(line.split(QLatin1Char(' ')));
+        QStringList openParents;   // locked drives whose unlocked copy is open
+        for (const QStringList &c : std::as_const(rows))
+            if (c.size() >= 5 && !c[3].isEmpty() && !c[4].isEmpty())
+                openParents << c[3];
+        for (const QStringList &c : std::as_const(rows)) {
+            if (c.size() < 3 || c[1] != QLatin1String("BitLocker") || openParents.contains(c[0]))
+                continue;
+            out.append({QStringLiteral("@locked-") + QFileInfo(c[0]).fileName(), QStringLiteral("Locked drive\u2028%1").arg(c[2]),
+                        QStringLiteral("drive-harddisk-encrypted"), QStringLiteral("inode/x-fennek-drive"), QString()});
+        }
     }
     return out;
 }
@@ -199,12 +223,14 @@ KIO::UDSEntry entry(const Item &i)
     } else {
         e.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, S_IFDIR);
         e.fastInsert(KIO::UDSEntry::UDS_ACCESS, 0500);
-        e.fastInsert(KIO::UDSEntry::UDS_TARGET_URL, QUrl::fromLocalFile(i.target).toString());
+        if (!i.target.isEmpty())   // a locked drive has none until it's opened
+            e.fastInsert(KIO::UDSEntry::UDS_TARGET_URL, QUrl::fromLocalFile(i.target).toString());
     }
     if (!i.icon.isEmpty())
         e.fastInsert(KIO::UDSEntry::UDS_ICON_NAME, i.icon);
     e.fastInsert(KIO::UDSEntry::UDS_MIME_TYPE, i.mime);
-    e.fastInsert(KIO::UDSEntry::UDS_LOCAL_PATH, i.target);
+    if (!i.target.isEmpty())
+        e.fastInsert(KIO::UDSEntry::UDS_LOCAL_PATH, i.target);
     return e;
 }
 
@@ -234,7 +260,7 @@ std::optional<QUrl> resolve(const QUrl &url)
     }
     const auto all = items();
     for (const Item &i : all) {
-        if (i.key == key) {
+        if (i.key == key && !i.target.isEmpty()) {
             QUrl target = QUrl::fromLocalFile(i.target);
             const QString rest = path.section(QLatin1Char('/'), 1);
             if (!rest.isEmpty())
@@ -257,6 +283,19 @@ public:
     KIO::WorkerResult listDir(const QUrl &url) override
     {
         if (url.path().length() > 1) { // inside a folder or drive: hand over to the real place
+            const QString path = url.path().mid(1);
+            if (path.startsWith(QLatin1String("@locked-"))) {   // ask for the key, open the drive, go there
+                QProcess open;
+                open.start(QStringLiteral("/usr/libexec/fennek-open-locked-drive"),
+                           {QStringLiteral("/dev/") + path.section(QLatin1Char('/'), 0, 0).mid(8)});
+                open.waitForFinished(-1);   // as long as the person takes to type the key
+                const QString where = QString::fromLocal8Bit(open.readAllStandardOutput()).trimmed();
+                if (open.exitCode() != 0 || where.isEmpty())
+                    return KIO::WorkerResult::fail(KIO::ERR_USER_CANCELED, QString());
+                const QString rest = path.section(QLatin1Char('/'), 1);
+                redirection(QUrl::fromLocalFile(rest.isEmpty() ? where : where + QLatin1Char('/') + rest));
+                return KIO::WorkerResult::pass();
+            }
             if (const auto target = resolve(url)) {
                 redirection(*target);
                 return KIO::WorkerResult::pass();
@@ -279,6 +318,16 @@ public:
         if (const auto target = resolve(url)) {
             redirection(*target);
             return KIO::WorkerResult::pass();
+        }
+        // A locked drive: only described here, never unlocked (stat comes before every open, and on mere hovering).
+        const QString key = url.path().mid(1).section(QLatin1Char('/'), 0, 0);
+        if (key.startsWith(QLatin1String("@locked-"))) {
+            const auto all = items();
+            for (const Item &i : all)
+                if (i.key == key) {
+                    statEntry(entry(i));
+                    return KIO::WorkerResult::pass();
+                }
         }
         return KIO::WorkerResult::fail(KIO::ERR_DOES_NOT_EXIST, url.toDisplayString());
     }

@@ -1212,3 +1212,21 @@ msgstr "Має доступ до: %1"
 
 msgid "Review"
 msgstr "Перевірити"
+
+msgid "A drive is locked with BitLocker"
+msgstr "Диск заблоковано за допомогою BitLocker"
+
+msgid "To open it here, choose Open or the Locked drive tile on the Home page in Files, then type its BitLocker recovery key."
+msgstr "Щоб відкрити його тут, виберіть «Відкрити» або плитку «Заблокований диск» на сторінці «Головна» у «Файлах», а потім введіть ключ відновлення BitLocker."
+
+msgid "Locked drive"
+msgstr "Заблокований диск"
+
+msgid "This drive (%1) is locked with BitLocker. Type its recovery key: 48 digits, kept in the online account of whoever set up the computer, on a printout or on a USB stick. Its password works too."
+msgstr "Цей диск (%1) заблоковано за допомогою BitLocker. Введіть його ключ відновлення: 48 цифр, які зберігаються в обліковому записі онлайн того, хто налаштовував комп'ютер, на роздруківці або на USB-накопичувачі. Його пароль теж підійде."
+
+msgid "That key didn't open the drive. Check the digits and try again."
+msgstr "Цей ключ не відкрив диск. Перевірте цифри та спробуйте ще раз."
+
+msgid "The drive is unlocked, but it couldn't be opened."
+msgstr "Диск розблоковано, але його не вдалося відкрити."
