@@ -129,12 +129,12 @@ fn scan(file: &Path) {
     let threat = threat_name(&String::from_utf8_lossy(&out.stdout));
     let now = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
     let text = match quarantine(file, &threat, &quarantine_dir(), now) {
-        Ok(_) => format!("{name} contains {threat}. It was moved to quarantine."),
+        Ok(_) => tr("%1 contains %2. It was moved to quarantine.", &[name.as_str(), threat.as_str()]),
         // Say only what really happened: locked in place, or not contained at all.
-        Err(_) if lock_in_place(file) => format!("{name} contains {threat}. It couldn't be moved to quarantine, so it was locked where it is. Delete it."),
-        Err(_) => format!("{name} contains {threat}. It could NOT be contained: delete it now and don't open it."),
+        Err(_) if lock_in_place(file) => tr("%1 contains %2. It couldn't be moved to quarantine, so it was locked where it is. Delete it.", &[name.as_str(), threat.as_str()]),
+        Err(_) => tr("%1 contains %2. It could NOT be contained: delete it now and don't open it.", &[name.as_str(), threat.as_str()]),
     };
-    let _ = Command::new("notify-send").args(["-u", "critical", "-a", "Fennek OS Security", "Threat blocked"]).arg(&text).status();
+    let _ = Command::new("notify-send").args(["-u", "critical", "-a", "Fennek OS Security"]).arg(tr("Threat blocked", &[])).arg(&text).status();
     println!("{text}");
 }
 
@@ -199,4 +199,21 @@ fn main() {
         eprintln!("fennek-download-guard: {e}");
         std::process::exit(1);
     }
+}
+
+/// Text in the user's language from Fennek's catalog (domain fennek, through the gettext command); %1, %2 are
+/// filled in from `args`. English when there's no translation or no gettext.
+fn tr(msg: &str, args: &[&str]) -> String {
+    let mut s = std::process::Command::new("gettext")
+        .args(["-d", "fennek", "--", msg])
+        .output()
+        .ok()
+        .filter(|o| o.status.success() && !o.stdout.is_empty())
+        .map(|o| String::from_utf8_lossy(&o.stdout).into_owned())
+        .unwrap_or_else(|| msg.to_string());
+    // ponytail: placeholders filled one after another; an argument that itself holds "%2" shows twice (display only).
+    for (i, a) in args.iter().enumerate() {
+        s = s.replace(&format!("%{}", i + 1), a);
+    }
+    s
 }

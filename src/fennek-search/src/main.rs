@@ -433,13 +433,15 @@ impl Guard {
 #[cfg(target_os = "linux")]
 fn warn_replaced(n: usize, folder: &str) {
     let shown = folder.replacen(&home(), "~", 1);
-    let text = format!(
-        "{n} files in {shown} were just replaced by copies with an extra ending (like .locked). If you didn't do this, \
+    let text = tr(
+        "%1 files in %2 were just replaced by copies with an extra ending (like .locked). If you didn't do this, \
          a program may be encrypting your files: close programs you don't know, then get the files back with \
-         right-click on the folder > Restore previous versions."
+         right-click on the folder > Restore previous versions.",
+        &[n.to_string().as_str(), shown.as_str()],
     );
+    let (title, show) = (tr("Many files were just replaced", &[]), tr("Show the folder", &[]));
     let _ = std::process::Command::new("sh")
-        .args(["-c", r#"[ "$(notify-send -a "Fennek Security" -i dialog-warning -u critical --action=show="Show the folder" --wait "Many files were just replaced" "$1")" = show ] && exec dolphin "$2""#, "sh", &text, folder])
+        .args(["-c", r#"[ "$(notify-send -a "Fennek Security" -i dialog-warning -u critical --action=show="$3" --wait "$4" "$1")" = show ] && exec dolphin "$2""#, "sh", &text, folder, &show, &title])
         .spawn();
 }
 
@@ -720,4 +722,22 @@ fn main() {
             std::process::exit(1);
         }
     }
+}
+
+/// Text in the user's language from Fennek's catalog (domain fennek, through the gettext command); %1, %2 are
+/// filled in from `args`. English when there's no translation or no gettext.
+#[cfg(target_os = "linux")]
+fn tr(msg: &str, args: &[&str]) -> String {
+    let mut s = std::process::Command::new("gettext")
+        .args(["-d", "fennek", "--", msg])
+        .output()
+        .ok()
+        .filter(|o| o.status.success() && !o.stdout.is_empty())
+        .map(|o| String::from_utf8_lossy(&o.stdout).into_owned())
+        .unwrap_or_else(|| msg.to_string());
+    // ponytail: placeholders filled one after another; an argument that itself holds "%2" shows twice (display only).
+    for (i, a) in args.iter().enumerate() {
+        s = s.replace(&format!("%{}", i + 1), a);
+    }
+    s
 }

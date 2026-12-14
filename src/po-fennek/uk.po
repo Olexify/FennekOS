@@ -1110,3 +1110,57 @@ msgstr "Усі параметри шрифту"
 
 msgid "More themes"
 msgstr "Більше тем"
+
+msgid "See what's new"
+msgstr "Переглянути, що нового"
+
+msgid "Fennek OS was updated"
+msgstr "Fennek OS оновлено"
+
+msgid "Now on %1 (version %2). Everything is installed."
+msgstr "Тепер у вас %1 (версія %2). Усе встановлено."
+
+msgid "The last update didn't start properly"
+msgstr "Останнє оновлення не запустилося належним чином"
+
+msgid "Fennek OS went back to the version you had, so nothing is lost. A fixed update will come by itself."
+msgstr "Fennek OS повернулася до попередньої версії, тож нічого не втрачено. Виправлене оновлення надійде самостійно."
+
+msgid "Later"
+msgstr "Пізніше"
+
+msgid "Update ready"
+msgstr "Оновлення готове"
+
+msgid "It's installed on the next restart. Restart whenever it suits you."
+msgstr "Воно встановиться під час наступного перезавантаження. Перезавантажте комп'ютер, коли вам буде зручно."
+
+msgid "Threat blocked"
+msgstr "Загрозу заблоковано"
+
+msgid "%1 contains %2. It was moved to quarantine."
+msgstr "%1 містить %2. Файл переміщено до карантину."
+
+msgid "%1 contains %2. It couldn't be moved to quarantine, so it was locked where it is. Delete it."
+msgstr "%1 містить %2. Файл не вдалося перемістити до карантину, тому його заблоковано на місці. Видаліть його."
+
+msgid "%1 contains %2. It could NOT be contained: delete it now and don't open it."
+msgstr "%1 містить %2. Його НЕ вдалося ізолювати: видаліть його зараз і не відкривайте."
+
+msgid "Many files were just replaced"
+msgstr "Щойно було замінено багато файлів"
+
+msgid "%1 files in %2 were just replaced by copies with an extra ending (like .locked). If you didn't do this, a program may be encrypting your files: close programs you don't know, then get the files back with right-click on the folder > Restore previous versions."
+msgstr "%1 файлів у %2 щойно було замінено копіями з додатковим закінченням (наприклад, .locked). Якщо ви цього не робили, можливо, якась програма шифрує ваші файли: закрийте невідомі програми, а потім поверніть файли — клацніть правою кнопкою миші на теці > Відновити попередні версії."
+
+msgid "Show the folder"
+msgstr "Показати теку"
+
+msgid "Any computer can open this zip, but ZipCrypto is weak protection: it only keeps casual eyes out."
+msgstr "Будь-який комп'ютер може відкрити цей zip-архів, але ZipCrypto — це слабкий захист: він захищає лише від випадкових поглядів."
+
+msgid "Many computers can't open this zip without an extra tool such as 7-Zip. For a zip anyone can open, choose ZipCrypto."
+msgstr "Багато комп'ютерів не зможуть відкрити цей zip-архів без додаткової програми, як-от 7-Zip. Щоб архів міг відкрити будь-хто, виберіть ZipCrypto."
+
+msgid "With ZipCrypto, use only English letters, digits and common symbols in the password, or other computers won't accept it."
+msgstr "Для ZipCrypto використовуйте в паролі лише англійські літери, цифри та звичайні символи, інакше інші комп'ютери його не приймуть."

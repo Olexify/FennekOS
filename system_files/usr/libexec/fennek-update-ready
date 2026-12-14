@@ -2,12 +2,14 @@
 # One quiet notification per downloaded system update: "Update ready, restart when it suits you".
 # Started at sign-in and whenever an update finishes downloading (fennek-update-ready.path).
 # And once, when an update didn't start on this computer and Fennek OS went back by itself (fennek-boot-guard).
+# Text in the user's language from Fennek's catalog (domain fennek); %1, %2 are filled in. English if there's none.
+t() { local s i=1 a; s=$(gettext -d fennek -- "$1" 2>/dev/null) || s=$1; shift; for a; do s=${s//%$i/$a}; i=$((i + 1)); done; printf '%s' "$s"; }
 back=${FENNEK_ROLLED_BACK:-/var/lib/fennek/boot-guard/rolled-back}
 back_seen=${XDG_STATE_HOME:-$HOME/.local/state}/fennek/rolled-back-notified
 if [ -e "$back" ] && [ "$(cat "$back_seen" 2>/dev/null)" != "$(sha256sum "$back" | cut -c1-16)" ]; then
     mkdir -p "${back_seen%/*}" && sha256sum "$back" | cut -c1-16 >"$back_seen"
-    [ -z "${FENNEK_DRY_RUN:-}" ] && notify-send -a "Fennek OS" -i fennek-set-updates "The last update didn't start properly" \
-        "Fennek OS went back to the version you had, so nothing is lost. A fixed update will come by itself."
+    [ -z "${FENNEK_DRY_RUN:-}" ] && notify-send -a "Fennek OS" -i fennek-set-updates "$(t "The last update didn't start properly")" \
+        "$(t "Fennek OS went back to the version you had, so nothing is lost. A fixed update will come by itself.")"
 fi
 staged=${FENNEK_STAGED:-/run/ostree/staged-deployment}
 [ -e "$staged" ] || exit 0
@@ -16,7 +18,7 @@ seen=${XDG_STATE_HOME:-$HOME/.local/state}/fennek/update-notified
 [ "$(cat "$seen" 2>/dev/null)" = "$id" ] && exit 0
 mkdir -p "${seen%/*}" && echo "$id" >"$seen"
 [ -n "${FENNEK_DRY_RUN:-}" ] && { echo "would notify"; exit 0; }
-answer=$(notify-send -a "Fennek OS" -i fennek-set-updates --action=restart="Restart now" --action=later="Later" \
-    "Update ready" "It's installed on the next restart. Restart whenever it suits you.")
+answer=$(notify-send -a "Fennek OS" -i fennek-set-updates --action=restart="$(t "Restart now")" --action=later="$(t "Later")" \
+    "$(t "Update ready")" "$(t "It's installed on the next restart. Restart whenever it suits you.")")
 [ "$answer" = restart ] && exec systemctl reboot
 exit 0

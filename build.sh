@@ -993,6 +993,8 @@ for po in "$files"/../src/po-fennek/*.po; do
     msgfmt --check -o "/usr/share/locale/$lang/LC_MESSAGES/fennek.mo" "$po"
 done
 [ -n "${added_gettext:-}" ] && dnf -y remove gettext
+# The gettext command stays: Fennek's alerts and update notices (shell and Rust) read the catalog through it.
+command -v gettext >/dev/null || dnf -y install gettext-runtime
 # The time zone map (setup wizard, Date & Time): its background drawn from Natural Earth's Ukraine-view country borders
 # (public domain), so Crimea is Ukraine. KDE's own built-in tiles draw it otherwise. src/timezone-map/render.py.
 ne=https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_admin_0_countries_ukr.geojson
