@@ -2,16 +2,13 @@
 """Fennek OS changes to Files (Dolphin), applied to Fedora's source during the image build (build.sh):
 
   1. No separator lines between groups (This PC: Drives / Folders / Frequent folders).
+  2. (Groups fold on a click on their name: Dolphin's own since 26.12, so no change here.)
   3. Home is the start page: when the folder shown is your home folder, the view lists the thispc:/ page instead
      (src/thispc: everything in your home as big tiles, the main folders with their own icons, then frequent
      folders and drives). The address stays your home folder; its entries are your real files and folders (rename,
      delete, drag and drop work as anywhere), and the page refreshes when something in your home changes.
   4. Details pop-up only on purpose: resting the pointer on an item you selected (clicked) shows its details (size,
      dates, picture size, length; a folder: how many items) after a moment; passing over items shows nothing.
-  2. Groups fold: a click on a group's name hides its items (▸), another click shows them again (▾).
-     The arrow keys skip a folded group's items. Folded groups stay folded while Files runs (by name, so "Frequent folders" stays folded everywhere).
-     How: the layout gives a folded group's items no height (the group's name keeps its place), and their
-     widgets paint nothing; the name is drawn by the first item's widget, which stays.
 
 Each change looks for an exact piece of Dolphin's code; if a new Dolphin version changed it, the build stops here
 with the piece named, instead of shipping a half-patched Files.
@@ -30,125 +27,12 @@ def patch(rel, old, new, count=1):
     p.write_text(t.replace(old, new), encoding="utf-8")
 
 
-# Shared: the folded groups, by name.
-(src / "fennekcollapse.h").write_text("""// Fennek OS: groups folded by a click on their name (see src/dolphin-fennek/patch.py).
-#pragma once
-#include <QSet>
-#include <QString>
-inline QSet<QString> &fennekCollapsedGroups()
-{
-    static QSet<QString> groups;
-    return groups;
-}
-""", encoding="utf-8")
-
-# 1. No separator lines; the group's name with a fold arrow.
-patch("kstandarditemlistgroupheader.cpp", '#include "kstandarditemlistgroupheader.h"\n',
-      '#include "kstandarditemlistgroupheader.h"\n#include "fennekcollapse.h"\n')
+# 1. No separator lines between groups. (Folding a group by a click on its name is Dolphin's own since 26.12.)
 patch("kstandarditemlistgroupheader.cpp",
       "void KStandardItemListGroupHeader::paintSeparator(QPainter *painter, const QColor &color)\n{\n",
       "void KStandardItemListGroupHeader::paintSeparator(QPainter *painter, const QColor &color)\n{\n"
       "    if (painter) {\n        return; // Fennek OS: no separator lines between groups\n    }\n")
-patch("kstandarditemlistgroupheader.cpp", "        painter->drawText(roleBounds, 0, m_text);\n",
-      "        const bool folded = fennekCollapsedGroups().contains(data().toString());\n"
-      "        painter->drawText(roleBounds, 0, QString(QChar(folded ? 0x25B8 : 0x25BE)) + QStringLiteral(\"  \") + m_text);\n")
 
-# 2a. Layout: a folded group's items get no height.
-patch("private/kitemlistviewlayouter.h", "    QVector<ItemInfo> m_itemInfos;\n",
-      "    QVector<ItemInfo> m_itemInfos;\n    QSet<int> m_fennekHiddenItems; // Fennek OS: items of folded groups\n")
-patch("private/kitemlistviewlayouter.h", "    bool isFirstGroupItem(int itemIndex) const;\n",
-      "    bool isFirstGroupItem(int itemIndex) const;\n"
-      "    bool fennekIsHidden(int itemIndex) const\n    {\n        return m_fennekHiddenItems.contains(itemIndex);\n    }\n")
-patch("private/kitemlistviewlayouter.cpp", '#include "kitemlistviewlayouter.h"\n',
-      '#include "kitemlistviewlayouter.h"\n#include "kitemviews/fennekcollapse.h"\n')
-patch("private/kitemlistviewlayouter.cpp", "    m_itemInfos.resize(itemCount);\n",
-      "    m_itemInfos.resize(itemCount);\n"
-      "    m_fennekHiddenItems.clear();\n"
-      "    QSet<int> fennekFoldedStarts;\n"
-      "    if (grouped && !horizontalScrolling) {\n"
-      "        const auto groups = m_model->groups();\n"
-      "        for (const auto &g : groups) {\n"
-      "            if (fennekCollapsedGroups().contains(g.second.toString())) {\n"
-      "                fennekFoldedStarts.insert(g.first);\n"
-      "            }\n"
-      "        }\n"
-      "    }\n")
-patch("private/kitemlistviewlayouter.cpp", "        m_rowOffsets[row] = y;\n",
-      "        m_rowOffsets[row] = y;\n"
-      "        if (fennekFoldedStarts.contains(index)) { // Fennek OS: a folded group: its name only\n"
-      "            do {\n"
-      "                m_itemInfos[index].column = 0;\n"
-      "                m_itemInfos[index].row = row;\n"
-      "                m_fennekHiddenItems.insert(index);\n"
-      "                ++index;\n"
-      "            } while (index < itemCount && !m_groupItemIndexes.contains(index));\n"
-      "            ++row;\n"
-      "            continue;\n"
-      "        }\n")
-patch("private/kitemlistviewlayouter.cpp",
-      "        sizeHint.rwidth() = m_itemSize.width();\n    }\n",
-      "        sizeHint.rwidth() = m_itemSize.width();\n    }\n"
-      "    if (m_fennekHiddenItems.contains(index)) {\n        sizeHint.rheight() = 0; // Fennek OS: in a folded group\n    }\n")
-
-# 2b. View: their widgets paint nothing (the group's name, a child of the first one, still shows).
-patch("kitemlistview.cpp", "        Q_ASSERT(widget->index() == i);\n        widget->setVisible(true);\n",
-      "        Q_ASSERT(widget->index() == i);\n        widget->setVisible(true);\n"
-      "        widget->setFlag(QGraphicsItem::ItemHasNoContents, m_layouter->fennekIsHidden(i)); // Fennek OS: folded group\n")
-
-# 2c. A click on a group's name folds / unfolds it.
-patch("kitemlistcontroller.cpp", '#include "kitemlistcontroller.h"\n',
-      '#include "kitemlistcontroller.h"\n#include "fennekcollapse.h"\n#include "kitemlistgroupheader.h"\n'
-      '#include "private/kitemlistviewlayouter.h"\n')
-patch("kitemlistcontroller.cpp", """    const QPointF pressedMousePos = transform.map(event->pos());
-    m_pressedIndex = m_view->itemAt(pressedMousePos);
-""", """    const QPointF pressedMousePos = transform.map(event->pos());
-    m_pressedIndex = m_view->itemAt(pressedMousePos);
-
-    // Fennek OS: a click on a group's name (not on an item) folds / unfolds the group.
-    if (!m_pressedIndex.has_value() && m_model && m_view->m_grouped && event->button() == Qt::LeftButton
-        && m_view->scene() && !m_view->scene()->views().isEmpty()) {
-        const int first = indexCloseToMousePressedPosition();
-        if (first >= 0) {
-            const auto groups = m_model->groups();
-            for (const auto &g : groups) {
-                if (g.first == first) {
-                    const QString name = g.second.toString();
-                    if (!fennekCollapsedGroups().remove(name)) {
-                        fennekCollapsedGroups().insert(name);
-                    }
-                    m_view->updateVisibleGroupHeaders();
-                    m_view->doLayout(KItemListView::NoAnimation);
-                    for (KItemListGroupHeader *header : std::as_const(m_view->m_visibleGroups)) {
-                        header->update();
-                    }
-                    return true;
-                }
-            }
-        }
-    }
-""")
-# 2d. The arrow keys skip the items of a folded group.
-patch("kitemlistcontroller.cpp", """    if (m_selectionManager->currentItem() != index) {
-        switch (m_selectionBehavior) {
-""", """    if (index >= 0 && index < itemCount && m_view->m_layouter->fennekIsHidden(index)) { // Fennek OS: folded group
-        const int old = m_selectionManager->currentItem();
-        const int step = index >= old ? 1 : -1;
-        int i = index;
-        while (i >= 0 && i < itemCount && m_view->m_layouter->fennekIsHidden(i)) {
-            i += step;
-        }
-        if (i < 0 || i >= itemCount) {
-            i = index;
-            while (i >= 0 && i < itemCount && m_view->m_layouter->fennekIsHidden(i)) {
-                i -= step;
-            }
-        }
-        index = (i >= 0 && i < itemCount) ? i : old;
-    }
-
-    if (m_selectionManager->currentItem() != index) {
-        switch (m_selectionBehavior) {
-""")
 # 3. Home shows the Home page (thispc:/), with the same view settings.
 views = pathlib.Path(sys.argv[1]) / "src" / "views"
 
@@ -232,14 +116,15 @@ patch_view("""    if (m_viewPropertiesContext.isEmpty()) {
 # 4. The details pop-up: only for a selected item the pointer rests on, after a longer pause.
 patch_view("""void DolphinView::slotItemHovered(int index)
 {
-    const KFileItem item = m_model->fileItem(index);
-
-    if (GeneralSettings::showToolTips() && !m_dragging) {""", """void DolphinView::slotItemHovered(int index)
+""", """void DolphinView::slotItemHovered(int index)
 {
-    const KFileItem item = m_model->fileItem(index);
     setProperty("fennekHovered", index); // Fennek OS: the pop-up waits until this item is selected
-
-    if (GeneralSettings::showToolTips() && !m_dragging && m_container->controller()->selectionManager()->isSelected(index)) {""")
+""")
+patch_view("""void DolphinView::showHoveredItem(KItemListContainer *container, const KFileItem &item, int index)
+{
+    if (GeneralSettings::showToolTips() && !m_dragging) {""", """void DolphinView::showHoveredItem(KItemListContainer *container, const KFileItem &item, int index)
+{
+    if (GeneralSettings::showToolTips() && !m_dragging && container->controller()->selectionManager()->isSelected(index)) {""")
 patch_view("""void DolphinView::slotItemUnhovered(int index)
 {
     Q_UNUSED(index)
@@ -270,39 +155,47 @@ tips.write_text(t.replace(old, "    m_showToolTipTimer->setInterval(900); // Fen
 # 6. Pictures and Videos open with big thumbnails, subfolders too, unless a view was saved there or "apply to all folders" was used.
 props = views / "viewproperties.cpp"
 t = props.read_text(encoding="utf-8")
-old = """    // default values for special directories
-    if (useDefaultSettings) {
-"""
-assert t.count(old) == 1, "viewproperties.cpp: the default values moved"
-t = t.replace(old, """    const bool fennekMedia = [&] { // Fennek OS
-        if (useGlobalViewProps || settings->viewPropsTimestamp().isValid() || !url.isLocalFile()) {
-            return false;
-        }
-        const QString path = url.toLocalFile();
-        for (const auto where : {QStandardPaths::PicturesLocation, QStandardPaths::MoviesLocation}) {
-            const QString folder = QStandardPaths::writableLocation(where); // home itself: that folder is switched off
-            if (folder != QDir::homePath() && (path == folder || path.startsWith(folder + QLatin1Char('/')))) {
-                return true;
-            }
-        }
+old = "void ViewProperties::applyOwnDefaultStyle()\n{\n"
+assert t.count(old) == 1, "viewproperties.cpp: applyOwnDefaultStyle() moved"
+t = t.replace(old, """// Fennek OS: Pictures and Videos (and their subfolders) open with big thumbnails, unless "apply to all folders" was used.
+static bool fennekMediaFolder(const QUrl &url)
+{
+    if (GeneralSettings::self()->globalViewProps() || GeneralSettings::self()->viewPropsTimestamp().isValid() || !url.isLocalFile()) {
         return false;
-    }();
+    }
+    const QString path = url.toLocalFile();
+    for (const auto where : {QStandardPaths::PicturesLocation, QStandardPaths::MoviesLocation}) {
+        const QString folder = QStandardPaths::writableLocation(where); // home itself: that folder is switched off
+        if (folder != QDir::homePath() && (path == folder || path.startsWith(folder + QLatin1Char('/')))) {
+            return true;
+        }
+    }
+    return false;
+}
 
 """ + old)
-old = """        } else {
-            m_changedProps = false;
-        }
-        setZoomLevel(-1);
+old = """    case OwnDefaultStyle::None:
+        m_changedProps = false;
+        break;
+    }
+    setZoomLevel(-1);
 """
-assert t.count(old) == 1, "viewproperties.cpp: the end of the default values moved"
-props.write_text(t.replace(old, """        } else if (fennekMedia) { // Fennek OS: big thumbnails
+assert t.count(old) == 1, "viewproperties.cpp: the plain default style moved"
+t = t.replace(old, """    case OwnDefaultStyle::None:
+        if (fennekMediaFolder(m_url)) { // Fennek OS: big thumbnails
             setViewMode(DolphinView::IconsView);
             setPreviewsShown(true);
-        } else {
-            m_changedProps = false;
+            setZoomLevel(6); // 96 px, the classic Large icons
+            return;
         }
-        setZoomLevel(fennekMedia ? 6 : -1); // 96 px, the classic Large icons
-"""), encoding="utf-8")
+        m_changedProps = false;
+        break;
+    }
+    setZoomLevel(-1);
+""")
+if "#include <QStandardPaths>" not in t:
+    t = t.replace("#include <QBuffer>\n", "#include <QBuffer>\n#include <QStandardPaths>\n", 1)
+props.write_text(t, encoding="utf-8")
 
 # 5. Its name is Files (window titles "Home — Files", About): the program, built from main.cpp.
 main = pathlib.Path(sys.argv[1]) / "src" / "main.cpp"
