@@ -447,7 +447,7 @@ struct Runner {
     index: Arc<Mutex<Index>>,
 }
 
-type Match = (String, String, String, i32, f64, HashMap<String, zbus::zvariant::Value<'static>>);
+type Match = (String, String, String, i32, f64, HashMap<String, zbus::Variant<'static>>);
 
 #[zbus::interface(name = "org.kde.krunner1")]
 impl Runner {
@@ -470,8 +470,8 @@ impl Runner {
                 let parent = Path::new(&p).parent().map(|d| d.to_string_lossy().replacen(&home, "~", 1)).unwrap_or_default();
                 let name = Path::new(&p).file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
                 let mut props = HashMap::new();
-                props.insert("subtext".to_string(), zbus::zvariant::Value::from(parent));
-                props.insert("urls".to_string(), zbus::zvariant::Value::from(vec![format!("file://{p}")]));
+                props.insert("subtext".to_string(), zbus::Variant::from(parent));
+                props.insert("urls".to_string(), zbus::Variant::from(vec![format!("file://{p}")]));
                 (p, name, (if is_dir { "folder" } else { "text-x-generic" }).to_string(), 30, 0.9 - i as f64 * 0.01, props)
             })
             // last: the whole list in the Search window (match ids are paths, so "all:" can't be one)
@@ -525,9 +525,11 @@ fn describe(paths: &[String]) -> Vec<String> {
 
 #[cfg(target_os = "linux")]
 fn ask(query: &str) -> zbus::Result<Vec<String>> {
-    let conn = zbus::blocking::Connection::session()?;
-    let reply = conn.call_method(Some("org.fennek.Search"), "/search", Some("org.fennek.Search"), "FindAll", &(query,))?;
-    reply.body().deserialize::<Vec<String>>()
+    zbus::block_on(async {
+        let conn = zbus::Connection::session().await?;
+        let reply = conn.call_method(Some("org.fennek.Search"), "/search", Some("org.fennek.Search"), "FindAll", &(query,)).await?;
+        reply.body().deserialize::<Vec<String>>()
+    })
 }
 
 #[cfg(target_os = "linux")]
@@ -536,12 +538,23 @@ fn serve() -> zbus::Result<()> {
     let mut index = Index::new(skip_dirs(), true);
     index.rebuild(&roots);
     let index = Arc::new(Mutex::new(index));
-    let _conn = zbus::blocking::connection::Builder::session()?
-        .name("org.fennek.Search")?
-        .serve_at("/runner", Runner { index: index.clone() })?
-        .serve_at("/settings", settings::Runner { entries: settings::load() })?
-        .serve_at("/search", Finder { index: index.clone() })?
-        .build()?;
+    // D-Bus answers on this thread (zbus runs the connection while block_on is inside it); the folder watcher has its own.
+    let watched = index.clone();
+    std::thread::spawn(move || watch_loop(watched, roots));
+    zbus::block_on(async {
+        let _conn = zbus::connection::Builder::session()
+            .name("org.fennek.Search")
+            .serve_at("/runner", Runner { index: index.clone() })
+            .serve_at("/settings", settings::Runner { entries: settings::load() })
+            .serve_at("/search", Finder { index })
+            .build()
+            .await?;
+        std::future::pending::<zbus::Result<()>>().await
+    })
+}
+
+#[cfg(target_os = "linux")]
+fn watch_loop(index: Arc<Mutex<Index>>, roots: Vec<String>) {
     // The inotify fd is shared through the index; wait for events without holding the lock.
     let mut buf = vec![0u8; 64 * 1024];
     let mut guard = Guard::new();
@@ -563,7 +576,6 @@ fn serve() -> zbus::Result<()> {
         }
         watch::apply(&mut ix, changes, &roots);
     }
-    Ok(())
 }
 
 #[cfg(target_os = "linux")]

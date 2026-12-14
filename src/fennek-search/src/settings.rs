@@ -65,7 +65,7 @@ pub struct Runner {
     pub entries: Vec<Entry>,
 }
 
-type Match = (String, String, String, i32, f64, HashMap<String, zbus::zvariant::Value<'static>>);
+type Match = (String, String, String, i32, f64, HashMap<String, zbus::Variant<'static>>);
 
 #[zbus::interface(name = "org.kde.krunner1")]
 impl Runner {
@@ -75,7 +75,7 @@ impl Runner {
             .into_iter()
             .map(|(e, rel)| {
                 let mut props = HashMap::new();
-                props.insert("subtext".to_string(), zbus::zvariant::Value::from(format!("Settings · {}", e.desc)));
+                props.insert("subtext".to_string(), zbus::Variant::from(format!("Settings · {}", e.desc)));
                 (e.target.clone(), e.name.clone(), e.icon.clone(), if rel >= 1.0 { 100 } else { 70 }, rel, props)
             })
             .collect()
