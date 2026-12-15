@@ -166,6 +166,8 @@ touch "$share/out/go-report"
 end
 
 stage "Report"
+wait_for files-open 120 && shot 3-files
+touch "$share/out/files-shot"
 wait_for report-done 330 || die "no report from the VM"   # includes a minute and a half of idle measuring
 cp -a "$share/out/." "$out/"
 cat "$out/report.txt"

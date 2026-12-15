@@ -132,6 +132,11 @@ disc=$(losetup -nO NAME -j /var/tmp/fennek-disc.img | head -1)
 check "a disc image opens as a drive" test -n "$disc"
 check "and read-only" grep -qx 1 "/sys/class/block/${disc#/dev/}/ro"
 check "and is mounted" findmnt -S "$disc"
+# A picture of Files with every kind of drive there (internal, USB, disc image), one of them selected. For looking at, not a check.
+as_user systemd-run --user --quiet --collect dolphin --new-window --select "thispc:/@drive-1"
+sleep 8
+touch "$out/files-open"
+wait_file files-shot 30
 pkill -u "$user" -x dolphin
 as_user udisksctl unmount --no-user-interaction -b "$disc"
 as_user udisksctl loop-delete --no-user-interaction -b "$disc"
