@@ -14,7 +14,7 @@ Exec=/usr/libexec/fennek-pin-start %F
 [Desktop Action quickaccess]
 Name=Quick access
 Icon=pin
-Exec=/usr/libexec/fennek-pin-quick-access %F
+Exec=/usr/libexec/fennek-pin-quick-access %U
 
 [Desktop Action desktop]
 Name=Desktop (create shortcut)

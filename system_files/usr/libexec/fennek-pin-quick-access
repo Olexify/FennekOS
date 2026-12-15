@@ -1,10 +1,11 @@
 #!/usr/bin/python3
 """Pin folders to Quick access (the top of the Files sidebar), right after the pinned ones, before Home.
 
-  fennek-pin-quick-access FOLDER...
+  fennek-pin-quick-access FOLDER-OR-URL...   (a network folder stays a URL: smb://nas/share)
   fennek-pin-quick-access --selftest
 """
 import os, subprocess, sys
+from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 from urllib.parse import quote
 
@@ -26,14 +27,17 @@ def pin(xml_text, folders):
     homes = {"thispc:/", "file://" + quote(os.path.expanduser("~"))}
     pos = next((i for i, b in enumerate(kids) if b.tag == "bookmark" and b.get("href") in homes), len(kids))
     for folder in folders:
-        href = "file://" + quote(os.path.abspath(folder))
+        remote = "://" in folder
+        href = folder.rstrip("/") if remote else "file://" + quote(os.path.abspath(folder))
         if href in have:
             continue
         b = ET.Element("bookmark", href=href)
-        ET.SubElement(b, "title").text = os.path.basename(os.path.abspath(folder)) or folder
+        u = urlsplit(href)
+        ET.SubElement(b, "title").text = (unquote(u.path.rstrip("/").rpartition("/")[2]) or u.hostname or href) if remote \
+            else os.path.basename(os.path.abspath(folder)) or folder
         info = ET.SubElement(b, "info")
         meta = ET.SubElement(info, "metadata", owner="http://freedesktop.org")
-        ET.SubElement(meta, "{%s}icon" % NS["bookmark"], name="folder")
+        ET.SubElement(meta, "{%s}icon" % NS["bookmark"], name="folder-network" if remote else "folder")
         root.insert(pos, b)
         pos += 1
         have.add(href)
@@ -46,8 +50,9 @@ def main(folders):
         subprocess.run(["/usr/libexec/fennek-first-login-places", path], check=True)
     with open(path, encoding="utf-8") as f:
         text = f.read()
-    # A file: its folder (that is where Quick access takes you).
-    new = pin(text, [f if os.path.isdir(f) else os.path.dirname(os.path.abspath(f)) for f in folders])
+    # file:// URLs become paths; a file: its folder (that is where Quick access takes you). Network folders stay URLs.
+    local = [unquote(urlsplit(f).path) if f.startswith("file:") else f for f in folders]
+    new = pin(text, [f if "://" in f or os.path.isdir(f) else os.path.dirname(os.path.abspath(f)) for f in local])
     tmp = path + ".fennek-new"
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(new)
@@ -66,6 +71,8 @@ def selftest():
     assert hrefs == ["file:///var/home/u/Desktop", "file:///var/home/u/Work%20Stuff", "thispc:/", "trash:/"], hrefs
     assert pin(out, ["/var/home/u/Work Stuff"]).count("Work%20Stuff") == 1, "pinned once"
     assert root.find("info") is not None, "KDE's version info kept"
+    net = pin(base, ["smb://nas/Family%20Photos/"])
+    assert 'href="smb://nas/Family%20Photos"' in net and "<title>Family Photos</title>" in net and "folder-network" in net, net
     print("selftest ok")
 
 
