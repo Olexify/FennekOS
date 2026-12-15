@@ -4,15 +4,18 @@ MimeType=application/x-executable;application/x-sharedlib;application/x-pie-exec
 Actions=block;allow
 X-KDE-Submenu=Firewall
 X-KDE-Submenu[uk]=Брандмауер
+X-KDE-Submenu[de]=Firewall
 
 [Desktop Action block]
 Name=Block internet access
 Name[uk]=Заблокувати доступ до інтернету
+Name[de]=Internetzugriff blockieren
 Icon=network-disconnect
 Exec=fennek-firewall block %f
 
 [Desktop Action allow]
 Name=Allow internet access
 Name[uk]=Дозволити доступ до інтернету
+Name[de]=Internetzugriff erlauben
 Icon=network-connect
 Exec=fennek-firewall allow %f

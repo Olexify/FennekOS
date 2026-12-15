@@ -5,22 +5,26 @@ MimeType=all/all;
 Actions=desktop;documents;usb
 X-KDE-Submenu=Send to
 X-KDE-Submenu[uk]=Надіслати
+X-KDE-Submenu[de]=Senden an
 X-KDE-Priority=TopLevel
 
 [Desktop Action desktop]
 Name=Desktop
 Name[uk]=Стільниця
+Name[de]=Desktop
 Icon=user-desktop
 Exec=/usr/libexec/fennek-send-to desktop %F
 
 [Desktop Action documents]
 Name=Documents
 Name[uk]=Документи
+Name[de]=Dokumente
 Icon=folder-documents
 Exec=/usr/libexec/fennek-send-to documents %F
 
 [Desktop Action usb]
 Name=USB drive
 Name[uk]=USB-накопичувач
+Name[de]=USB-Laufwerk
 Icon=drive-removable-media-usb
 Exec=/usr/libexec/fennek-send-to usb %F

@@ -1271,7 +1271,7 @@ msgid "Folders"
 msgstr "Ordner"
 
 msgid "Frequent folders"
-msgstr "Häufige Ordner"
+msgstr "Häufig verwendete Ordner"
 
 msgid "Network locations"
 msgstr "Netzwerkadressen"

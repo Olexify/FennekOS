@@ -4,27 +4,32 @@
   <mime-type type="inode/x-fennek-folder">
     <comment>Folders</comment>
     <comment xml:lang="uk">Теки</comment>
+    <comment xml:lang="de">Ordner</comment>
     <generic-icon name="folder"/>
   </mime-type>
   <mime-type type="inode/x-fennek-frequent">
     <comment>Frequent folders</comment>
     <comment xml:lang="uk">Часто використовувані теки</comment>
+    <comment xml:lang="de">Häufig verwendete Ordner</comment>
     <generic-icon name="folder"/>
   </mime-type>
   <mime-type type="inode/x-fennek-drive">
     <comment>Drives</comment>
     <comment xml:lang="uk">Диски</comment>
+    <comment xml:lang="de">Laufwerke</comment>
     <generic-icon name="drive-harddisk"/>
   </mime-type>
   <mime-type type="inode/x-fennek-network">
     <comment>Network locations</comment>
     <comment xml:lang="uk">Мережеві розташування</comment>
+    <comment xml:lang="de">Netzwerkadressen</comment>
     <generic-icon name="folder-network"/>
   </mime-type>
   <!-- Mapped network drives: in the same group (same heading), but their own type so only they get Disconnect. -->
   <mime-type type="inode/x-fennek-netdrive">
     <comment>Network locations</comment>
     <comment xml:lang="uk">Мережеві розташування</comment>
+    <comment xml:lang="de">Netzwerkadressen</comment>
     <generic-icon name="folder-network"/>
   </mime-type>
 </mime-info>
