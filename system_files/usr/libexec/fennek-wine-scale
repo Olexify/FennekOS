@@ -1,0 +1,79 @@
+#!/usr/bin/python3 -I
+"""fennek-wine-scale <dpi> <command…>: tell Wine how much this screen enlarges things, then run the command.
+Wine only looks at its own LogPixels, never at the desktop's setting: on a 200 % screen every program would be tiny.
+For a sandboxed program this runs inside the sandbox, so a link planted as user.reg leads nowhere new."""
+import os
+import re
+import sys
+from pathlib import Path
+
+SECTION = re.compile(rb"^\[Control Panel\\\\Desktop\][^\n]*\n(?:#[^\n]*\n)*", re.M)
+VALUE = re.compile(rb'^"LogPixels"=dword:([0-9a-fA-F]{8})\n', re.M)
+
+
+def with_dpi(reg, dpi, last):
+    """user.reg with this dpi, or None to leave it: nothing to change, or a value someone chose in Wine's own settings."""
+    section = SECTION.search(reg)
+    start = section.end() if section else len(reg)
+    end = reg.find(b"\n[", start - 1) + 1 or len(reg)
+    value = VALUE.search(reg, start, end) if section else None
+    now = int(value[1], 16) if value else 96
+    if now == dpi or now != (last or 96):
+        return None
+    line = b'"LogPixels"=dword:%08x\n' % dpi
+    if value:
+        return reg[:value.start()] + line + reg[value.end():]
+    if section:
+        return reg[:start] + line + reg[start:]
+    return reg + b"\n[Control Panel\\\\Desktop] 0\n" + line
+
+
+def apply(prefix, proton, dpi):
+    reg, mark = prefix / "user.reg", prefix / ".fennek-dpi"
+    source = reg
+    if not reg.exists():   # first start: Proton fills a new prefix with its own files, but keeps one that's already there
+        if dpi == 96 or not proton:
+            return
+        source = Path(proton) / "files/share/default_pfx/user.reg"
+    last = int(mark.read_text()) if mark.exists() else None
+    new = with_dpi(source.read_bytes(), dpi, last)
+    if new is None:
+        return
+    prefix.mkdir(parents=True, exist_ok=True)
+    part = prefix / ".fennek-user.reg"
+    part.write_bytes(new)
+    part.replace(reg)
+    mark.write_text(str(dpi))
+
+
+def selftest():
+    import tempfile
+    reg = (b'WINE REGISTRY Version 2\n\n[Control Panel\\\\Desktop] 17\n#time=1d\n"DragWidth"="4"\n\n'
+           b'[Software\\\\App] 17\n#time=1d\n"LogPixels"=dword:00000001\n')
+    two = with_dpi(reg, 192, None)
+    assert two == reg.replace(b'#time=1d\n"Drag', b'#time=1d\n"LogPixels"=dword:000000c0\n"Drag')
+    assert with_dpi(two, 192, 192) is None and with_dpi(two, 144, 192) == two.replace(b"c0\n", b"90\n", 1)
+    assert with_dpi(two, 144, None) is None and with_dpi(two, 144, 120) is None   # chosen in Wine's own settings
+    assert with_dpi(reg, 96, None) is None
+    assert VALUE.search(with_dpi(b"WINE REGISTRY Version 2\n", 120, None))[1] == b"00000078"
+    with tempfile.TemporaryDirectory() as tmp:
+        proton, prefix = Path(tmp) / "proton", Path(tmp) / "prefix"
+        (proton / "files/share/default_pfx").mkdir(parents=True)
+        (proton / "files/share/default_pfx/user.reg").write_bytes(reg)
+        apply(prefix, proton, 96)
+        assert not prefix.exists()
+        apply(prefix, proton, 192)
+        assert (prefix / "user.reg").read_bytes() == two
+        apply(prefix, None, 96)   # the big screen is gone
+        assert b'"LogPixels"=dword:00000060\n"Drag' in (prefix / "user.reg").read_bytes()
+    print("fennek-wine-scale: selftest ok")
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--selftest"]:
+        sys.exit(selftest())
+    try:
+        apply(Path(os.environ.get("WINEPREFIX") or Path.home() / "Games/umu/umu-default"), os.environ.get("PROTONPATH"), int(sys.argv[1]))
+    except (OSError, ValueError) as e:   # a wrong size is no reason not to start
+        print(f"fennek-wine-scale: {e}", file=sys.stderr)
+    os.execvp(sys.argv[2], sys.argv[2:])

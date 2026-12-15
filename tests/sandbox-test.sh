@@ -5,7 +5,7 @@ useradd -m -d /var/home/tester tester 2>/dev/null || useradd -M -d /var/home/tes
 systemd-machine-id-setup
 dnf -y -q install xwayland-satellite xwininfo xrdb xprop xdpyinfo wl-clipboard spectacle >/dev/null 2>&1; chmod 777 /out; rpm -q xwayland-satellite
 mkdir -p /tmp/.X11-unix /tmp/stub; chmod 1777 /tmp/.X11-unix; printf '#!/bin/sh\nexit 0\n' >/tmp/stub/kdialog; chmod +x /tmp/stub/kdialog
-cp /usr/bin/fennek-run-exe /tmp/run-cur
+install -m755 /sf/usr/bin/fennek-run-exe /tmp/run-cur; install -m755 /sf/usr/libexec/fennek-wine-scale /usr/libexec/fennek-wine-scale; /tmp/run-cur --selftest
 sed 's#"--unsetenv", "DBUS_SESSION_BUS_ADDRESS"#"--setenv", "DBUS_SESSION_BUS_ADDRESS", "disabled:"#' /tmp/run-cur >/tmp/run-fix
 sed 's#"--ro-bind-try", "/tmp/.X11-unix", "/tmp/.X11-unix"#"--ro-bind-try", "/tmp/.X11-unix/X" + display_env["DISPLAY"][1:], "/tmp/.X11-unix/X" + display_env["DISPLAY"][1:]#' /tmp/run-fix >/tmp/run-own
 chmod +x /tmp/run-*; diff /tmp/run-cur /tmp/run-own
@@ -19,7 +19,8 @@ for scale in 2; do
   xwayland-satellite :2$scale >/tmp/sat$scale.log 2>&1 & s=$!; sleep 3; say "scale $scale up, shared $old"; ls /tmp/.X11-unix | xargs
   { DISPLAY=:22 timeout -k 5 400 /tmp/run-own --sandbox ~/Downloads/one.exe 'Z:\var\home\tester\Shared\out.txt' </dev/null >/tmp/one.log 2>&1; say "warm up exit $?"; }
   auth=$(ls $XDG_RUNTIME_DIR/xauth_* 2>/dev/null | head -1)
-  for d in :2$scale "$old"; do
+  echo "kwinrc scale: $(kreadconfig6 --file kwinrc --group Xwayland --key Scale)"; grep -H LogPixels ~/.local/share/fennek/sandboxes/*/home/prefix/user.reg
+  for d in :2$scale; do
     unset XA; [ "$d" = "$old" ] && XA=$auth; x() { XAUTHORITY=${XA:-/dev/null} DISPLAY=$d timeout 5 "$@"; }
     echo "Xft.dpi: $((96*scale))" | x xrdb -nocpp -merge; echo "$d: $(x xrdb -query | xargs)"
     for how in window full; do

@@ -199,6 +199,21 @@ def wine_cmd(target, args):
     return [t, *args]
 
 
+def dpi_for(scale):
+    """The desktop's enlargement for older apps (KWin keeps it in kwinrc) as Wine's dots per inch: 2 -> 192."""
+    try:
+        return min(480, max(96, round(float(scale) * 96)))
+    except (ValueError, OverflowError):
+        return 96
+
+
+def sized(cmd):
+    """cmd, started so that Wine draws at this screen's size."""
+    scale = subprocess.run(["kreadconfig6", "--file", "kwinrc", "--group", "Xwayland", "--key", "Scale", "--default", "1"],
+                           capture_output=True, text=True).stdout.strip()
+    return ["/usr/libexec/fennek-wine-scale", str(dpi_for(scale)), *cmd]
+
+
 def proton_dir():
     """Newest Proton that umu downloaded, or None."""
     found = [p for d in (DATA / "umu/compatibilitytools", DATA / "Steam/compatibilitytools.d")
@@ -359,7 +374,8 @@ def bwrap_args(exe, args, box_home, shared, proton, runtime_dir, display_env, so
          "--overlay-src", str(DATA / "umu"), "--tmp-overlay", str(DATA / "umu"),
          "--overlay-src", str(proton), "--tmp-overlay", str(proton),
          "--unshare-pid", "--unshare-uts", "--die-with-parent", "--new-session",
-         "--unsetenv", "DBUS_SESSION_BUS_ADDRESS",
+         # Not just unset: then it asks the X server for one and gets another sandbox's, out of reach, and doesn't start.
+         "--setenv", "DBUS_SESSION_BUS_ADDRESS", "disabled:",
          "--setenv", "HOME", str(HOME), "--setenv", "WINEPREFIX", str(HOME / "prefix"),
          "--setenv", "PROTONPATH", str(proton), "--setenv", "UMU_RUNTIME_UPDATE", "0"]
     for node in NVIDIA_NODES:
@@ -777,6 +793,8 @@ def run_sandboxed(exe, digest, args, sound=False, box=None, inside=None):
     cmd = bwrap_args(exe, args, box_home, shared, proton, os.environ.get("XDG_RUNTIME_DIR"), os.environ,
                      sound=sound, wayland=wayland, resolv=resolv, uid=os.getuid(), gid=os.getgid(),
                      folders=[*extra, *binds], inside=inside, controllers=not reads_all_input(), disc=disc_volume(exe))
+    start = cmd.index("umu-run", cmd.index("--"))
+    cmd[start:] = sized(cmd[start:])   # inside the sandbox
     if not SECCOMP.is_file():   # never quietly weaker
         return say("The sandbox's system-call filter is missing; not running.", "error")
     # A program blocked in the firewall stays blocked in another .exe that sits in its folder.
@@ -793,7 +811,7 @@ def run_sandboxed(exe, digest, args, sound=False, box=None, inside=None):
 
 def run_trusted(exe, args):
     link_trusted_folders()
-    return keep_start_in_sync("trusted", trusted_drive(), lambda: subprocess.run(["umu-run", *wine_cmd(exe, args)], env={**os.environ, **umu_env()}).returncode)
+    return keep_start_in_sync("trusted", trusted_drive(), lambda: subprocess.run(sized(["umu-run", *wine_cmd(exe, args)]), env={**os.environ, **umu_env()}).returncode)
 
 
 def store_instead(name):
@@ -946,7 +964,9 @@ def selftest():
         assert not own_folder(no, places), f"{no}: never offered"
     assert not any("pipewire" in x or "pulse" in x for x in a), "no sound/microphone by default"
     assert "/tmp/.X11-unix" in a, "X11 only as fallback when Proton lacks Wine-Wayland"
+    assert a[a.index("DBUS_SESSION_BUS_ADDRESS") - 1:][:3] == ["--setenv", "DBUS_SESSION_BUS_ADDRESS", "disabled:"], "two sandboxes at once"
     assert a[-3:] == ["umu-run", "/var/home/u/App/setup.exe", "/S"]
+    assert [dpi_for(s) for s in ("1", "2", "1.25", "", "nan", "inf", "99", "0")] == [96, 192, 120, 96, 96, 96, 480, 96]
     w = with_seccomp(["bwrap", "--die-with-parent", "--", "x"], Path("/f.bpf"))
     assert w[:5] == ["sh", "-c", 'exec "$@" 10<"$0"', "/f.bpf", "bwrap"] and w[5:7] == ["--seccomp", "10"] and w[-2:] == ["--", "x"]
     assert wine_cmd(Path("/var/home/u/Setup.MSI"), ["/qb"]) == ["msiexec", "/i", "Z:\\var\\home\\u\\Setup.MSI", "/qb"]
