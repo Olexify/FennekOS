@@ -922,7 +922,7 @@ from_source() (
     rpm -K "$srpm" | grep -q 'signatures OK' || { echo "$pkg source package: signature not OK"; exit 1; }
     dnf -y builddep "./$srpm"
     rpm2cpio "$srpm" | cpio -idm --quiet
-    tar xf "$(ls ./*.tar.xz | head -1)"
+    tar xf "$(ls ./*.tar.[xg]z | head -1)"
     srcdir=$(find . -maxdepth 1 -mindepth 1 -type d | head -1)
     python3 "$patcher" "$srcdir"
     cmake -S "$srcdir" -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
@@ -950,6 +950,8 @@ from_source ark "$files/../src/ark-fennek/patch.py" "$(ls /usr/lib64/libkerfuffl
 from_source plasma-desktop "$files/../src/taskmanager-fennek/patch.py" /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.taskmanager.so:org.kde.plasma.taskmanager
 # Opening an .exe: always through fennek-run-exe, whichever way it's opened and wherever it lies (src/kio-fennek).
 from_source kf6-kio "$files/../src/kio-fennek/patch.py" "$(ls /usr/lib64/libKF6KIOGui.so.*.* 2>/dev/null | head -1):KF6KIOGui"
+# Sign-in screen, src/sddm-fennek/patch.py: no more sign-ins that hang for 30 seconds and end a minute later.
+from_source sddm "$files/../src/sddm-fennek/patch.py" /usr/bin/sddm-greeter-qt6:sddm-greeter-qt6
 # Settings in Start search (fennek-search's /settings runner): Settings' catalog as a plain list, only pages that
 # exist in this image (optional KDE pages may be missing, e.g. on ARM).
 python3 - <<'EOF'

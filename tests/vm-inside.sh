@@ -173,6 +173,8 @@ check "not listed on a public network" wait_listed inactive
 nmcli connection modify "$marked" connection.zone FennekOS-Sharing
 nmcli connection up "$marked" >/dev/null
 check "listed again back home" wait_listed active
+# A sign-in that lost its screen switch is ended 90 seconds in, with the desktop's programs still running.
+check "still signed in at the end, on the screen" sh -c "[ \"\$(loginctl show-user $user -p State --value)\" = active ]"
 as_user net usershare delete fennektest
 check "the last share closes the network" wait_zone FennekOS
 nmcli connection delete fennek-test >/dev/null
