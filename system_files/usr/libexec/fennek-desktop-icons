@@ -1,12 +1,17 @@
 #!/usr/bin/bash
-# Desktop icons for Home and the Recycle Bin (in the user's language), if the desktop has none yet. An older
+# Desktop icons for Home and the Recycle Bin, if the desktop has none yet. An older
 # "This PC" icon becomes Home (Home is that page now).
 set -u
 desk=$(xdg-user-dir DESKTOP 2>/dev/null)
 [ -n "$desk" ] && [ "$desk" != "$HOME" ] && mkdir -p "$desk" || exit 0
-case "${LANG:-}" in uk*) home="Домівка"; bin="Кошик" ;; *) home="Home"; bin="Recycle Bin" ;; esac
+# Names in every language Fennek speaks, so the icons follow a later change of language too.
+home='Name=Home\nName[uk]=Домівка\nName[de]=Persönlicher Ordner'
+bin='Name=Recycle Bin\nName[uk]=Кошик\nName[de]=Papierkorb'
 [ -f "$desk/this-pc.desktop" ] && grep -qs '^URL=thispc:/' "$desk/this-pc.desktop" && rm -f "$desk/this-pc.desktop"
+# Fennek's own icons from before they had every language (still with the name Fennek gave them): written again.
+grep -qs '^Name\[de\]=' "$desk/home.desktop" || ! grep -qsx 'Name=\(Home\|Домівка\)' "$desk/home.desktop" || rm -f "$desk/home.desktop"
+grep -qs '^Name\[de\]=' "$desk/recycle-bin.desktop" || ! grep -qsx 'Name=\(Recycle Bin\|Кошик\)' "$desk/recycle-bin.desktop" || rm -f "$desk/recycle-bin.desktop"
 grep -qsx "URL=file://$HOME" "$desk"/*.desktop \
-    || printf '[Desktop Entry]\nType=Link\nName=%s\nIcon=user-home\nURL=file://%s\n' "$home" "$HOME" > "$desk/home.desktop"
+    || printf "[Desktop Entry]\nType=Link\n$home\nIcon=user-home\nURL=file://%s\n" "$HOME" > "$desk/home.desktop"
 grep -qs '^URL=trash:/' "$desk"/*.desktop \
-    || printf '[Desktop Entry]\nType=Link\nName=%s\nIcon=user-trash-full\nEmptyIcon=user-trash\nURL=trash:/\n' "$bin" > "$desk/recycle-bin.desktop"
+    || printf "[Desktop Entry]\nType=Link\n$bin\nIcon=user-trash-full\nEmptyIcon=user-trash\nURL=trash:/\n" > "$desk/recycle-bin.desktop"
