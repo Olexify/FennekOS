@@ -424,6 +424,7 @@ h=$(mktemp -d); touch "$h/a b" "$h/c"
 /usr/libexec/fennek-hide "$h/a b" "$h/a b" "file://$h/c" && [ "$(cat "$h/.hidden")" = "$(printf 'a b\nc')" ] \
     && /usr/libexec/fennek-hide --unhide "$h/a b" && [ "$(cat "$h/.hidden")" = c ] && /usr/libexec/fennek-hide --unhide "$h/c" \
     && [ ! -e "$h/.hidden" ] && grep -q "^Exec=/usr/libexec/fennek-hide --unhide" /usr/share/kio/servicemenus/fennek-hide.desktop \
+    && grep -aq "/fennek-hide.desktop" /usr/bin/dolphin /usr/lib64/libdolphinprivate.so.* \
     || fail "Hide / Unhide keeps names and places"
 rm -rf "$h"
 h=$(mktemp -d); mkdir -p "$h/Desktop" "$h/cfg"; touch "$h/a.txt"

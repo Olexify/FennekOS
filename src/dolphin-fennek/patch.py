@@ -10,6 +10,8 @@
   4. Details pop-up only on purpose: resting the pointer on an item you selected (clicked) shows its details (size,
      dates, picture size, length; a folder: how many items) after a moment; passing over items shows nothing.
 
+  5-10. See the numbered comments below (the name Files, big thumbnails, a drive's Safely Remove, search, Hide or Unhide).
+
 Each change looks for an exact piece of Dolphin's code; if a new Dolphin version changed it, the build stops here
 with the piece named, instead of shipping a half-patched Files.
 
@@ -233,6 +235,41 @@ menu.write_text(t.replace(old, """    if (m_fileInfo.mimetype() == QLatin1String
     }
 
 """ + old), encoding="utf-8")
+# 10. Hide or Unhide in the right-click menu, whichever fits, not both (both for a selection that has some of each).
+t = menu.read_text(encoding="utf-8")
+for old, new in [
+    ("#include <KActionCollection>\n", "#include <KActionCollection>\n#include <KDesktopFileAction>\n"),
+    ("#include <QAction>\n", "#include <QAction>\n#include <QFile>\n#include <QFileInfo>\n"),
+    ("""    m_fileItemActions->addActionsTo(this, KFileItemActions::MenuActionSource::All, additionalActions);
+""", """    m_fileItemActions->addActionsTo(this, KFileItemActions::MenuActionSource::All, additionalActions);
+    // Fennek OS: the names in the folder's .hidden list decide (/usr/libexec/fennek-hide writes it).
+    int fennekHidden = 0;
+    QString fennekFolder;
+    QList<QByteArray> fennekList;
+    for (const KFileItem &item : std::as_const(m_selectedItems)) {
+        if (!item.isLocalFile()) {
+            continue;
+        }
+        const QFileInfo info(item.localPath());
+        if (fennekFolder != info.path()) {
+            fennekFolder = info.path();
+            QFile list(fennekFolder + QLatin1String("/.hidden"));
+            fennekList = list.open(QIODevice::ReadOnly) ? list.readAll().split('\\n') : QList<QByteArray>();
+        }
+        fennekHidden += fennekList.contains(QFile::encodeName(info.fileName())) ? 1 : 0;
+    }
+    const auto fennekActions = actions();
+    for (QAction *action : fennekActions) {
+        const auto service = action->data().value<KDesktopFileAction>();
+        if (service.desktopFilePath().endsWith(QLatin1String("/fennek-hide.desktop"))) {
+            action->setVisible(service.actionsKey() == QLatin1String("unhide") ? fennekHidden > 0 : fennekHidden < m_selectedItems.count());
+        }
+    }
+"""),
+]:
+    assert t.count(old) == 1, "dolphincontextmenu.cpp: " + old[:60]
+    t = t.replace(old, new)
+menu.write_text(t, encoding="utf-8")
 # 8. Searching for a file's name takes plain words: any order, brackets are just brackets, *.pdf means what it always has.
 query = pathlib.Path(sys.argv[1]) / "src" / "search" / "dolphinquery.cpp"
 t = query.read_text(encoding="utf-8")
