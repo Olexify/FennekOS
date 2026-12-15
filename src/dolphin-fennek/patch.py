@@ -253,8 +253,10 @@ for old, new in [
         const QFileInfo info(item.localPath());
         if (fennekFolder != info.path()) {
             fennekFolder = info.path();
-            QFile list(fennekFolder + QLatin1String("/.hidden"));
-            fennekList = list.open(QIODevice::ReadOnly) ? list.readAll().split('\\n') : QList<QByteArray>();
+            // A folder from elsewhere can hold anything under that name: only a plain file, and only its first 64 KiB.
+            const QFileInfo plain(fennekFolder + QLatin1String("/.hidden"));
+            QFile list(plain.filePath());
+            fennekList = plain.isFile() && !plain.isSymLink() && list.open(QIODevice::ReadOnly) ? list.read(65536).split('\\n') : QList<QByteArray>();
         }
         fennekHidden += fennekList.contains(QFile::encodeName(info.fileName())) ? 1 : 0;
     }
