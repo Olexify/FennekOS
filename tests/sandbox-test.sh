@@ -34,6 +34,8 @@ printf '%s\t%s\n' "$(sha256sum ~/Downloads/probe.exe | cut -d' ' -f1)" ~/Downloa
 mkdir -p ~/Documents ~/.config
 echo 'XDG_DOCUMENTS_DIR="$HOME/Documents"' > ~/.config/user-dirs.dirs
 
+kwriteconfig6 --file kwinrc --group Xwayland --key Scale 2   # as KWin leaves it on a screen at 200 %
+
 # Sandboxed: its $HOME/Shared is the real ~/Sandbox/probe-<id>; the real ~/secret.txt must be invisible.
 fennek-run-exe --sandbox ~/Downloads/probe.exe "$(win "$HOME/Shared/result.txt")" "$(win "$HOME/secret.txt")" >/tmp/sandboxed.log 2>&1 || true
 fennek-run-exe --trusted ~/Downloads/probe.exe "$(win "$HOME/trusted-result.txt")" "$(win "$HOME/secret.txt")" >/tmp/trusted.log 2>&1 || true
@@ -45,6 +47,10 @@ echo "== trusted ==";   cat ~/trusted-result.txt 2>/dev/null || { echo "FAIL: tr
 grep -q "^BLOCKED " "$box/result.txt" || { echo "FAIL: sandboxed program could read the secret"; exit 1; }
 grep -q "^OK " ~/trusted-result.txt   || { echo "FAIL: trusted program couldn't read the secret"; exit 1; }
 [ -e "$box/mine.txt" ] && [ -L "$old" ] || { echo "FAIL: the old short-named folder didn't move to the long name"; exit 1; }
+for p in ~/.local/share/fennek/sandboxes/probe-$id/home/prefix ~/Games/umu/umu-default; do
+    grep -q '^"LogPixels"=dword:000000c0' "$p/user.reg" || { echo "FAIL: programs are tiny on a 200 % screen ($p)"; exit 1; }
+done
+echo "programs get the screen's size"
 
 # What it saves to Documents: in its folder under Sandbox, or your own Documents if you trust it. No empty folders of Proton's.
 letter='C:\users\steamuser\Documents\letter.txt'

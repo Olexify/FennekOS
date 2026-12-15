@@ -12,6 +12,7 @@ grep -q '^SHELL=/bin/zsh' /etc/default/useradd             || fail "default shel
 zsh -ic 'typeset -f _zsh_autosuggest_start' >/dev/null 2>&1 || fail "zsh autosuggestions"
 if x86; then command -v umu-run >/dev/null || fail "umu-run"; else command -v FEXInterpreter >/dev/null && command -v muvm >/dev/null || fail "FEX (x86-64 programs on ARM)"; fi
 grep -q '^Exec=fennek-run-exe %f' /usr/share/applications/fennek-run-exe.desktop || fail "exe launcher"
+/usr/libexec/fennek-wine-scale --selftest >/dev/null || fail "classic programs at the screen's size"
 fennek-run-exe --selftest >/dev/null && grep -q "^Exec=fennek-run-exe --choose %f" /usr/share/kio/servicemenus/fennek-run-exe-choose.desktop || fail "run-exe selftest (remembered choices) + Choose how to run"
 grep -q '^application/x-ms-dos-executable=fennek-run-exe.desktop' /etc/xdg/mimeapps.list || fail "exe default"
 [ -x /usr/libexec/fennek-open-image ] && grep -q '^application/vnd.efi.iso=fennek-open-image.desktop' /etc/xdg/mimeapps.list || fail "disc images open like a disc"
