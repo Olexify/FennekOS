@@ -231,8 +231,8 @@ assert t.count(old) == 1, "dolphincontextmenu.cpp: Open With moved"
 menu.write_text(t.replace(old, """    if (m_fileInfo.mimetype() == QLatin1String("inode/x-fennek-drive")) { // Fennek OS
         KFilePlacesModel *places = DolphinPlacesModelSingleton::instance().placesModel();
         const QModelIndex row = places->closestItem(m_fileInfo.targetUrl());
-        // The drive's own row: the system disk has none, and what's closest to it must not be offered instead.
-        if (places->isDevice(row) && places->url(row).matches(m_fileInfo.targetUrl(), QUrl::StripTrailingSlash)) {
+        // The drive's own row: never for the system disk, and what's closest to it must not be offered instead.
+        if (m_fileInfo.targetUrl().path() != QLatin1String("/") && places->isDevice(row) && places->url(row).matches(m_fileInfo.targetUrl(), QUrl::StripTrailingSlash)) {
             if (QAction *remove = places->teardownActionForIndex(row)) {
                 remove->setParent(this);
                 addAction(remove);
