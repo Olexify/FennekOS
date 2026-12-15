@@ -1,0 +1,1373 @@
+# Fennek OS: the words in Fennek's own windows, German.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Launch"
+msgstr "Starten"
+
+msgid "That didn't open."
+msgstr "Das konnte nicht geöffnet werden."
+
+msgid "Browse"
+msgstr "Durchsuchen"
+
+msgid "On this PC"
+msgstr "Auf diesem PC"
+
+msgid "A program, a file or folder on this PC, or a web address."
+msgstr "Ein Programm, eine Datei, ein Ordner auf diesem PC oder eine Webadresse."
+
+msgid "Close"
+msgstr "Schließen"
+
+msgid "As administrator"
+msgstr "Als Administrator"
+
+msgid "Runs the command with administrator rights in a terminal (asks for your password)."
+msgstr "Führt den Befehl mit Administratorrechten in einem Terminal aus (fragt nach Ihrem Passwort)."
+
+msgid "In a terminal"
+msgstr "In einem Terminal"
+
+msgid "Shows the command's output in a terminal that stays open."
+msgstr "Zeigt die Ausgabe des Befehls in einem Terminal an, das geöffnet bleibt."
+
+msgid "Browse…"
+msgstr "Durchsuchen…"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Open"
+msgstr "Öffnen"
+
+msgid "Return to the latest version?"
+msgstr "Zur neuesten Version zurückkehren?"
+
+msgid "Install the build from %1?"
+msgstr "Build vom %1 installieren?"
+
+msgid "Fennek OS goes back to the newest version and gets updates again. It takes effect after a restart."
+msgstr "Fennek OS kehrt zur neuesten Version zurück und erhält wieder Updates. Die Änderung wird nach einem Neustart wirksam."
+
+msgid "This earlier build misses newer security fixes and gets no updates until you return to the latest. Your files and apps are kept. It takes effect after a restart."
+msgstr "Diesem älteren Build fehlen neuere Sicherheitskorrekturen und es erhält keine Updates, bis Sie zur neuesten Version zurückkehren. Ihre Dateien und Apps bleiben erhalten. Die Änderung wird nach einem Neustart wirksam."
+
+msgid "Install the NVIDIA edition?"
+msgstr "NVIDIA-Edition installieren?"
+
+msgid "Install the standard edition?"
+msgstr "Standard-Edition installieren?"
+
+msgid "It downloads now (a few GB) and takes effect after a restart. Your files, apps and settings are kept, and updates keep coming for the new edition."
+msgstr "Der Download startet jetzt (einige GB) und wird nach einem Neustart wirksam. Ihre Dateien, Apps und Einstellungen bleiben erhalten, und Sie erhalten weiterhin Updates für die neue Edition."
+
+msgid "Version %1"
+msgstr "Version %1"
+
+msgid "build %1"
+msgstr "Build %1"
+
+msgid "installed %1"
+msgstr "installiert %1"
+
+msgid "Part %1 of %2"
+msgstr "Teil %1 von %2"
+
+msgid "%1 in total"
+msgstr "%1 insgesamt"
+
+msgid "You're on an earlier build (%1). It gets no updates and misses newer security fixes."
+msgstr "Sie verwenden ein älteres Build (%1). Es erhält keine Updates und ihm fehlen neuere Sicherheitskorrekturen."
+
+msgid "Automatic updates are paused until %1."
+msgstr "Automatische Updates sind bis %1 pausiert."
+
+msgid "Off: automatic updates wait for a normal connection. Checking and installing by hand always works. Mark a Wi-Fi as metered in its network settings."
+msgstr "Aus: Automatische Updates warten auf eine normale Verbindung. Manuelles Suchen und Installieren funktioniert immer. Markieren Sie ein WLAN in den Netzwerkeinstellungen als getaktet."
+
+msgid "YOU ARE HERE"
+msgstr "SIE SIND HIER"
+
+msgid "For when a recent change gets in your way. Earlier builds miss newer security fixes and get no updates until you return to the latest version. Your files and apps are kept; usually Go back to the previous version (above) is all you need."
+msgstr "Wenn Ihnen eine aktuelle Änderung Probleme bereitet. Älteren Builds fehlen neuere Sicherheitskorrekturen und sie erhalten keine Updates, bis Sie zur neuesten Version zurückkehren. Ihre Dateien und Apps bleiben erhalten; meist reicht „Zur vorherigen Version zurückkehren“ (oben) aus."
+
+msgid "Monday"
+msgstr "Montag"
+
+msgid "Tuesday"
+msgstr "Dienstag"
+
+msgid "Wednesday"
+msgstr "Mittwoch"
+
+msgid "Thursday"
+msgstr "Donnerstag"
+
+msgid "Friday"
+msgstr "Freitag"
+
+msgid "Saturday"
+msgstr "Samstag"
+
+msgid "Sunday"
+msgstr "Sonntag"
+
+msgid "An update is ready"
+msgstr "Ein Update ist bereit"
+
+msgid "Checking for updates…"
+msgstr "Suche nach Updates…"
+
+msgid "Updating in the background…"
+msgstr "Wird im Hintergrund aktualisiert…"
+
+msgid "Getting ready…"
+msgstr "Wird vorbereitet…"
+
+msgid "Downloading the update…"
+msgstr "Update wird heruntergeladen…"
+
+msgid "Installing…"
+msgstr "Wird installiert…"
+
+msgid "Finishing…"
+msgstr "Wird abgeschlossen…"
+
+msgid "An update is available"
+msgstr "Ein Update ist verfügbar"
+
+msgid "That didn't work"
+msgstr "Das hat nicht funktioniert"
+
+msgid "You're up to date"
+msgstr "Sie sind auf dem neuesten Stand"
+
+msgid "Restart to finish. Your files and apps stay as they are."
+msgstr "Zum Abschließen neu starten. Ihre Dateien und Apps bleiben unverändert."
+
+msgid "It downloads in the background; you finish it with a restart."
+msgstr "Es wird im Hintergrund heruntergeladen; Sie schließen es mit einem Neustart ab."
+
+msgid "Check your internet connection and try again."
+msgstr "Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut."
+
+msgid "You can keep working; this window can stay open or be closed."
+msgstr "Sie können weiterarbeiten; dieses Fenster kann geöffnet bleiben oder geschlossen werden."
+
+msgid "Checked just now."
+msgstr "Gerade eben geprüft."
+
+msgid "You're on a metered connection: automatic updates wait. You can still update now."
+msgstr "Sie nutzen eine getaktete Verbindung: Automatische Updates warten. Sie können trotzdem jetzt aktualisieren."
+
+msgid "Updates arrive by themselves; you can also check now."
+msgstr "Updates werden automatisch geladen; Sie können auch jetzt suchen."
+
+msgid "Check"
+msgstr "Prüfen"
+
+msgid "Download"
+msgstr "Herunterladen"
+
+msgid "Install"
+msgstr "Installieren"
+
+msgid "Restart"
+msgstr "Neu starten"
+
+msgid "Return to the latest version"
+msgstr "Zur neuesten Version zurückkehren"
+
+msgid "Resume"
+msgstr "Fortsetzen"
+
+msgid "Automatic updates"
+msgstr "Automatische Updates"
+
+msgid "Fennek OS:"
+msgstr "Fennek OS:"
+
+msgid "Download updates by themselves"
+msgstr "Updates automatisch herunterladen"
+
+msgid "When:"
+msgstr "Wann:"
+
+msgid "About once a day"
+msgstr "Etwa einmal täglich"
+
+msgid "Every day at"
+msgstr "Täglich um"
+
+msgid "Every week on"
+msgstr "Wöchentlich am"
+
+msgid "Pause:"
+msgstr "Pausieren:"
+
+msgid "Don't pause"
+msgstr "Nicht pausieren"
+
+msgid "For 1 week"
+msgstr "Für 1 Woche"
+
+msgid "For 2 weeks"
+msgstr "Für 2 Wochen"
+
+msgid "For 4 weeks"
+msgstr "Für 4 Wochen"
+
+msgid "Metered connections:"
+msgstr "Getaktete Verbindungen:"
+
+msgid "Download there too (phone hotspot, mobile data)"
+msgstr "Auch dort herunterladen (Handy-Hotspot, mobile Daten)"
+
+msgid "Store apps:"
+msgstr "Store-Apps:"
+
+msgid "Update by themselves"
+msgstr "Automatisch aktualisieren"
+
+msgid "Updates download quietly and are installed when you restart; nothing restarts on its own."
+msgstr "Updates werden im Hintergrund heruntergeladen und beim Neustart installiert; nichts startet von selbst neu."
+
+msgid "Recovery"
+msgstr "Wiederherstellung"
+
+msgid "Something broke after an update:"
+msgstr "Nach einem Update funktioniert etwas nicht:"
+
+msgid "Go back to the previous version"
+msgstr "Zur vorherigen Version zurückkehren"
+
+msgid "Your files:"
+msgstr "Ihre Dateien:"
+
+msgid "Backup and restore"
+msgstr "Sicherung und Wiederherstellung"
+
+msgid "An earlier version of one file: right-click it in Files, then Previous versions."
+msgstr "Eine frühere Version einer Datei: Rechtsklick in Dateien, dann „Frühere Versionen“."
+
+msgid "Your Fennek trail"
+msgstr "Ihr Fennek-Verlauf"
+
+msgid "The milestones of Fennek OS, and what each one brought."
+msgstr "Die Meilensteine von Fennek OS und was jeder einzelne gebracht hat."
+
+msgid "Graphics"
+msgstr "Grafik"
+
+msgid "Secure Boot is on, so this computer first has to trust the NVIDIA driver's signature. It takes a minute and one restart."
+msgstr "Secure Boot ist aktiviert, daher muss dieser Computer zuerst der Signatur des NVIDIA-Treibers vertrauen. Das dauert eine Minute und erfordert einen Neustart."
+
+msgid "This computer has an NVIDIA graphics card. The NVIDIA edition of Fennek OS brings NVIDIA's own driver: full speed for games and video apps, NVIDIA Settings and NV Broadcast."
+msgstr "Dieser Computer hat eine NVIDIA-Grafikkarte. Die NVIDIA-Edition von Fennek OS enthält den eigenen Treiber von NVIDIA: volle Leistung für Spiele und Video-Apps, NVIDIA Settings und NV Broadcast."
+
+msgid "This computer has no NVIDIA graphics card, so the standard edition of Fennek OS suits it better."
+msgstr "Dieser Computer hat keine NVIDIA-Grafikkarte, daher passt die Standard-Edition von Fennek OS besser."
+
+msgid "Set it up"
+msgstr "Einrichten"
+
+msgid "Install the NVIDIA edition"
+msgstr "NVIDIA-Edition installieren"
+
+msgid "Install the standard edition"
+msgstr "Standard-Edition installieren"
+
+msgid "Downloading. This can take a while; you can keep working."
+msgstr "Wird heruntergeladen. Das kann eine Weile dauern; Sie können weiterarbeiten."
+
+msgid "Advanced: install an earlier version"
+msgstr "Erweitert: Ältere Version installieren"
+
+msgid "Refresh the list"
+msgstr "Liste aktualisieren"
+
+msgid "Show earlier versions"
+msgstr "Ältere Versionen anzeigen"
+
+msgid "This PC hasn't been updated for %1 day. Updates bring security fixes: check for updates."
+msgid_plural "This PC hasn't been updated for %1 days. Updates bring security fixes: check for updates."
+msgstr[0] "Dieser PC wurde seit %1 Tag nicht aktualisiert. Updates bringen Sicherheitskorrekturen: Suchen Sie nach Updates."
+msgstr[1] "Dieser PC wurde seit %1 Tagen nicht aktualisiert. Updates bringen Sicherheitskorrekturen: Suchen Sie nach Updates."
+
+msgid "Choose an app"
+msgstr "App auswählen"
+
+msgid "Firewall"
+msgstr "Firewall"
+
+msgid "Nothing on the network can reach this PC unless the desktop needs it. You choose which apps may use the internet."
+msgstr "Nichts im Netzwerk kann diesen PC erreichen, sofern der Desktop es nicht benötigt. Sie legen fest, welche Apps das Internet nutzen dürfen."
+
+msgid "Public: nothing can connect"
+msgstr "Öffentlich: Nichts kann sich verbinden"
+
+msgid "Home or work"
+msgstr "Privat oder Arbeit"
+
+msgid "Home, sharing folders"
+msgstr "Privat, mit Ordnerfreigabe"
+
+msgid "Online now"
+msgstr "Jetzt online"
+
+msgid "Blocked"
+msgstr "Blockiert"
+
+msgid "Home or work: other devices can find printers and pair your phone"
+msgstr "Privat oder Arbeit: Andere Geräte können Drucker finden und Ihr Smartphone koppeln"
+
+msgid "Home, sharing folders: other computers here can open folders you share"
+msgstr "Privat, mit Ordnerfreigabe: Andere Computer hier können freigegebene Ordner öffnen"
+
+msgid "Public (café, airport, hotel): nothing can connect to this PC"
+msgstr "Öffentlich (Café, Flughafen, Hotel): Nichts kann sich mit diesem PC verbinden"
+
+msgid "Using the internet now"
+msgstr "Nutzt gerade das Internet"
+
+msgid "Click an app to see where it lives, its processes and each connection."
+msgstr "Klicken Sie auf eine App, um ihren Speicherort, ihre Prozesse und jede Verbindung zu sehen."
+
+msgid "No app is online right now"
+msgstr "Derzeit ist keine App online"
+
+msgid "Block"
+msgstr "Blockieren"
+
+msgid "Program"
+msgstr "Programm"
+
+msgid "Apps without internet"
+msgstr "Apps ohne Internet"
+
+msgid "No app is blocked"
+msgstr "Keine App ist blockiert"
+
+msgid "Every app can use the internet. Block one above, or by name below."
+msgstr "Jede App darf das Internet nutzen. Blockieren Sie oben eine App oder unten nach Namen."
+
+msgid "Allow internet"
+msgstr "Internet erlauben"
+
+msgid "App name (for example firefox) or a .exe file"
+msgstr "App-Name (z. B. firefox) oder eine .exe-Datei"
+
+msgid "Block internet"
+msgstr "Internet blockieren"
+
+msgid "In a terminal: fennek-firewall block NAME"
+msgstr "Im Terminal: fennek-firewall block NAME"
+
+msgid "No app"
+msgstr "Keine App"
+
+msgid "Process"
+msgstr "Prozess"
+
+msgid "Processes"
+msgstr "Prozesse"
+
+msgid "… and %1 more"
+msgstr "… und %1 weitere"
+
+msgid "%1 app"
+msgid_plural "%1 apps"
+msgstr[0] "%1 App"
+msgstr[1] "%1 Apps"
+
+msgid "%1 connection"
+msgid_plural "%1 connections"
+msgstr[0] "%1 Verbindung"
+msgstr[1] "%1 Verbindungen"
+
+msgid "Restart now"
+msgstr "Jetzt neu starten"
+
+msgid "Install now"
+msgstr "Jetzt installieren"
+
+msgid "Check for updates"
+msgstr "Nach Updates suchen"
+
+msgid "In a terminal:"
+msgstr "Im Terminal:"
+
+msgid "In a terminal, update them now:"
+msgstr "Im Terminal jetzt aktualisieren:"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Find a setting"
+msgstr "Einstellung suchen"
+
+msgid "Home"
+msgstr "Startseite"
+
+msgid "Support Fennek OS"
+msgstr "Fennek OS unterstützen"
+
+msgid "All KDE settings"
+msgstr "Alle KDE-Einstellungen"
+
+msgid "Back"
+msgstr "Zurück"
+
+msgid "Results"
+msgstr "Ergebnisse"
+
+msgid "Local account · Fennek OS"
+msgstr "Lokales Konto · Fennek OS"
+
+msgid "Restart to finish the update"
+msgstr "Zum Abschließen des Updates neu starten"
+
+msgid "Updates are automatic"
+msgstr "Updates erfolgen automatisch"
+
+msgid "Firewall: public network"
+msgstr "Firewall: Öffentliches Netzwerk"
+
+msgid "Firewall: home network"
+msgstr "Firewall: Heimnetzwerk"
+
+msgid "No settings match “%1”"
+msgstr "Keine Einstellungen für „%1“ gefunden"
+
+msgid "System"
+msgstr "System"
+
+msgid "Display, sound, notifications, power"
+msgstr "Anzeige, Ton, Benachrichtigungen, Energie"
+
+msgid "Battery & app usage"
+msgstr "Akku & App-Nutzung"
+
+msgid "Which apps used the battery"
+msgstr "Welche Apps den Akku genutzt haben"
+
+msgid "Free up space"
+msgstr "Speicherplatz freigeben"
+
+msgid "Recycle Bin, temporary files, unused app parts; what uses space"
+msgstr "Papierkorb, temporäre Dateien, ungenutzte App-Teile; was Speicherplatz belegt"
+
+msgid "Devices"
+msgstr "Geräte"
+
+msgid "Bluetooth, printers, mouse, keyboard"
+msgstr "Bluetooth, Drucker, Maus, Tastatur"
+
+msgid "Network & Internet"
+msgstr "Netzwerk & Internet"
+
+msgid "Wi-Fi, VPN, firewall"
+msgstr "WLAN, VPN, Firewall"
+
+msgid "Appearance"
+msgstr "Erscheinungsbild"
+
+msgid "Background, colors, themes, fonts"
+msgstr "Hintergrund, Farben, Designs, Schriftarten"
+
+msgid "Personalize"
+msgstr "Personalisieren"
+
+msgid "Theme, text size and typeface"
+msgstr "Design, Textgröße und Schriftart"
+
+msgid "Taskbar"
+msgstr "Taskleiste"
+
+msgid "Hide it, small buttons, combine, peek, displays"
+msgstr "Ausblenden, kleine Schaltflächen, gruppieren, Vorschau, Bildschirme"
+
+msgid "Restore taskbar & Start"
+msgstr "Taskleiste & Startmenü wiederherstellen"
+
+msgid "Back to the default layout if something got moved or removed"
+msgstr "Zurück zum Standardlayout, falls etwas verschoben oder entfernt wurde"
+
+msgid "Apps"
+msgstr "Apps"
+
+msgid "Installed apps, default apps, startup apps"
+msgstr "Installierte Apps, Standard-Apps, Autostart-Apps"
+
+msgid "Installed apps"
+msgstr "Installierte Apps"
+
+msgid "See what you added, how big it is, remove it"
+msgstr "Sehen, was Sie hinzugefügt haben, wie groß es ist und es entfernen"
+
+msgid "Get more apps"
+msgstr "Weitere Apps erhalten"
+
+msgid "Store"
+msgstr "Store"
+
+msgid "Accounts"
+msgstr "Konten"
+
+msgid "Your account, other people"
+msgstr "Ihr Konto, weitere Personen"
+
+msgid "Time & Language"
+msgstr "Zeit & Sprache"
+
+msgid "Date, region, language"
+msgstr "Datum, Region, Sprache"
+
+msgid "Accessibility"
+msgstr "Barrierefreiheit"
+
+msgid "Assistive features, keyboard shortcuts"
+msgstr "Bedienungshilfen, Tastenkürzel"
+
+msgid "Make text bigger"
+msgstr "Text vergrößern"
+
+msgid "Text size for everything on the screen"
+msgstr "Textgröße für alles auf dem Bildschirm"
+
+msgid "Privacy & Security"
+msgstr "Datenschutz & Sicherheit"
+
+msgid "Firewall, quarantine, permissions"
+msgstr "Firewall, Quarantäne, Berechtigungen"
+
+msgid "Choose which apps may use the internet"
+msgstr "Wählen Sie, welche Apps das Internet nutzen dürfen"
+
+msgid "Quarantine"
+msgstr "Quarantäne"
+
+msgid "Downloads the antivirus blocked"
+msgstr "Vom Virenschutz blockierte Downloads"
+
+msgid "App permissions"
+msgstr "App-Berechtigungen"
+
+msgid "What each app may do outside its box"
+msgstr "Was jede App außerhalb ihrer Sandbox darf"
+
+msgid "Device encryption"
+msgstr "Geräteverschlüsselung"
+
+msgid "Whether your files are encrypted; make a recovery key"
+msgstr "Ob Ihre Dateien verschlüsselt sind; Wiederherstellungsschlüssel erstellen"
+
+msgid "Privacy policy"
+msgstr "Datenschutzerklärung"
+
+msgid "Every connection Fennek OS makes"
+msgstr "Jede Verbindung, die Fennek OS herstellt"
+
+msgid "Update & Recovery"
+msgstr "Update & Wiederherstellung"
+
+msgid "Updates, backup, previous versions"
+msgstr "Updates, Sicherung, frühere Versionen"
+
+msgid "Updates"
+msgstr "Updates"
+
+msgid "Status, automatic updates, schedule, pause"
+msgstr "Status, automatische Updates, Zeitplan, pausieren"
+
+msgid "Store app updates"
+msgstr "Store-App-Updates"
+
+msgid "Update Store apps now"
+msgstr "Store-Apps jetzt aktualisieren"
+
+msgid "Go back"
+msgstr "Zurückkehren"
+
+msgid "Undo the last update, keep your files"
+msgstr "Letztes Update rückgängig machen, Ihre Dateien behalten"
+
+msgid "Reset desktop settings"
+msgstr "Desktop-Einstellungen zurücksetzen"
+
+msgid "Back to how Fennek OS starts, keep your files and apps"
+msgstr "Zurück zum Auslieferungszustand von Fennek OS, Ihre Dateien und Apps bleiben erhalten"
+
+msgid "Backup"
+msgstr "Sicherung"
+
+msgid "Copy your folders to a USB drive"
+msgstr "Ihre Ordner auf einen USB-Stick kopieren"
+
+msgid "Free and made by one person: how to help"
+msgstr "Kostenlos und von einer Person entwickelt: So können Sie helfen"
+
+msgid "This network"
+msgstr "Dieses Netzwerk"
+
+msgid "Task Manager"
+msgstr "Task-Manager"
+
+msgid "Processor"
+msgstr "Prozessor"
+
+msgid "Memory"
+msgstr "Arbeitsspeicher"
+
+msgid "Disk"
+msgstr "Datenträger"
+
+msgid "Network"
+msgstr "Netzwerk"
+
+msgid "Background services"
+msgstr "Hintergrunddienste"
+
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "System services"
+msgstr "Systemdienste"
+
+msgid "paused"
+msgstr "pausiert"
+
+msgid "limited"
+msgstr "eingeschränkt"
+
+msgid "%1 of %2"
+msgstr "%1 von %2"
+
+msgid "%1 in all"
+msgstr "%1 insgesamt"
+
+msgid "you"
+msgstr "Sie"
+
+msgid "Started by %1 (PID %2)"
+msgstr "Gestartet von %1 (PID %2)"
+
+msgid "That didn't work."
+msgstr "Das hat nicht funktioniert."
+
+msgid "Performance"
+msgstr "Leistung"
+
+msgid "App history"
+msgstr "App-Verlauf"
+
+msgid "Startup"
+msgstr "Autostart"
+
+msgid "Users"
+msgstr "Benutzer"
+
+msgid "Details"
+msgstr "Details"
+
+msgid "Services"
+msgstr "Dienste"
+
+msgid "Find a service"
+msgstr "Dienst suchen"
+
+msgid "Find an app or process"
+msgstr "App oder Prozess suchen"
+
+msgid "Click a row to see what's inside it."
+msgstr "Klicken Sie auf eine Zeile, um ihren Inhalt anzuzeigen."
+
+msgid "The computer's services ask for an administrator's password to start or stop."
+msgstr "Zum Starten oder Beenden von Systemdiensten ist das Administratorpasswort erforderlich."
+
+msgid "Run new task"
+msgstr "Neuen Task ausführen"
+
+msgid "End task"
+msgstr "Task beenden"
+
+msgid "End process"
+msgstr "Prozess beenden"
+
+msgid "Start"
+msgstr "Starten"
+
+msgid "Stop"
+msgstr "Stoppen"
+
+msgid "Pause"
+msgstr "Pausieren"
+
+msgid "Remove the processor limit"
+msgstr "Prozessorbegrenzung aufheben"
+
+msgid "Limit to half the processor"
+msgstr "Auf halbe Prozessorleistung begrenzen"
+
+msgid "Check with VirusTotal"
+msgstr "Mit VirusTotal prüfen"
+
+msgid "Open file location"
+msgstr "Dateispeicherort öffnen"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "End"
+msgstr "Beenden"
+
+msgid "End just this process"
+msgstr "Nur diesen Prozess beenden"
+
+msgid "More detail…"
+msgstr "Mehr Details…"
+
+msgid "KDE's System Monitor: per-core graphs, sensors, history"
+msgstr "KDE-Systemüberwachung: Diagramme pro Kern, Sensoren, Verlauf"
+
+msgid "% used, the last 60 seconds"
+msgstr "% ausgelastet, letzte 60 Sekunden"
+
+msgid "% in use, the last 60 seconds"
+msgstr "% belegt, letzte 60 Sekunden"
+
+msgid "Read and write speed, the last 60 seconds"
+msgstr "Lese- und Schreibgeschwindigkeit, letzte 60 Sekunden"
+
+msgid "Send and receive speed, the last 60 seconds"
+msgstr "Sende- und Empfangsgeschwindigkeit, letzte 60 Sekunden"
+
+msgid "Utilisation"
+msgstr "Auslastung"
+
+msgid "Cores"
+msgstr "Kerne"
+
+msgid "Threads"
+msgstr "Threads"
+
+msgid "Up time"
+msgstr "Laufzeit"
+
+msgid "In use"
+msgstr "Belegt"
+
+msgid "Available"
+msgstr "Verfügbar"
+
+msgid "Cached"
+msgstr "Zwischengespeichert"
+
+msgid "Swap in use"
+msgstr "Swap belegt"
+
+msgid "Read"
+msgstr "Lesen"
+
+msgid "Write"
+msgstr "Schreiben"
+
+msgid "Receive"
+msgstr "Empfangen"
+
+msgid "Send"
+msgstr "Senden"
+
+msgid "Signed in"
+msgstr "Angemeldet"
+
+msgid "Started by the system"
+msgstr "Vom System gestartet"
+
+msgid "Service"
+msgstr "Dienst"
+
+msgid "For"
+msgstr "Für"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "No service matches"
+msgstr "Kein passender Dienst"
+
+msgid "No services to show"
+msgstr "Keine Dienste anzuzeigen"
+
+msgid "The list of services couldn't be read on this system."
+msgstr "Die Liste der Dienste konnte auf diesem System nicht gelesen werden."
+
+msgid "%1 process"
+msgid_plural "%1 processes"
+msgstr[0] "%1 Prozess"
+msgstr[1] "%1 Prozesse"
+
+msgid "Programs"
+msgstr "Programme"
+
+msgid "Harmful files found:"
+msgstr "Schädliche Dateien gefunden:"
+
+msgid "Restored to: %1"
+msgstr "Wiederhergestellt nach: %1"
+
+msgid "Updated %1"
+msgstr "Aktualisiert %1"
+
+msgid "from %1"
+msgstr "von %1"
+
+msgid "These were flagged as harmful. Restore only if you're sure it's a false alarm: opening real malware can damage your files."
+msgstr "Diese Dateien wurden als schädlich eingestuft. Stellen Sie sie nur wieder her, wenn Sie sicher sind, dass es ein Fehlalarm ist: Das Öffnen echter Schadsoftware kann Ihre Dateien beschädigen."
+
+msgid "Nothing harmful found."
+msgstr "Nichts Schädliches gefunden."
+
+msgid "The scan didn't finish."
+msgstr "Die Prüfung wurde nicht abgeschlossen."
+
+msgid "Downloads that were blocked as harmful, kept where they can't do anything."
+msgstr "Downloads, die als schädlich blockiert wurden und sicher isoliert aufbewahrt werden."
+
+msgid "Download guard"
+msgstr "Download-Schutz"
+
+msgid "On: new downloads are checked"
+msgstr "Ein: Neue Downloads werden geprüft"
+
+msgid "Off"
+msgstr "Aus"
+
+msgid "Virus definitions"
+msgstr "Virendefinitionen"
+
+msgid "Not downloaded yet"
+msgstr "Noch nicht heruntergeladen"
+
+msgid "In quarantine"
+msgstr "In Quarantäne"
+
+msgid "Nothing"
+msgstr "Nichts"
+
+msgid "Blocked files"
+msgstr "Blockierte Dateien"
+
+msgid "Nothing in quarantine"
+msgstr "Nichts in Quarantäne"
+
+msgid "No downloads were blocked. If one is, it lands here, harmless, until you decide."
+msgstr "Es wurden keine Downloads blockiert. Falls doch, landen sie harmlos hier, bis Sie entscheiden."
+
+msgid "Delete permanently"
+msgstr "Dauerhaft löschen"
+
+msgid "Restore…"
+msgstr "Wiederherstellen…"
+
+msgid "Check something now"
+msgstr "Jetzt etwas prüfen"
+
+msgid "Scan a folder…"
+msgstr "Ordner prüfen…"
+
+msgid "With the built-in scanner. In a terminal: clamscan -r FOLDER"
+msgstr "Mit dem integrierten Scanner. Im Terminal: clamscan -r FOLDER"
+
+msgid "Check a file with VirusTotal…"
+msgstr "Datei mit VirusTotal prüfen…"
+
+msgid "Looks up the file's fingerprint at VirusTotal (70+ scanners). The file itself is never uploaded."
+msgstr "Prüft den Fingerabdruck der Datei bei VirusTotal (70+ Scanner). Die Datei selbst wird niemals hochgeladen."
+
+msgid "Restore %1 file?"
+msgid_plural "Restore %1 files?"
+msgstr[0] "%1 Datei wiederherstellen?"
+msgstr[1] "%1 Dateien wiederherstellen?"
+
+msgid "%1 file"
+msgid_plural "%1 files"
+msgstr[0] "%1 Datei"
+msgstr[1] "%1 Dateien"
+
+msgid "Not backed up yet"
+msgstr "Noch nicht gesichert"
+
+msgid "Last backup: %1"
+msgstr "Letzte Sicherung: %1"
+
+msgid " · connected"
+msgstr " · verbunden"
+
+msgid " · not connected"
+msgstr " · nicht verbunden"
+
+msgid "Keeps a copy of your Documents, Pictures, Music, Videos and Desktop on a USB drive. Every hour while the drive is connected, the copy is brought up to date. Files you change or delete are not lost: their earlier versions are kept on the drive for a year."
+msgstr "Speichert eine Kopie Ihrer Ordner Dokumente, Bilder, Musik, Videos und Arbeitsfläche auf einem USB-Laufwerk. Solange das Laufwerk verbunden ist, wird die Kopie stündlich aktualisiert. Geänderte oder gelöschte Dateien gehen nicht verloren: Frühere Versionen bleiben ein Jahr lang auf dem Laufwerk erhalten."
+
+msgid "Back up now"
+msgstr "Jetzt sichern"
+
+msgid "Open backup"
+msgstr "Sicherung öffnen"
+
+msgid "Restore files"
+msgstr "Dateien wiederherstellen"
+
+msgid "Brings back what's missing here. Nothing you have now is replaced."
+msgstr "Stellt fehlende Dateien hier wieder her. Vorhandene Dateien werden nicht ersetzt."
+
+msgid "Turn off"
+msgstr "Ausschalten"
+
+msgid "Back up to another drive"
+msgstr "Auf anderem Laufwerk sichern"
+
+msgid "Choose a drive"
+msgstr "Laufwerk auswählen"
+
+msgid "%1 free of %2"
+msgstr "%1 frei von %2"
+
+msgid "Use this drive"
+msgstr "Dieses Laufwerk verwenden"
+
+msgid "Connect a USB drive to back up to."
+msgstr "Schließen Sie ein USB-Laufwerk für die Sicherung an."
+
+msgid "Backing up… this can take a while the first time."
+msgstr "Sicherung läuft… Beim ersten Mal kann dies eine Weile dauern."
+
+msgid "Internet"
+msgstr "Internet"
+
+msgid "Can go online"
+msgstr "Darf online gehen"
+
+msgid "Sound and microphone"
+msgstr "Ton und Mikrofon"
+
+msgid "Can play sound and hear the microphone"
+msgstr "Darf Ton wiedergeben und das Mikrofon nutzen"
+
+msgid "Camera, controllers and other devices"
+msgstr "Kamera, Controller und andere Geräte"
+
+msgid "Webcam, game controllers, USB devices"
+msgstr "Webcam, Gamecontroller, USB-Geräte"
+
+msgid "Start other programs on this PC"
+msgstr "Andere Programme auf diesem PC starten"
+
+msgid "For launchers: find and start emulators, games and tools outside its box"
+msgstr "Für Launcher: Emulatoren, Spiele und Werkzeuge außerhalb der Sandbox finden und starten"
+
+msgid "Documents"
+msgstr "Dokumente"
+
+msgid "Downloads"
+msgstr "Downloads"
+
+msgid "Pictures"
+msgstr "Bilder"
+
+msgid "Music"
+msgstr "Musik"
+
+msgid "Videos"
+msgstr "Videos"
+
+msgid "Everything in your home"
+msgstr "Alles in Ihrem persönlichen Ordner"
+
+msgid "The whole computer"
+msgstr "Der gesamte Computer"
+
+msgid "Ask each time"
+msgstr "Jedes Mal fragen"
+
+msgid "In a sandbox"
+msgstr "In einer Sandbox"
+
+msgid "In a sandbox, with sound"
+msgstr "In einer Sandbox, mit Ton"
+
+msgid "Without a sandbox (you trust it)"
+msgstr "Ohne Sandbox (vertrauenswürdig)"
+
+msgid "Whole computer"
+msgstr "Gesamter Computer"
+
+msgid "Your home"
+msgstr "Ihr persönlicher Ordner"
+
+msgid "Sound"
+msgstr "Ton"
+
+msgid "Starts programs"
+msgstr "Startet Programme"
+
+msgid "More (see below)"
+msgstr "Mehr (siehe unten)"
+
+msgid "Nothing outside its box"
+msgstr "Nichts außerhalb der Sandbox"
+
+msgid "Apps run in their own box. Here you choose what each one may reach outside it. Changes are saved at once and count from the app's next start."
+msgstr "Apps laufen in ihrer eigenen Sandbox. Hier legen Sie fest, worauf sie außerhalb zugreifen dürfen. Änderungen werden sofort gespeichert und gelten ab dem nächsten Start der App."
+
+msgid "No apps from the Store yet."
+msgstr "Noch keine Apps aus dem Store."
+
+msgid "Files it can see"
+msgstr "Sichtbare Dateien"
+
+msgid "Also: %1"
+msgstr "Außerdem: %1"
+
+msgid "Back to the app's own settings"
+msgstr "Zurück zu den eigenen Einstellungen der App"
+
+msgid "Classic programs"
+msgstr "Klassische Programme"
+
+msgid "Programs (.exe) you have run. In a sandbox they see only their own folder in Sandbox."
+msgstr "Programme (.exe), die Sie ausgeführt haben. In einer Sandbox sehen sie nur ihren eigenen Ordner in Sandbox."
+
+msgid "Programs (.exe) appear here after you run them once."
+msgstr "Programme (.exe) erscheinen hier, nachdem Sie sie einmal ausgeführt haben."
+
+msgid "Frame rate"
+msgstr "Bildrate"
+
+msgid "Also sees:"
+msgstr "Sieht außerdem:"
+
+msgid "Every permission, in detail…"
+msgstr "Alle Berechtigungen im Detail…"
+
+msgid "Light"
+msgstr "Hell"
+
+msgid "Dark"
+msgstr "Dunkel"
+
+msgid "That didn't work. Check the internet connection."
+msgstr "Das hat nicht geklappt. Prüfen Sie die Internetverbindung."
+
+msgid "Theme"
+msgstr "Design"
+
+msgid "Wallpaper, colours and taskbar together."
+msgstr "Hintergrundbild, Farben und Taskleiste zusammen."
+
+msgid "Downloading %1… (once; then it's on this PC)"
+msgstr "%1 wird heruntergeladen… (einmalig; danach ist es auf diesem PC)"
+
+msgid "More wallpapers"
+msgstr "Weitere Hintergrundbilder"
+
+msgid "Downloaded the first time you pick one."
+msgstr "Wird heruntergeladen, wenn Sie es zum ersten Mal auswählen."
+
+msgid "Get"
+msgstr "Holen"
+
+msgid "Text size"
+msgstr "Textgröße"
+
+msgid "Everything you read on the screen: menus, windows, Files and the taskbar."
+msgstr "Alles, was Sie auf dem Bildschirm lesen: Menüs, Fenster, Dateien und die Taskleiste."
+
+msgid "Typeface"
+msgstr "Schriftart"
+
+msgid "More"
+msgstr "Mehr"
+
+msgid "Background picture"
+msgstr "Hintergrundbild"
+
+msgid "Colors and accent"
+msgstr "Farben und Akzent"
+
+msgid "All font options"
+msgstr "Alle Schriftoptionen"
+
+msgid "More themes"
+msgstr "Weitere Designs"
+
+msgid "See what's new"
+msgstr "Neuerungen ansehen"
+
+msgid "Fennek OS was updated"
+msgstr "Fennek OS wurde aktualisiert"
+
+msgid "Now on %1 (version %2). Everything is installed."
+msgstr "Jetzt auf %1 (Version %2). Alles ist installiert."
+
+msgid "The last update didn't start properly"
+msgstr "Das letzte Update ist nicht richtig gestartet"
+
+msgid "Fennek OS went back to the version you had, so nothing is lost. A fixed update will come by itself."
+msgstr "Fennek OS ist zur vorherigen Version zurückgekehrt, sodass nichts verloren gegangen ist. Ein korrigiertes Update kommt von selbst."
+
+msgid "Later"
+msgstr "Später"
+
+msgid "Update ready"
+msgstr "Update bereit"
+
+msgid "It's installed on the next restart. Restart whenever it suits you."
+msgstr "Es wird beim nächsten Neustart installiert. Starten Sie neu, wann es Ihnen passt."
+
+msgid "Threat blocked"
+msgstr "Bedrohung blockiert"
+
+msgid "%1 contains %2. It was moved to quarantine."
+msgstr "%1 enthält %2. Die Datei wurde in die Quarantäne verschoben."
+
+msgid "%1 contains %2. It couldn't be moved to quarantine, so it was locked where it is. Delete it."
+msgstr "%1 enthält %2. Die Datei konnte nicht in die Quarantäne verschoben werden und wurde an ihrem Speicherort gesperrt. Löschen Sie sie."
+
+msgid "%1 contains %2. It could NOT be contained: delete it now and don't open it."
+msgstr "%1 enthält %2. Die Datei konnte NICHT isoliert werden: Löschen Sie sie jetzt und öffnen Sie sie nicht."
+
+msgid "Many files were just replaced"
+msgstr "Viele Dateien wurden gerade ersetzt"
+
+msgid "%1 files in %2 were just replaced by copies with an extra ending (like .locked). If you didn't do this, a program may be encrypting your files: close programs you don't know, then get the files back with right-click on the folder > Restore previous versions."
+msgstr "%1 Dateien in %2 wurden gerade durch Kopien mit einer zusätzlichen Endung (wie .locked) ersetzt. Wenn Sie das nicht waren, verschlüsselt möglicherweise ein Programm Ihre Dateien: Schließen Sie unbekannte Programme und stellen Sie die Dateien per Rechtsklick auf den Ordner > Vorgängerversionen wiederherstellen wieder her."
+
+msgid "Show the folder"
+msgstr "Ordner anzeigen"
+
+msgid "Any computer can open this zip, but ZipCrypto is weak protection: it only keeps casual eyes out."
+msgstr "Jeder Computer kann diese ZIP-Datei öffnen, aber ZipCrypto ist ein schwacher Schutz: Er hält nur neugierige Blicke ab."
+
+msgid "Many computers can't open this zip without an extra tool such as 7-Zip. For a zip anyone can open, choose ZipCrypto."
+msgstr "Viele Computer können diese ZIP-Datei nicht ohne ein zusätzliches Programm wie 7-Zip öffnen. Für eine ZIP-Datei, die jeder öffnen kann, wählen Sie ZipCrypto."
+
+msgid "With ZipCrypto, use only English letters, digits and common symbols in the password, or other computers won't accept it."
+msgstr "Verwenden Sie bei ZipCrypto nur englische Buchstaben, Ziffern und gängige Zeichen im Passwort, da andere Computer es sonst nicht akzeptieren."
+
+msgid "Blocking an app's internet isn't available on this computer yet. Nothing was changed."
+msgstr "Das Blockieren des Internets für eine App ist auf diesem Computer noch nicht verfügbar. Es wurde nichts geändert."
+
+msgid "%1: internet blocked."
+msgstr "%1: Internet blockiert."
+
+msgid "%1: internet allowed."
+msgstr "%1: Internet erlaubt."
+
+msgid "Backup didn't finish"
+msgstr "Sicherung nicht abgeschlossen"
+
+msgid "Your last backup is old"
+msgstr "Ihre letzte Sicherung ist alt"
+
+msgid "It's from %1. Connect %2 to back up."
+msgstr "Sie ist vom %1. Schließen Sie %2 an, um zu sichern."
+
+msgid "the backup drive"
+msgstr "das Sicherungslaufwerk"
+
+msgid "One step left for your NVIDIA card"
+msgstr "Noch ein Schritt für Ihre NVIDIA-Karte"
+
+msgid "Restart to finish your NVIDIA setup"
+msgstr "Neu starten, um die NVIDIA-Einrichtung abzuschließen"
+
+msgid "A blue screen asks you to confirm the driver's key: Enroll MOK, Continue, Yes, then the password fennek."
+msgstr "Ein blauer Bildschirm bittet Sie, den Schlüssel des Treibers zu bestätigen: Enroll MOK, Continue, Yes, dann das Passwort fennek."
+
+msgid "This computer has an NVIDIA graphics card"
+msgstr "Dieser Computer hat eine NVIDIA-Grafikkarte"
+
+msgid "The NVIDIA edition of Fennek OS brings NVIDIA's own driver: full speed for games and video apps."
+msgstr "Die NVIDIA-Edition von Fennek OS bringt den eigenen Treiber von NVIDIA mit: volle Geschwindigkeit für Spiele und Video-Apps."
+
+msgid "Show me"
+msgstr "Anzeigen"
+
+msgid "%1 was installed"
+msgstr "%1 wurde installiert"
+
+msgid "It can reach: %1"
+msgstr "Kann zugreifen auf: %1"
+
+msgid "Review"
+msgstr "Überprüfen"
+
+msgid "A drive is locked with BitLocker"
+msgstr "Ein Laufwerk ist mit BitLocker gesperrt"
+
+msgid "To open it here, choose Open or the Locked drive tile on the Home page in Files, then type its BitLocker recovery key."
+msgstr "Um es hier zu öffnen, wählen Sie „Öffnen“ oder die Kachel „Gesperrtes Laufwerk“ auf der Startseite in Dateien und geben Sie den BitLocker-Wiederherstellungsschlüssel ein."
+
+msgid "Locked drive"
+msgstr "Gesperrtes Laufwerk"
+
+msgid "This drive (%1) is locked with BitLocker. Type its recovery key: 48 digits, kept in the online account of whoever set up the computer, on a printout or on a USB stick. Its password works too."
+msgstr "Dieses Laufwerk (%1) ist mit BitLocker gesperrt. Geben Sie den Wiederherstellungsschlüssel ein: 48 Ziffern, gespeichert im Online-Konto der Person, die den Computer eingerichtet hat, auf einem Ausdruck oder auf einem USB-Stick. Das Passwort funktioniert ebenfalls."
+
+msgid "That key didn't open the drive. Check the digits and try again."
+msgstr "Dieser Schlüssel hat das Laufwerk nicht geöffnet. Prüfen Sie die Ziffern und versuchen Sie es erneut."
+
+msgid "The drive is unlocked, but it couldn't be opened."
+msgstr "Das Laufwerk ist entsperrt, konnte aber nicht geöffnet werden."
+
+msgid "Map network drive"
+msgstr "Netzlaufwerk verbinden"
+
+msgid "Which network folder? For example \\\\nas\\Photos"
+msgstr "Welcher Netzwerkordner? Zum Beispiel \\\\nas\\Photos"
+
+msgid "That isn't a network folder name. Type it as \\\\computer\\folder, for example \\\\nas\\Photos"
+msgstr "Das ist kein gültiger Netzwerkordner. Geben Sie ihn als \\\\Computer\\Ordner ein, zum Beispiel \\\\nas\\Photos"
+
+msgid "Every drive letter is taken."
+msgstr "Alle Laufwerksbuchstaben sind vergeben."
+
+msgid "Drive letter:"
+msgstr "Laufwerksbuchstabe:"
+
+msgid "User name on %1:"
+msgstr "Benutzername auf %1:"
+
+msgid "Password for %1 on %2:"
+msgstr "Passwort für %1 auf %2:"
+
+msgid "The name or user name has a character network drives can't use."
+msgstr "Der Name oder Benutzername enthält ein Zeichen, das Netzlaufwerke nicht verwenden können."
+
+msgid "Network drive %1"
+msgstr "Netzlaufwerk %1"
+
+msgid "Couldn't connect to %1. Check the name, the user name and the password, and that the other computer is on."
+msgstr "Verbindung zu %1 fehlgeschlagen. Prüfen Sie Name, Benutzername und Passwort sowie, ob der andere Computer eingeschaltet ist."
+
+msgid "Local Disk"
+msgstr "Lokaler Datenträger"
+
+msgid "USB Drive"
+msgstr "USB-Laufwerk"
+
+msgid "Add a network location"
+msgstr "Netzwerkadresse hinzufügen"
+
+msgid "Drives"
+msgstr "Laufwerke"
+
+msgid "Folders"
+msgstr "Ordner"
+
+msgid "Frequent folders"
+msgstr "Häufige Ordner"
+
+msgid "Network locations"
+msgstr "Netzwerkadressen"
+
+msgid "Backed up."
+msgstr "Gesichert."
+
+msgid "Backup is off."
+msgstr "Sicherung ist aus."
+
+msgid "Backed up less than an hour ago."
+msgstr "Vor weniger als einer Stunde gesichert."
+
+msgid "The backup drive isn't connected."
+msgstr "Das Sicherungslaufwerk ist nicht angeschlossen."
+
+msgid "No backup to restore on this drive."
+msgstr "Keine Sicherung zum Wiederherstellen auf diesem Laufwerk."
+
+msgid "Restored, except %1."
+msgstr "Wiederhergestellt, außer %1."
+
+msgid "Your files are back. Nothing that was already here was replaced."
+msgstr "Ihre Dateien sind wieder da. Nichts, was bereits hier war, wurde ersetzt."
+
+msgid "This isn't your backup drive any more (its backup doesn't match). Choose the drive again in Backup."
+msgstr "Dies ist nicht mehr Ihr Sicherungslaufwerk (die Sicherung passt nicht). Wählen Sie das Laufwerk in Sicherung erneut aus."
+
+msgid "Backup incomplete: %1 (is the drive full?)"
+msgstr "Sicherung unvollständig: %1 (ist das Laufwerk voll?)"
+
+msgid "This drive's backup folder looks wrong: nothing was restored."
+msgstr "Der Sicherungsordner dieses Laufwerks sieht fehlerhaft aus: Es wurde nichts wiederhergestellt."
+
+msgid "Backup stopped: the drive's backup folder looks wrong (%1)."
+msgstr "Sicherung gestoppt: Der Sicherungsordner des Laufwerks sieht fehlerhaft aus (%1)."
+
+msgid "No drive connected."
+msgstr "Kein Laufwerk angeschlossen."
+
+msgid "That drive isn't connected."
+msgstr "Dieses Laufwerk ist nicht angeschlossen."
+
+msgid "Can't use this drive: %1"
+msgstr "Dieses Laufwerk kann nicht verwendet werden: %1"
+
+msgid "Backup is off. The copy on the drive stays."
+msgstr "Sicherung ist aus. Die Kopie auf dem Laufwerk bleibt erhalten."
+
+msgid "Nothing changed."
+msgstr "Nichts geändert."
+
+msgid "Backing up to %1."
+msgstr "Sicherung auf %1 läuft."
+
+msgid "This drive's backup folder looks wrong (%1)."
+msgstr "Der Sicherungsordner dieses Laufwerks sieht fehlerhaft aus (%1)."
+
+msgid "nothing outside its box"
+msgstr "nichts außerhalb seiner Sandbox"
+
+msgid "files at %1"
+msgstr "Dateien unter %1"
+
+msgid "other windows of older apps (X11: it could read their keys)"
+msgstr "andere Fenster älterer Apps (X11: könnte deren Tastatureingaben lesen)"
+
+msgid "system connections (%1)"
+msgstr "Systemverbindungen (%1)"
+
+msgid "devices (%1)"
+msgstr "Geräte (%1)"
+
+msgid "system services that run as administrator (%1)"
+msgstr "Systemdienste, die als Administrator laufen (%1)"
+
+msgid "other services (%1)"
+msgstr "andere Dienste (%1)"
+
+msgid "acts as service %1"
+msgstr "tritt als Dienst %1 auf"
+
+msgid "the internet"
+msgstr "das Internet"
+
+msgid "the whole computer"
+msgstr "den gesamten Computer"
+
+msgid "sound and microphone"
+msgstr "Ton und Mikrofon"
+
+msgid "camera and devices"
+msgstr "Kamera und Geräte"
+
+msgid "starting other programs"
+msgstr "Starten anderer Programme"
+
+msgid "your home folder"
+msgstr "Ihren persönlichen Ordner"
