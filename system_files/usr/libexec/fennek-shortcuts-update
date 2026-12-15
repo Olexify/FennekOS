@@ -66,7 +66,7 @@ fi
 # Files 26.12 keeps a page's view under a hash of its address: the Home page (thispc:/) look moves there, once.
 hp=dolphin/view_properties/remote/af-GH4K+-8oHZSDlKo0-dNr3srQ=/.directory vp=${XDG_DATA_HOME:-$HOME/.local/share}/$hp
 [ -e "$vp" ] || { mkdir -p "${vp%/*}" && cp "/etc/skel/.local/share/$hp" "$vp"; }
-/usr/libexec/fennek-desktop-icons   # Home and Recycle Bin named in every language (cheap; changes nothing once done)
+/usr/libexec/fennek-desktop-icons --names   # Home and Recycle Bin named in every language; never brings back a deleted icon
 
 # Desktop right-click, once: Fennek's classic menu (src/desktop-menu) instead of KDE's; a menu someone picked stays.
 dm_seen=${XDG_STATE_HOME:-$HOME/.local/state}/fennek/desktop-menu-version

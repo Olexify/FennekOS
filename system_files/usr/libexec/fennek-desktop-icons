@@ -8,9 +8,11 @@ desk=$(xdg-user-dir DESKTOP 2>/dev/null)
 home='Name=Home\nName[uk]=Домівка\nName[de]=Persönlicher Ordner'
 bin='Name=Recycle Bin\nName[uk]=Кошик\nName[de]=Papierkorb'
 [ -f "$desk/this-pc.desktop" ] && grep -qs '^URL=thispc:/' "$desk/this-pc.desktop" && rm -f "$desk/this-pc.desktop"
-# Fennek's own icons from before they had every language (still with the name Fennek gave them): written again.
-grep -qs '^Name\[de\]=' "$desk/home.desktop" || ! grep -qsx 'Name=\(Home\|Домівка\)' "$desk/home.desktop" || rm -f "$desk/home.desktop"
-grep -qs '^Name\[de\]=' "$desk/recycle-bin.desktop" || ! grep -qsx 'Name=\(Recycle Bin\|Кошик\)' "$desk/recycle-bin.desktop" || rm -f "$desk/recycle-bin.desktop"
+# Fennek's own icons from before they had every language (still with the name Fennek gave them) get the names in place.
+named() { [ -f "$1" ] && ! grep -q '^Name\[de\]=' "$1" && grep -qx "Name=\($2\)" "$1" && sed -i "s/^Name=.*/$3/" "$1"; }
+named "$desk/home.desktop" 'Home\|Домівка' "$home"
+named "$desk/recycle-bin.desktop" 'Recycle Bin\|Кошик' "$bin"
+[ "${1:-}" = --names ] && exit 0   # every sign-in: names only, an icon someone deleted stays deleted
 grep -qsx "URL=file://$HOME" "$desk"/*.desktop \
     || printf "[Desktop Entry]\nType=Link\n$home\nIcon=user-home\nURL=file://%s\n" "$HOME" > "$desk/home.desktop"
 grep -qs '^URL=trash:/' "$desk"/*.desktop \
