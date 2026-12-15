@@ -63,6 +63,9 @@ if [ "$(cat "$tb_seen" 2>/dev/null)" != 2026-10-18 ]; then
     [ -e "$vp" ] || { mkdir -p "${vp%/*}" && cp /etc/skel/.local/share/dolphin/view_properties/remote/.directory "$vp"; }
     mkdir -p "${tb_seen%/*}" && echo 2026-10-18 >"$tb_seen"
 fi
+# Files 26.12 keeps a page's view under a hash of its address: the Home page (thispc:/) look moves there, once.
+hp=dolphin/view_properties/remote/af-GH4K+-8oHZSDlKo0-dNr3srQ=/.directory vp=${XDG_DATA_HOME:-$HOME/.local/share}/$hp
+[ -e "$vp" ] || { mkdir -p "${vp%/*}" && cp "/etc/skel/.local/share/$hp" "$vp"; }
 
 # Desktop right-click, once: Fennek's classic menu (src/desktop-menu) instead of KDE's; a menu someone picked stays.
 dm_seen=${XDG_STATE_HOME:-$HOME/.local/state}/fennek/desktop-menu-version
