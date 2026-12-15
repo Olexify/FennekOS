@@ -255,6 +255,7 @@ for old, new in [
     ("""    m_fileItemActions->addActionsTo(this, KFileItemActions::MenuActionSource::All, additionalActions);
 """, """    m_fileItemActions->addActionsTo(this, KFileItemActions::MenuActionSource::All, additionalActions);
     // Fennek OS: the names in the folder's .hidden list decide (/usr/libexec/fennek-hide writes it).
+    int fennekLocal = 0;   // a network place or the Home page's "Add a network location" can't be hidden
     int fennekHidden = 0;
     QString fennekFolder;
     QList<QByteArray> fennekList;
@@ -262,6 +263,7 @@ for old, new in [
         if (!item.isLocalFile()) {
             continue;
         }
+        ++fennekLocal;
         const QFileInfo info(item.localPath());
         if (fennekFolder != info.path()) {
             fennekFolder = info.path();
@@ -276,7 +278,7 @@ for old, new in [
     for (QAction *action : fennekActions) {
         const auto service = action->data().value<KDesktopFileAction>();
         if (service.desktopFilePath().endsWith(QLatin1String("/fennek-hide.desktop"))) {
-            action->setVisible(service.actionsKey() == QLatin1String("unhide") ? fennekHidden > 0 : fennekHidden < m_selectedItems.count());
+            action->setVisible(service.actionsKey() == QLatin1String("unhide") ? fennekHidden > 0 : fennekHidden < fennekLocal);
         }
     }
 """),
