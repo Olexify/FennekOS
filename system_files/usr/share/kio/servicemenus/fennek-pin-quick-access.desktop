@@ -4,19 +4,23 @@ Type=Service
 MimeType=all/all;
 Actions=start;quickaccess;desktop
 X-KDE-Submenu=Pin to
+X-KDE-Submenu[uk]=Закріпити
 X-KDE-Priority=TopLevel
 
 [Desktop Action start]
 Name=Start
+Name[uk]=Пуск
 Icon=fennek
 Exec=/usr/libexec/fennek-pin-start %F
 
 [Desktop Action quickaccess]
 Name=Quick access
+Name[uk]=Швидкий доступ
 Icon=pin
 Exec=/usr/libexec/fennek-pin-quick-access %U
 
 [Desktop Action desktop]
 Name=Desktop (create shortcut)
+Name[uk]=Стільниця (створити ярлик)
 Icon=user-desktop
 Exec=/usr/libexec/fennek-shortcut-desktop %F

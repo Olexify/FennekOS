@@ -3,13 +3,16 @@ Type=Service
 MimeType=application/x-executable;application/x-sharedlib;application/x-pie-executable;application/x-ms-dos-executable;application/x-msdownload;application/vnd.microsoft.portable-executable;application/x-msi;
 Actions=block;allow
 X-KDE-Submenu=Firewall
+X-KDE-Submenu[uk]=Брандмауер
 
 [Desktop Action block]
 Name=Block internet access
+Name[uk]=Заблокувати доступ до інтернету
 Icon=network-disconnect
 Exec=fennek-firewall block %f
 
 [Desktop Action allow]
 Name=Allow internet access
+Name[uk]=Дозволити доступ до інтернету
 Icon=network-connect
 Exec=fennek-firewall allow %f

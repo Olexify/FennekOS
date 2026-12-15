@@ -4,14 +4,17 @@ Type=Service
 MimeType=inode/directory;application/x-desktop;
 Actions=change;reset
 X-KDE-Submenu=Icon
+X-KDE-Submenu[uk]=Піктограма
 X-KDE-Priority=TopLevel
 
 [Desktop Action change]
 Name=Change icon…
+Name[uk]=Змінити піктограму…
 Icon=preferences-desktop-icons
 Exec=/usr/libexec/fennek-change-icon %F
 
 [Desktop Action reset]
 Name=Restore default icon
+Name[uk]=Відновити типову піктограму
 Icon=edit-undo
 Exec=/usr/libexec/fennek-change-icon --reset %F

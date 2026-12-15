@@ -6,5 +6,6 @@ X-KDE-Priority=TopLevel
 
 [Desktop Action previous]
 Name=Restore previous versions
+Name[uk]=Відновити попередні версії
 Icon=document-revert
 Exec=fennek-previous-versions %f

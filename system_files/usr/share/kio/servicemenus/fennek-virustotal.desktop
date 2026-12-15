@@ -6,5 +6,6 @@ X-KDE-Priority=TopLevel
 
 [Desktop Action vtcheck]
 Name=Check with VirusTotal
+Name[uk]=Перевірити у VirusTotal
 Icon=security-medium
 Exec=fennek-vt-check %F

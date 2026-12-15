@@ -7,5 +7,6 @@ X-KDE-Priority=TopLevel
 
 [Desktop Action disconnect]
 Name=Disconnect
+Name[uk]=Від'єднати
 Icon=network-disconnect
 Exec=/usr/libexec/fennek-network-drive --remove %f

@@ -7,5 +7,6 @@ X-KDE-Priority=TopLevel
 
 [Desktop Action choose]
 Name=Choose how to run…
+Name[uk]=Вибрати спосіб запуску…
 Icon=run-build
 Exec=fennek-run-exe --choose %f
