@@ -95,25 +95,25 @@ def other_access(p, app_id=""):
     out = []
     fs = sorted(plain(x) for x in {x.split(":")[0] for x in p["filesystems"]} - KNOWN_FS)
     if fs:
-        out.append("files at " + ", ".join(fs))
+        out.append(tr("files at %1", ", ".join(fs)))
     if "x11" in p["sockets"]:
-        out.append("other windows of older apps (X11: it could read their keys)")
+        out.append(tr("other windows of older apps (X11: it could read their keys)"))
     socks = sorted(p["sockets"] - SAFE_SOCKETS)
     if socks:
-        out.append("system connections (" + ", ".join(socks) + ")")
+        out.append(tr("system connections (%1)", ", ".join(socks)))
     devs = sorted(p["devices"] - SAFE_DEVICES)
     if devs:
-        out.append("devices (" + ", ".join(devs) + ")")
+        out.append(tr("devices (%1)", ", ".join(devs)))
     system = sorted(plain(n[4:]) for n in p["talk"] if n.startswith("sys:"))
     if system:
-        out.append("system services that run as administrator (" + ", ".join(system) + ")")
+        out.append(tr("system services that run as administrator (%1)", ", ".join(system)))
     talk = sorted(plain(n) for n in p["talk"] if not n.startswith(("!", "own:", "sys:")) and not SAFE_TALK.match(n))
     if talk:
-        out.append("other services (" + ", ".join(talk) + ")")
+        out.append(tr("other services (%1)", ", ".join(talk)))
     owned = sorted(plain(n[4:]) for n in p["talk"] if n.startswith("own:")
                    and not (app_id and (n[4:] == app_id or n[4:].startswith(app_id + "."))))
     if owned:
-        out.append("acts as service " + ", ".join(owned))
+        out.append(tr("acts as service %1", ", ".join(owned)))
     return out
 
 
@@ -258,15 +258,15 @@ def notice_new_apps():
 
 def summary_text(p):
     parts = []
-    if p["network"]: parts.append("the internet")
-    if p["host"]: parts.append("the whole computer")
-    elif p["home"]: parts.append("your home folder")
-    else: parts += [k.capitalize() for k in FOLDERS if p[k]]
-    if p["sound"]: parts.append("sound and microphone")
-    if p["devices"]: parts.append("camera and devices")
-    if p["launch"]: parts.append("starting other programs")
+    if p["network"]: parts.append(tr("the internet"))
+    if p["host"]: parts.append(tr("the whole computer"))
+    elif p["home"]: parts.append(tr("your home folder"))
+    else: parts += [tr(k.capitalize()) for k in FOLDERS if p[k]]
+    if p["sound"]: parts.append(tr("sound and microphone"))
+    if p["devices"]: parts.append(tr("camera and devices"))
+    if p["launch"]: parts.append(tr("starting other programs"))
     parts += p.get("other", [])
-    return ", ".join(parts) if parts else "nothing outside its box"
+    return ", ".join(parts) if parts else tr("nothing outside its box")
 
 
 # ---- check --------------------------------------------------------------------------------------------------

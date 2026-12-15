@@ -1208,7 +1208,7 @@ msgid "%1 was installed"
 msgstr "%1 встановлено"
 
 msgid "It can reach: %1"
-msgstr "Має доступ до: %1"
+msgstr "Доступ: %1"
 
 msgid "Review"
 msgstr "Перевірити"
@@ -1281,3 +1281,99 @@ msgstr "Часто використовувані теки"
 
 msgid "Network locations"
 msgstr "Мережеві розташування"
+
+msgid "Backed up."
+msgstr "Резервну копію створено."
+
+msgid "Backup is off."
+msgstr "Резервне копіювання вимкнено."
+
+msgid "Backed up less than an hour ago."
+msgstr "Резервну копію створено менш ніж годину тому."
+
+msgid "The backup drive isn't connected."
+msgstr "Накопичувач для резервних копій не під'єднано."
+
+msgid "No backup to restore on this drive."
+msgstr "На цьому накопичувачі немає резервної копії для відновлення."
+
+msgid "Restored, except %1."
+msgstr "Відновлено, окрім %1."
+
+msgid "Your files are back. Nothing that was already here was replaced."
+msgstr "Ваші файли повернуто. Нічого з того, що вже було тут, не замінено."
+
+msgid "This isn't your backup drive any more (its backup doesn't match). Choose the drive again in Backup."
+msgstr "Це вже не ваш накопичувач для резервних копій (резервна копія не збігається). Виберіть накопичувач знову в «Резервному копіюванні»."
+
+msgid "Backup incomplete: %1 (is the drive full?)"
+msgstr "Резервне копіювання не завершено: %1 (можливо, накопичувач заповнено?)"
+
+msgid "This drive's backup folder looks wrong: nothing was restored."
+msgstr "Тека резервних копій на цьому накопичувачі виглядає пошкодженою: нічого не відновлено."
+
+msgid "Backup stopped: the drive's backup folder looks wrong (%1)."
+msgstr "Резервне копіювання зупинено: тека резервних копій на накопичувачі виглядає пошкодженою (%1)."
+
+msgid "No drive connected."
+msgstr "Накопичувач не під'єднано."
+
+msgid "That drive isn't connected."
+msgstr "Цей накопичувач не під'єднано."
+
+msgid "Can't use this drive: %1"
+msgstr "Не вдається використати цей накопичувач: %1"
+
+msgid "Backup is off. The copy on the drive stays."
+msgstr "Резервне копіювання вимкнено. Копія на накопичувачі залишиться."
+
+msgid "Nothing changed."
+msgstr "Нічого не змінилося."
+
+msgid "Backing up to %1."
+msgstr "Створення резервної копії на %1."
+
+msgid "This drive's backup folder looks wrong (%1)."
+msgstr "Тека резервних копій на цьому накопичувачі виглядає пошкодженою (%1)."
+
+msgid "nothing outside its box"
+msgstr "нічого поза своєю пісочницею"
+
+msgid "files at %1"
+msgstr "файли в %1"
+
+msgid "other windows of older apps (X11: it could read their keys)"
+msgstr "інші вікна старіших програм (X11: може зчитувати натискання клавіш)"
+
+msgid "system connections (%1)"
+msgstr "системні з'єднання (%1)"
+
+msgid "devices (%1)"
+msgstr "пристрої (%1)"
+
+msgid "system services that run as administrator (%1)"
+msgstr "системні служби з правами адміністратора (%1)"
+
+msgid "other services (%1)"
+msgstr "інші служби (%1)"
+
+msgid "acts as service %1"
+msgstr "робота від імені служби %1"
+
+msgid "the internet"
+msgstr "інтернет"
+
+msgid "the whole computer"
+msgstr "увесь комп'ютер"
+
+msgid "sound and microphone"
+msgstr "звук і мікрофон"
+
+msgid "camera and devices"
+msgstr "камера та пристрої"
+
+msgid "starting other programs"
+msgstr "запуск інших програм"
+
+msgid "your home folder"
+msgstr "ваша домашня тека"

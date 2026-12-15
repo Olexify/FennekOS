@@ -114,7 +114,8 @@ def warn(cfg, result, now=None):
     simply isn't there isn't a failure: a laptop's drive stays at home."""
     now = now or time.time()
     seen = cfg.setdefault("noticed", {})
-    if result.startswith(("Backup incomplete", "Backup stopped", "This isn't your")) and notice_due(seen, "failed", now, 86400):
+    failed = result not in (tr("Backed up."), tr("The backup drive isn't connected."))   # the only other outcomes are failures
+    if failed and notice_due(seen, "failed", now, 86400):
         seen["failed"] = now
         notify(tr("Backup didn't finish"), result)
     elif cfg.get("last") and now - cfg["last"] > 14 * 86400 and notice_due(seen, "old", now, 7 * 86400):
@@ -218,12 +219,12 @@ def prune(older_root, now=None):
 def run(if_due=False):
     cfg = load()
     if not cfg.get("uuid"):
-        return "Backup is off."
+        return tr("Backup is off.")
     if if_due and time.time() - max(cfg.get("last", 0), cfg.get("tried", 0)) < 3600:
-        return "Backed up less than an hour ago."
+        return tr("Backed up less than an hour ago.")
     mount, opened = mount_drive(cfg["uuid"])
     if not mount:
-        result = "The backup drive isn't connected."
+        result = tr("The backup drive isn't connected.")
     else:
         if if_due:
             cfg["tried"] = int(time.time())   # a full drive isn't copied to again every 15 minutes
@@ -241,11 +242,11 @@ def restore(mount):
     plain, whatever it says about itself: nothing restored can be run by a double-click."""
     current = destination(mount) / "Current"
     if current.is_symlink() or not current.is_dir():
-        return "No backup to restore on this drive."
+        return tr("No backup to restore on this drive.")
     try:
         real_dir(mount, current)
     except (ValueError, OSError):
-        return "This drive's backup folder looks wrong: nothing was restored."
+        return tr("This drive's backup folder looks wrong: nothing was restored.")
     here = {Path(s).name: s for s in sources()}
     failed = []
     for folder in sorted(current.iterdir(), key=lambda p: p.name):
@@ -258,7 +259,7 @@ def restore(mount):
         rc = subprocess.run(["rsync", "-rt", "--ignore-existing", "--chmod=D755,F644", "--", f"{folder}/", f"{target}/"]).returncode
         if rc not in (0, 24):
             failed.append(folder.name)
-    return "Restored, except " + ", ".join(failed) + "." if failed else "Your files are back. Nothing that was already here was replaced."
+    return tr("Restored, except %1.", ", ".join(failed)) if failed else tr("Your files are back. Nothing that was already here was replaced.")
 
 
 def has_backup(dest):
@@ -278,14 +279,14 @@ def copy_all(mount):
     cfg = load()
     dest = destination(mount)
     if not cfg.get("token") or read_token(dest) != cfg["token"]:
-        return "This isn't your backup drive any more (its backup doesn't match). Choose the drive again in Backup."
+        return tr("This isn't your backup drive any more (its backup doesn't match). Choose the drive again in Backup.")
     stamp = datetime.now().strftime("%Y-%m-%d %H.%M")
     try:
         current, older = real_dir(mount, dest / "Current"), real_dir(mount, dest / "Older versions")
         if (older / stamp).is_symlink():
             raise ValueError("link in Older versions")
     except (ValueError, OSError) as e:
-        return f"Backup stopped: the drive's backup folder looks wrong ({e})."
+        return tr("Backup stopped: the drive's backup folder looks wrong (%1).", e)
     failed = []
     for src in sources():
         try:
@@ -298,11 +299,11 @@ def copy_all(mount):
             failed.append(Path(src).name)
     prune(older)
     if failed:
-        return "Backup incomplete: " + ", ".join(failed) + " (is the drive full?)"
+        return tr("Backup incomplete: %1 (is the drive full?)", ", ".join(failed))
     cfg["last"] = int(time.time())
     save(cfg)
     os.sync()   # "Backed up" must be true when the drive is pulled right after it
-    return "Backed up."
+    return tr("Backed up.")
 
 
 def status():
@@ -358,12 +359,12 @@ def main(argv):
     if cmd == "drives":
         ds = drives()
         ds += plugged_drives({d["uuid"] for d in ds})
-        print(json.dumps(ds) if argv[1:] == ["--json"] else "\n".join(f"{d['label']}  ({d['uuid']})" for d in ds) or "No drive connected.")
+        print(json.dumps(ds) if argv[1:] == ["--json"] else "\n".join(f"{d['label']}  ({d['uuid']})" for d in ds) or tr("No drive connected."))
     elif cmd == "use" and len(argv) == 2:
         mount_drive(argv[1])
         d = next((d for d in drives() if d["uuid"] == argv[1]), None)
         if not d:
-            sys.exit("That drive isn't connected.")
+            sys.exit(tr("That drive isn't connected."))
         dest = destination(d["path"], fresh=True)
         first = ""
         try:
@@ -371,33 +372,33 @@ def main(argv):
             if not dest.is_symlink() and dest.is_dir() and has_backup(dest) and read_token(dest) != load().get("token"):
                 choice = choose_existing(dest)
                 if not choice:
-                    return print("Nothing changed.")
+                    return print(tr("Nothing changed."))
                 if choice == "restore":
                     save({**load(), "folder": dest.name})
                     first = restore(d["path"]) + " "
             token = write_token(real_dir(d["path"], dest))
         except (ValueError, OSError) as e:
-            sys.exit(f"Can't use this drive: {e}")
+            sys.exit(tr("Can't use this drive: %1", e))
         save({**load(), "uuid": d["uuid"], "label": d["label"], "token": token, "folder": dest.name})
-        print(f"{first}Backing up to {d['label']}. " + run())
+        print(first + tr("Backing up to %1.", d['label']) + " " + run())
     elif cmd in ("open", "restore"):
         mount, _ = mount_drive(load().get("uuid"))
         if not mount:
-            sys.exit("The backup drive isn't connected.")
+            sys.exit(tr("The backup drive isn't connected."))
         # Yours, by the secret on it: a drive can copy another drive's ID.
         try:
             dest = real_dir(mount, destination(mount))
         except (ValueError, OSError) as e:
-            sys.exit(f"This drive's backup folder looks wrong ({e}).")
+            sys.exit(tr("This drive's backup folder looks wrong (%1).", e))
         if read_token(dest) != load().get("token"):
-            sys.exit("This isn't your backup drive any more (its backup doesn't match). Choose the drive again in Backup.")
+            sys.exit(tr("This isn't your backup drive any more (its backup doesn't match). Choose the drive again in Backup."))
         if cmd == "restore":
             print(restore(mount))
         else:
             os.execvp("dolphin", ["dolphin", "--", str(dest)])
     elif cmd == "off":
         cfg = load(); cfg.pop("uuid", None); save(cfg)
-        print("Backup is off. The copy on the drive stays.")
+        print(tr("Backup is off. The copy on the drive stays."))
     elif cmd == "run":
         print(run(if_due=argv[1:] == ["--if-due"]))
     elif cmd == "status":
