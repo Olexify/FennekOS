@@ -39,7 +39,7 @@ fennek-run-exe --sandbox ~/Downloads/probe.exe "$(win "$HOME/Shared/result.txt")
 fennek-run-exe --trusted ~/Downloads/probe.exe "$(win "$HOME/trusted-result.txt")" "$(win "$HOME/secret.txt")" >/tmp/trusted.log 2>&1 || true
 box=~/Sandbox/probe-$id
 
-ls -d ~/.local/share/umu/compatibilitytools/*roton* ~/.local/share/Steam/compatibilitytools.d/*roton* 2>/dev/null | sed "s|.*/|Proton: |"
+ls -d ~/.local/share/umu/compatibilitytools/*roton* ~/.local/share/Steam/compatibilitytools.d/*roton* 2>/dev/null | sed "s|.*/|Proton: |" || true
 echo "== sandboxed =="; cat "$box/result.txt" 2>/dev/null || { echo "FAIL: sandboxed run wrote no result"; grep -v "__main__:78" /tmp/sandboxed.log | tail -40; exit 1; }
 echo "== trusted ==";   cat ~/trusted-result.txt 2>/dev/null || { echo "FAIL: trusted run wrote no result"; tail -20 /tmp/trusted.log; exit 1; }
 grep -q "^BLOCKED " "$box/result.txt" || { echo "FAIL: sandboxed program could read the secret"; exit 1; }
