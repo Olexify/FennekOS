@@ -1260,3 +1260,24 @@ msgstr "Мережевий диск %1"
 
 msgid "Couldn't connect to %1. Check the name, the user name and the password, and that the other computer is on."
 msgstr "Не вдалося під'єднатися до %1. Перевірте назву, ім'я користувача, пароль і те, чи увімкнений інший комп'ютер."
+
+msgid "Local Disk"
+msgstr "Локальний диск"
+
+msgid "USB Drive"
+msgstr "USB-диск"
+
+msgid "Add a network location"
+msgstr "Додати мережеве розташування"
+
+msgid "Drives"
+msgstr "Диски"
+
+msgid "Folders"
+msgstr "Теки"
+
+msgid "Frequent folders"
+msgstr "Часто використовувані теки"
+
+msgid "Network locations"
+msgstr "Мережеві розташування"

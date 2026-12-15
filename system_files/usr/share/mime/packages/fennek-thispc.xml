@@ -3,18 +3,22 @@
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
   <mime-type type="inode/x-fennek-folder">
     <comment>Folders</comment>
+    <comment xml:lang="uk">Теки</comment>
     <generic-icon name="folder"/>
   </mime-type>
   <mime-type type="inode/x-fennek-frequent">
     <comment>Frequent folders</comment>
+    <comment xml:lang="uk">Часто використовувані теки</comment>
     <generic-icon name="folder"/>
   </mime-type>
   <mime-type type="inode/x-fennek-drive">
     <comment>Drives</comment>
+    <comment xml:lang="uk">Диски</comment>
     <generic-icon name="drive-harddisk"/>
   </mime-type>
   <mime-type type="inode/x-fennek-network">
     <comment>Network locations</comment>
+    <comment xml:lang="uk">Мережеві розташування</comment>
     <generic-icon name="folder-network"/>
   </mime-type>
 </mime-info>

@@ -23,6 +23,7 @@
 #include <QStandardPaths>
 #include <QStorageInfo>
 #include <QUrl>
+#include <libintl.h>
 #include <optional>
 #include <sys/stat.h>
 
@@ -106,6 +107,12 @@ QMap<QString, QString> networkPlaces(const QString &data)
         }
     }
     return out;
+}
+
+// Fennek's catalog (src/po-fennek): the label in the language you use, English when there's no translation.
+QString fennekText(const char *text)
+{
+    return QString::fromUtf8(dgettext("fennek", text));
 }
 
 QList<Item> items()
@@ -197,7 +204,7 @@ QList<Item> items()
         // line break inside one name; one decimal, GB, base 1024).
         // From 10 GB on, whole numbers ("99 GB free of 144 GB" fits one line under the icon).
         const auto size = [&](qint64 b) { return locale.formattedDataSize(b, b >= (qint64(10) << 30) ? 0 : 1, QLocale::DataSizeTraditionalFormat); };
-        return QStringLiteral("%1\u2028%2 free of %3").arg(label, size(s.bytesAvailable()), size(s.bytesTotal()));
+        return label + QChar(0x2028) + fennekText("%1 free of %2").arg(size(s.bytesAvailable()), size(s.bytesTotal()));
     };
     // Drive icon with a usage bar (like the classic This PC page): fennek-drive-used-0 ... -100 in steps of 10.
     const auto usageIcon = [](const QStorageInfo &s) {
@@ -208,7 +215,7 @@ QList<Item> items()
     // The disk your files live on (opens at its top, like the classic drive), then every other mounted drive (USB
     // sticks, second disks, partitions).
     const QStorageInfo mine(home);
-    out.append({QStringLiteral("@local-disk"), describe(QStringLiteral("Local Disk"), mine), usageIcon(mine),
+    out.append({QStringLiteral("@local-disk"), describe(fennekText("Local Disk"), mine), usageIcon(mine),
                 QStringLiteral("inode/x-fennek-drive"), QStringLiteral("/")});
     n = 0;
     const auto volumes = QStorageInfo::mountedVolumes();
@@ -227,8 +234,8 @@ QList<Item> items()
         const QString label = lettered.match(dir).hasMatch() ? dir
             : QFileInfo(root + QStringLiteral("/Windows/System32")).isDir() ? QStringLiteral("Windows (C:)")
             : !s.name().isEmpty()                                        ? s.name()
-            : usb                                                        ? QStringLiteral("USB Drive")
-                                                                         : QStringLiteral("Local Disk");
+            : usb                                                        ? fennekText("USB Drive")
+                                                                         : fennekText("Local Disk");
         out.append({QStringLiteral("@drive-%1").arg(++n), describe(label, s), usageIcon(s),
                     QStringLiteral("inode/x-fennek-drive"), root});
     }
@@ -249,7 +256,7 @@ QList<Item> items()
         for (const QStringList &c : std::as_const(rows)) {
             if (c.size() < 3 || c[1] != QLatin1String("BitLocker") || openParents.contains(c[0]))
                 continue;
-            out.append({QStringLiteral("@locked-") + QFileInfo(c[0]).fileName(), QStringLiteral("Locked drive\u2028%1").arg(c[2]),
+            out.append({QStringLiteral("@locked-") + QFileInfo(c[0]).fileName(), fennekText("Locked drive") + QChar(0x2028) + c[2],
                         QStringLiteral("drive-harddisk-encrypted"), QStringLiteral("inode/x-fennek-drive"), QString()});
         }
     }
@@ -259,9 +266,9 @@ QList<Item> items()
     const auto net = networkPlaces(data);
     for (auto it = net.cbegin(); it != net.cend(); ++it)
         out.append({QStringLiteral("@net-%1").arg(++n), it.value(), QStringLiteral("folder-network"), QStringLiteral("inode/x-fennek-network"), it.key()});
-    out.append({QStringLiteral("@add-network"), QStringLiteral("Add a network location"), QStringLiteral("list-add"),
+    out.append({QStringLiteral("@add-network"), fennekText("Add a network location"), QStringLiteral("list-add"),
                 QStringLiteral("inode/x-fennek-network"), QString()});
-    out.append({QStringLiteral("@map-drive"), QStringLiteral("Map network drive"), QStringLiteral("folder-remote"),
+    out.append({QStringLiteral("@map-drive"), fennekText("Map network drive"), QStringLiteral("folder-remote"),
                 QStringLiteral("inode/x-fennek-network"), QString()});
     return out;
 }
@@ -300,7 +307,7 @@ KIO::UDSEntry rootEntry()
 {
     KIO::UDSEntry e;
     e.fastInsert(KIO::UDSEntry::UDS_NAME, QStringLiteral("."));
-    e.fastInsert(KIO::UDSEntry::UDS_DISPLAY_NAME, QStringLiteral("Home"));
+    e.fastInsert(KIO::UDSEntry::UDS_DISPLAY_NAME, fennekText("Home"));
     e.fastInsert(KIO::UDSEntry::UDS_FILE_TYPE, S_IFDIR);
     e.fastInsert(KIO::UDSEntry::UDS_ACCESS, 0500);
     e.fastInsert(KIO::UDSEntry::UDS_ICON_NAME, QStringLiteral("user-home"));
