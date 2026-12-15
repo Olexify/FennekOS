@@ -7,10 +7,18 @@ set -euo pipefail
 id tester >/dev/null 2>&1 || useradd -m -d /var/home/tester tester 2>/dev/null || useradd -M -d /var/home/tester tester
 chown -R tester: /var/home/tester
 
+# A screen, as on a real PC: without one, Proton 11 never opens a window and never ends.
+command -v Xvfb >/dev/null || dnf -y -q install xorg-x11-server-Xvfb >/dev/null 2>&1 || true
+mkdir -p /tmp/.X11-unix && chmod 1777 /tmp/.X11-unix
+su tester -c 'exec Xvfb :9 -ac -screen 0 1280x800x24' >/tmp/xvfb.log 2>&1 &
+for _ in $(seq 20); do [ -S /tmp/.X11-unix/X9 ] && break; sleep 1; done
+[ -S /tmp/.X11-unix/X9 ] || { echo "FAIL: the test's own screen didn't start"; tail -5 /tmp/xvfb.log; exit 1; }
+mkdir -p /tmp/stub && printf '#!/bin/sh\nexit 0\n' >/tmp/stub/kdialog && chmod +x /tmp/stub/kdialog   # nobody here to click a message away
+
 # In a file, not on stdin: a program it starts could read the rest of the script, and it would end without a word.
 cat >/tmp/inner.sh <<'EOF'
 set -euo pipefail
-export XDG_RUNTIME_DIR=/tmp/xdg-tester UMU_LOG=debug; mkdir -p -m 700 "$XDG_RUNTIME_DIR"   # umu says what it does when a setup fails
+export DISPLAY=:9 PATH=/tmp/stub:$PATH XDG_RUNTIME_DIR=/tmp/xdg-tester UMU_LOG=debug; mkdir -p -m 700 "$XDG_RUNTIME_DIR"   # umu says what it does when a setup fails
 win() { echo "Z:$(echo "$1" | tr / '\\')"; }   # Linux path -> Wine path
 echo "top secret" > ~/secret.txt
 mkdir -p ~/Downloads && cp /fixtures/probe.exe ~/Downloads/probe.exe
@@ -31,6 +39,7 @@ fennek-run-exe --sandbox ~/Downloads/probe.exe "$(win "$HOME/Shared/result.txt")
 fennek-run-exe --trusted ~/Downloads/probe.exe "$(win "$HOME/trusted-result.txt")" "$(win "$HOME/secret.txt")" >/tmp/trusted.log 2>&1 || true
 box=~/Sandbox/probe-$id
 
+ls -d ~/.local/share/umu/compatibilitytools/*roton* ~/.local/share/Steam/compatibilitytools.d/*roton* 2>/dev/null | sed "s|.*/|Proton: |"
 echo "== sandboxed =="; cat "$box/result.txt" 2>/dev/null || { echo "FAIL: sandboxed run wrote no result"; grep -v "__main__:78" /tmp/sandboxed.log | tail -40; exit 1; }
 echo "== trusted ==";   cat ~/trusted-result.txt 2>/dev/null || { echo "FAIL: trusted run wrote no result"; tail -20 /tmp/trusted.log; exit 1; }
 grep -q "^BLOCKED " "$box/result.txt" || { echo "FAIL: sandboxed program could read the secret"; exit 1; }
