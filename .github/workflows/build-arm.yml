@@ -44,6 +44,8 @@ jobs:
           v=$(python3 tools/fennek-version.py)
           b="$(date -u +%Y.%m.%d).${GITHUB_SHA::7}"
           echo "Fennek OS $v (build $b)"
+          # A dropped download of the base gets two more tries (a blob that breaks off midway fails the whole build).
+          for i in 1 2 3; do sudo podman pull -q "$BASE_IMAGE" && break; sleep 30; done
           sudo podman build --build-arg "BASE_IMAGE=$BASE_IMAGE" --build-arg "FENNEK_VERSION=$v" --build-arg "FENNEK_BUILD=$b"             -f Containerfile -t fennek:arm .
 
       - name: Test image
