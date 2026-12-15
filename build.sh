@@ -922,7 +922,7 @@ from_source() (
     rpm -K "$srpm" | grep -q 'signatures OK' || { echo "$pkg source package: signature not OK"; exit 1; }
     dnf -y builddep "./$srpm"
     rpm2cpio "$srpm" | cpio -idm --quiet
-    tar xf "$(ls ./*.tar.[xg]z | head -1)"
+    tar xf "$({ ls ./*.tar.xz 2>/dev/null || ls ./*.tar.gz; } | head -1)"   # .gz only without .xz: plasma-desktop has both
     srcdir=$(find . -maxdepth 1 -mindepth 1 -type d | head -1)
     python3 "$patcher" "$srcdir"
     cmake -S "$srcdir" -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
