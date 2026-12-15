@@ -36,7 +36,8 @@ jobs:
           IMAGE: ghcr.io/olexify/fennekos:${{ inputs.tag || 'latest' }}
         run: |
           sudo podman pull -q "$IMAGE"
-          mkdir -p out; sudo podman volume create fennek-umu-test
+          mkdir -p out; sudo apt-get install -y -q "linux-modules-extra-$(uname -r)" >/dev/null || true; sudo modprobe udmabuf || true; sudo chmod 666 /dev/udmabuf
+          sudo podman volume create fennek-umu-test
           sudo podman run --rm --privileged -v fennek-umu-test:/var/home -v "$PWD/fixtures:/fixtures:ro" -v "$PWD/out:/out" \
             -v "$PWD/tests/sandbox-test.sh:/t.sh:ro" "$IMAGE" bash /t.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2

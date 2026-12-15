@@ -10,20 +10,21 @@ sed 's#"--unsetenv", "DBUS_SESSION_BUS_ADDRESS"#"--setenv", "DBUS_SESSION_BUS_AD
 sed 's#"--ro-bind-try", "/tmp/.X11-unix", "/tmp/.X11-unix"#"--ro-bind-try", "/tmp/.X11-unix/X" + display_env["DISPLAY"][1:], "/tmp/.X11-unix/X" + display_env["DISPLAY"][1:]#' /tmp/run-fix >/tmp/run-own
 chmod +x /tmp/run-*; diff /tmp/run-cur /tmp/run-own
 cat >/tmp/t.sh <<'E2'
-export XDG_RUNTIME_DIR=/tmp/xdg-tester LIBGL_ALWAYS_SOFTWARE=1 PATH=/tmp/stub:$PATH KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1
-mkdir -p ~/Downloads; cp /fixtures/gui.exe ~/Downloads/one.exe
+export XDG_RUNTIME_DIR=/tmp/xdg-tester LIBGL_ALWAYS_SOFTWARE=1 PATH=/tmp/stub:$PATH KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1 KWIN_WAYLAND_NO_PERMISSION_CHECKS=1 QT_QPA_PLATFORM=wayland
+mkdir -p ~/Downloads; cp /fixtures/gui.exe ~/Downloads/one.exe; say() { echo "[$(date +%T)] $*"; }
 for scale in 1 2; do
   kwin_wayland --virtual --width 2560 --height 1600 --scale $scale --no-lockscreen --xwayland --socket wl-$scale >/tmp/kwin$scale.log 2>&1 & k=$!
   sleep 12; export WAYLAND_DISPLAY=wl-$scale
   old=:$(pgrep -u tester -a Xwayland | grep -oE ' :[0-9]+ ' | tr -d ' :' | head -1); [ "$old" = : ] && old=:$(ls /tmp/.X11-unix | grep -vE 'X2.$' | sed 's/X//' | tail -1)
-  xwayland-satellite :2$scale >/tmp/sat$scale.log 2>&1 & s=$!; sleep 3
+  xwayland-satellite :2$scale >/tmp/sat$scale.log 2>&1 & s=$!; sleep 3; say "scale $scale up, shared $old"; ls /tmp/.X11-unix | xargs
+  [ $scale = 1 ] && { DISPLAY=:21 timeout -k 5 400 /tmp/run-own --sandbox ~/Downloads/one.exe 'Z:\var\home\tester\Shared\out.txt' </dev/null >/tmp/one.log 2>&1; say "warm up exit $?"; }
   for d in "$old" :2$scale; do for how in window full; do
-    printf secret-$scale | wl-copy 2>/dev/null &
+    printf secret-$scale | timeout 100 wl-copy 2>/dev/null &
     what=own; [ "$d" = "$old" ] && what=shared
     DISPLAY=$d timeout -k 5 200 /tmp/run-own --sandbox ~/Downloads/one.exe 'Z:\var\home\tester\Shared\out.txt' $how </dev/null >/tmp/one.log 2>&1 & g=$!
-    for i in $(seq 90); do DISPLAY=$d xwininfo -root -tree 2>/dev/null | grep -q '"Fennek"' && break; sleep 1; done; sleep 5
-    spectacle -b -n -f -o /out/scale$scale-$what-$how.png >/tmp/spec.log 2>&1
-    xw=$(DISPLAY=$d xwininfo -root -tree 2>/dev/null | grep '"Fennek"' | grep -oE '[0-9]+x[0-9]+[+-].*' | head -1); xd=$(DISPLAY=$d xdpyinfo 2>/dev/null | awk '/dimensions/{print $2}')
+    for i in $(seq 90); do DISPLAY=$d timeout 5 xwininfo -root -tree 2>/dev/null | grep -q '"Fennek"' && break; sleep 1; done; sleep 5
+    say taking picture; timeout -k 2 20 spectacle -b -n -f -o /out/scale$scale-$what-$how.png >/tmp/spec.log 2>&1
+    xw=$(DISPLAY=$d timeout 5 xwininfo -root -tree 2>/dev/null | grep '"Fennek"' | grep -oE '[0-9]+x[0-9]+[+-].*' | head -1); xd=$(DISPLAY=$d timeout 5 xdpyinfo 2>/dev/null | awk '/dimensions/{print $2}')
     wait $g; echo "RESULT scale=$scale $what($d) $how exit=$? X=$xd win=$xw | $(cat ~/Sandbox/one-*/out.txt 2>/dev/null || echo MISSING)"; rm -f ~/Sandbox/*/out.txt
   done; done
   kill $s $k; sleep 3
