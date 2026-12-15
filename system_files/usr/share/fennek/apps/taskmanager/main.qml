@@ -154,12 +154,15 @@ QQC2.ApplicationWindow {
     onTabChanged: { message = ""; if (seen.indexOf(tab) < 0) seen = seen.concat([tab]); refresh() }
 
     header: QQC2.ToolBar {
-        RowLayout {
+        GridLayout {
             anchors.fill: parent
-            spacing: Kirigami.Units.largeSpacing
+            columnSpacing: Kirigami.Units.largeSpacing
+            // The search box goes below when the tabs need the whole width (long languages, a narrow window)
+            columns: tabs.implicitWidth + Kirigami.Units.gridUnit * 12 > width ? 1 : 2
             QQC2.TabBar {
                 id: tabs
                 Layout.fillWidth: true
+                clip: true
                 Repeater {
                     model: [tr.i18n("Processes"), tr.i18n("Performance"), tr.i18n("App history"), tr.i18n("Startup"), tr.i18n("Users"), tr.i18n("Details"), tr.i18n("Services")]
                     QQC2.TabButton { required property string modelData; text: modelData; width: implicitWidth }
@@ -168,6 +171,7 @@ QQC2.ApplicationWindow {
             Kirigami.SearchField {
                 visible: root.tab === 0 || root.tab === 5 || root.tab === 6
                 Layout.preferredWidth: Kirigami.Units.gridUnit * 11
+                Layout.alignment: Qt.AlignRight
                 placeholderText: root.tab === 6 ? tr.i18n("Find a service") : tr.i18n("Find an app or process")
                 onTextChanged: root.filter = text
             }
