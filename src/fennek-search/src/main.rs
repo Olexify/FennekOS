@@ -263,10 +263,23 @@ fn remember(path: &str) {
 fn roots() -> Vec<String> {
     let mut v = vec![home()];
     let user = env::var("USER").unwrap_or_default();
+    // Network drives stay out: crawling a NAS at sign-in would hold up Start search (and the network).
+    let net = network_mounts(&fs::read_to_string("/proc/self/mounts").unwrap_or_default());
     if let Ok(media) = fs::read_dir(format!("/run/media/{user}")) {
-        v.extend(media.flatten().map(|e| e.path().to_string_lossy().into_owned()));
+        v.extend(media.flatten().map(|e| e.path().to_string_lossy().into_owned()).filter(|p| !net.contains(p)));
     }
     v
+}
+
+/// Mount points of network file systems, from /proc/self/mounts (spaces there are \040).
+fn network_mounts(mounts: &str) -> Vec<String> {
+    mounts
+        .lines()
+        .filter_map(|l| {
+            let f: Vec<&str> = l.split(' ').collect();
+            (f.len() > 2 && matches!(f[2], "cifs" | "smb3" | "nfs" | "nfs4" | "fuse.sshfs")).then(|| f[1].replace("\\040", " "))
+        })
+        .collect()
 }
 
 #[cfg(target_os = "linux")]
@@ -600,6 +613,10 @@ mod libc_poll {
 
 fn selftest() {
     settings::selftest();
+    assert_eq!(
+        network_mounts("/dev/sda1 /run/media/u/USB vfat rw 0 0\n//nas/p /run/media/u/Photos\\040on\\040nas\\040(N:) cifs rw 0 0\n"),
+        ["/run/media/u/Photos on nas (N:)"]
+    );
     let t = env::temp_dir().join(format!("fennek-search-test-{}", std::process::id()));
     let t = t.to_string_lossy().into_owned();
     let mk = |f: &str| {

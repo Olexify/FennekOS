@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Fennek OS</vendor>
+  <!-- One action per subcommand (exec.argv1): pkexec picks by path and first argument, so "add" never rides on "mount".
+       Connecting, disconnecting and removing your own listed drives work from any of your processes: reconnecting runs
+       from a user service, outside the desktop session. Only adding one (what may be mounted at all) asks an admin. -->
+  <action id="org.fennek.network-drive.add">
+    <description>Add a network drive</description>
+    <message>Adding a network drive requires authentication</message>
+    <icon_name>folder-network</icon_name>
+    <!-- Lists a network folder as one of the caller's drives; after that it connects without asking. -->
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/fennek-network-drive-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">add</annotate>
+  </action>
+  <action id="org.fennek.network-drive.mount">
+    <description>Connect your network drives</description>
+    <message>Connecting a network drive requires authentication</message>
+    <icon_name>folder-network</icon_name>
+    <!-- Only drives an administrator already listed for this user, with options the helper sets itself. -->
+    <defaults>
+      <allow_any>yes</allow_any>
+      <allow_inactive>yes</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/fennek-network-drive-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">mount</annotate>
+  </action>
+  <action id="org.fennek.network-drive.unmount">
+    <description>Disconnect your network drives</description>
+    <message>Disconnecting a network drive requires authentication</message>
+    <icon_name>folder-network</icon_name>
+    <defaults>
+      <allow_any>yes</allow_any>
+      <allow_inactive>yes</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/fennek-network-drive-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">unmount</annotate>
+  </action>
+  <action id="org.fennek.network-drive.remove">
+    <description>Remove one of your network drives</description>
+    <message>Removing a network drive requires authentication</message>
+    <icon_name>folder-network</icon_name>
+    <defaults>
+      <allow_any>yes</allow_any>
+      <allow_inactive>yes</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/fennek-network-drive-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">remove</annotate>
+  </action>
+</policyconfig>

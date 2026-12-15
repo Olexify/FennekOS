@@ -1,0 +1,166 @@
+#!/usr/bin/python3 -I
+"""Root half of network drives (run through pkexec; the user half is fennek-network-drive).
+
+  add LETTER SERVER SHARE USER   list a network folder (\\\\SERVER\\SHARE) as drive LETTER: for the calling user
+                                 (polkit org.fennek.network-drive.add: asks for an admin password)
+  mount LETTER                   connect a listed drive; its password comes on stdin, one line
+                                 (org.fennek.network-drive.mount: no prompt, only drives already listed)
+  unmount LETTER                 disconnect it
+  remove LETTER                  disconnect it and take it off the list
+  drop                           (root only, no pkexec) disconnect every network drive at once: the network went down
+
+Only listed drives mount without a prompt, so a program running as you can't point the kernel at a server of its
+choosing. The mount options are built here, never taken from the caller: the files belong to you, nothing on the
+drive can run as someone else (nosuid, nodev), and a server that stops answering gives up within seconds.
+"""
+import os, pwd, re, subprocess, sys
+
+LIST = "/var/lib/fennek/network-drives"   # uid LETTER SERVER SHARE USER, one per line, tab-separated
+SERVER = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9.\-]{0,252})|\[[0-9A-Fa-f:.]+\]")
+SHARE = re.compile(r"[^,\\/\x00-\x1f\x7f]+(?:/[^,\\/\x00-\x1f\x7f]+)*")
+USER = re.compile(r"[^,=\s\\/\x00-\x1f\x7f]+(?:[\\/][^,=\s\\/\x00-\x1f\x7f]+)?")   # name, or DOMAIN\name
+LETTER = re.compile(r"[D-Z]")
+
+
+def caller():
+    uid = int(os.environ.get("PKEXEC_UID", "-1"))
+    if uid <= 0:
+        sys.exit("run through pkexec as a normal user")
+    return pwd.getpwuid(uid)
+
+
+def valid(letter, server, share, user):
+    return all(r.fullmatch(v) for r, v in ((LETTER, letter), (SERVER, server), (SHARE, share), (USER, user))) \
+        and ".." not in share.split("/")
+
+
+def rows():
+    try:
+        lines = open(LIST, encoding="utf-8").read().splitlines()
+    except OSError:
+        return []
+    out = []
+    for line in lines:
+        f = line.split("\t")
+        if len(f) == 5 and f[0].isdigit() and valid(*f[1:]):
+            out.append((int(f[0]), *f[1:]))
+    return out
+
+
+def save(all_rows):
+    os.makedirs(os.path.dirname(LIST), mode=0o755, exist_ok=True)
+    tmp = LIST + ".new"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.writelines("\t".join(map(str, r)) + "\n" for r in all_rows)
+    os.chmod(tmp, 0o644)
+    os.replace(tmp, LIST)
+
+
+def folder_name(letter, server, share):
+    """The folder it opens in, which Files shows as its name: "Photos on nas (N:)"."""
+    return f"{share.rpartition('/')[2]} on {server.strip('[]')} ({letter}:)"
+
+
+def mount_point(pw, letter, server, share, create=False):
+    """/run/media/USER/<name>. The parent is root's (no one else can put a link there); never through a link."""
+    base = f"/run/media/{pw.pw_name}"
+    if create and not os.path.isdir(base):
+        os.makedirs(base, mode=0o750, exist_ok=True)
+        os.chown(base, 0, pw.pw_gid)
+    st = os.lstat(base)
+    if not os.path.isdir(base) or os.path.islink(base) or st.st_uid != 0:
+        sys.exit("unexpected " + base)
+    where = os.path.join(base, folder_name(letter, server, share))
+    if create and not os.path.lexists(where):
+        os.mkdir(where, 0o700)
+    if os.path.islink(where):
+        sys.exit("unexpected " + where)
+    return where
+
+
+def options(pw, user):
+    domain, _, name = user.replace("/", "\\").rpartition("\\")
+    opts = [f"username={name}", f"uid={pw.pw_uid}", f"gid={pw.pw_gid}", "forceuid", "forcegid", "nosuid", "nodev",
+            "soft", "echo_interval=10", "file_mode=0700", "dir_mode=0700"]
+    return ",".join(opts + ([f"domain={domain}"] if domain else []))
+
+
+def unmount(where):
+    if os.path.ismount(where):
+        subprocess.run(["umount", "-l", where], check=False)
+    try:
+        os.rmdir(where)
+    except OSError:
+        pass
+
+
+def drop_all():
+    for line in open("/proc/self/mounts", encoding="utf-8"):
+        dev, where, fstype = line.split()[:3]
+        if fstype in ("cifs", "smb3") and where.startswith("/run/media/"):
+            subprocess.run(["umount", "-l", where.replace("\\040", " ")], check=False)
+
+
+def main(argv):
+    if argv == ["--selftest"]:
+        return selftest()
+    if argv == ["drop"]:
+        if os.geteuid() != 0 or "PKEXEC_UID" in os.environ:
+            sys.exit("only the network dispatcher")
+        return drop_all()
+    pw = caller()
+    if len(argv) == 5 and argv[0] == "add":
+        _, letter, server, share, user = argv
+        if not valid(letter, server, share, user):
+            sys.exit("not a network folder name")
+        keep = [r for r in rows() if not (r[0] == pw.pw_uid and r[1] == letter)]
+        save(keep + [(pw.pw_uid, letter, server, share, user)])
+        return 0
+    if len(argv) != 2 or argv[0] not in ("mount", "unmount", "remove") or not LETTER.fullmatch(argv[1]):
+        sys.exit(__doc__)
+    mine = [r for r in rows() if r[0] == pw.pw_uid and r[1] == argv[1]]
+    if not mine:
+        sys.exit("no such network drive")
+    _, letter, server, share, user = mine[0]
+    if argv[0] == "mount":
+        password = sys.stdin.readline().rstrip("\n")
+        where = mount_point(pw, letter, server, share, create=True)
+        if os.path.ismount(where):
+            return 0
+        r, w = os.pipe()
+        os.write(w, password.encode() + b"\n")
+        os.close(w)
+        done = subprocess.run(["mount", "-t", "cifs", f"//{server}/{share}", where, "-o", options(pw, user)],
+                              env={"PATH": "/usr/sbin:/usr/bin", "PASSWD_FD": str(r)}, pass_fds=(r,),
+                              stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, timeout=60)
+        os.close(r)
+        if done.returncode:
+            unmount(where)
+            sys.stderr.write(done.stderr)
+            return 2
+        print(where)
+        return 0
+    unmount(mount_point(pw, letter, server, share))
+    if argv[0] == "remove":
+        save([r for r in rows() if not (r[0] == pw.pw_uid and r[1] == letter)])
+    return 0
+
+
+def selftest():
+    assert valid("N", "nas", "Family Photos", "anna")
+    assert valid("Z", "192.168.1.20", "share/sub dir", "OFFICE\\anna") and valid("Z", "[fe80::1]", "s", "a")
+    for bad in (("N", "nas", "a,uid=0", "u"), ("N", "nas", "s", "u,uid=0"), ("N", "nas", "../etc", "u"),
+                ("N", "-oops", "s", "u"), ("C", "nas", "s", "u"), ("N", "nas", "s", "u=x"), ("N", "nas", "s\n", "u"),
+                ("N", "n/../a", "s", "u"), ("NN", "nas", "s", "u"), ("N", "nas", "", "u")):
+        assert not valid(*bad), bad
+    pw = pwd.struct_passwd(("anna", "x", 1000, 1000, "", "/var/home/anna", "/bin/bash"))
+    o = options(pw, "OFFICE\\anna")
+    assert o.startswith("username=anna,uid=1000,gid=1000,") and o.endswith(",domain=OFFICE") and "nosuid,nodev" in o, o
+    assert "domain" not in options(pw, "anna")
+    assert folder_name("N", "nas", "media/Family Photos") == "Family Photos on nas (N:)"
+    print("selftest ok")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

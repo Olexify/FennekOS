@@ -1,0 +1,13 @@
+#!/usr/bin/bash
+# Network drives: let go of them the moment the network goes (a mount waiting for a server that's gone stalls Files'
+# Home page), and reconnect each signed-in owner's drives when it comes back (fennek-network-drive --reconnect).
+[ -s /var/lib/fennek/network-drives ] || exit 0
+case "$2" in
+    down) [ -z "$(nmcli -t -f STATE general 2>/dev/null | grep -x connected)" ] && /usr/libexec/fennek-network-drive-helper drop ;;
+    up|connectivity-change)
+        for uid in $(cut -f1 /var/lib/fennek/network-drives | sort -u); do
+            user=$(id -nu "$uid" 2>/dev/null) && loginctl show-user -p State --value "$uid" 2>/dev/null | grep -q active \
+                && systemctl --user -M "$user@" --no-block start fennek-network-drives.service
+        done ;;
+esac
+exit 0

@@ -1,0 +1,100 @@
+#!/usr/bin/bash
+# Network drives: a folder on another computer (\\server\share) as a drive with a letter, which every program can open
+# and which reconnects at sign-in. The password stays in your wallet; connecting goes through
+# fennek-network-drive-helper (adding one asks for an admin password once).
+#   fennek-network-drive               ask for the folder, letter, user name and password, then connect and open it
+#   fennek-network-drive --reconnect   connect every drive listed for you (at sign-in, and when the network comes back)
+#   fennek-network-drive --remove N    disconnect drive N: and forget it
+#   fennek-network-drive --selftest
+set -u
+
+t() { local s i=1 a; s=$(gettext -d fennek -- "$1" 2>/dev/null) || s=$1; shift; for a; do s=${s//%$i/$a}; i=$((i + 1)); done; printf '%s' "$s"; }
+
+HELPER=/usr/libexec/fennek-network-drive-helper
+LIST=/var/lib/fennek/network-drives
+TITLE=$(t "Map network drive")
+
+# \\server\share\folder, //server/share or smb://server/share -> "server<TAB>share/folder" (nothing when it isn't one).
+split_name() {
+    local s=${1//\\//}
+    s=${s#smb:}
+    s=${s#//}
+    s=${s%/}
+    [[ $s == */?* ]] && printf '%s\t%s' "${s%%/*}" "${s#*/}"
+}
+
+# The first free letter from Z down, like the classic dialog.
+free_letter() {
+    local used=" $* " l
+    for l in Z Y X W V U T S R Q P O N M L K J I H G F E D; do
+        [[ $used == *" $l "* ]] || { printf '%s' "$l"; return; }
+    done
+}
+
+mine() { awk -F'\t' -v u="$(id -u)" '$1 == u' "$LIST" 2>/dev/null; }
+
+# Classic programs see it as N: too (their saved N:\ paths keep working).
+link_letter() {
+    local dos=$HOME/Games/umu/umu-default/dosdevices
+    [ -d "$dos" ] && ln -sfn -- "$2" "$dos/${1,,}:"
+}
+
+connect() {   # LETTER -> prints where it opened
+    local pw where
+    pw=$(secret-tool lookup fennek-network-drive "$1" 2>/dev/null) || pw=
+    where=$(printf '%s\n' "$pw" | pkexec "$HELPER" mount "$1") || return 1
+    link_letter "$1" "$where"
+    printf '%s\n' "$where"
+}
+
+if [ "${1:-}" = --selftest ]; then
+    [ "$(split_name '\\nas\Family Photos\2024')" = "$(printf 'nas\tFamily Photos/2024')" ] || exit 1
+    [ "$(split_name 'smb://nas/share/')" = "$(printf 'nas\tshare')" ] || exit 1
+    [ "$(split_name '//192.168.1.5/media')" = "$(printf '192.168.1.5\tmedia')" ] || exit 1
+    [ -z "$(split_name '\\nas')" ] && [ -z "$(split_name 'nas')" ] || exit 1
+    [ "$(free_letter)" = Z ] && [ "$(free_letter Z Y)" = X ] || exit 1
+    echo "selftest ok"; exit 0
+fi
+
+if [ "${1:-}" = --reconnect ]; then
+    nm-online -q -t 30 || exit 0
+    mine | while IFS=$'\t' read -r _ letter _; do connect "$letter" >/dev/null; done
+    exit 0
+fi
+
+if [ "${1:-}" = --remove ] && [[ ${2:-} =~ ^[D-Z]$ ]]; then
+    pkexec "$HELPER" remove "$2" || exit 1
+    secret-tool clear fennek-network-drive "$2" 2>/dev/null
+    rm -f -- "$HOME/Games/umu/umu-default/dosdevices/${2,,}:"
+    exit 0
+fi
+
+# Ask: folder, letter, user name, password.
+hint=$(t "Which network folder? For example \\\\nas\\Photos")
+while :; do
+    name=$(kdialog --title "$TITLE" --inputbox "$hint") || exit 1
+    parts=$(split_name "$name") && break
+    hint=$(t "That isn't a network folder name. Type it as \\\\computer\\folder, for example \\\\nas\\Photos")
+done
+server=${parts%%$'\t'*}
+share=${parts#*$'\t'}
+used=$(mine | cut -f2 | tr '\n' ' ')
+first=$(free_letter $used)
+[ -n "$first" ] || { kdialog --title "$TITLE" --sorry "$(t "Every drive letter is taken.")"; exit 1; }
+letters=()
+for l in Z Y X W V U T S R Q P O N M L K J I H G F E D; do [[ " $used " == *" $l "* ]] || letters+=("$l:"); done
+letter=$(kdialog --title "$TITLE" --combobox "$(t "Drive letter:")" "${letters[@]}" --default "$first:") || exit 1
+letter=${letter%:}
+user=$(kdialog --title "$TITLE" --inputbox "$(t "User name on %1:" "$server")" "$USER") || exit 1
+pw=$(kdialog --title "$TITLE" --password "$(t "Password for %1 on %2:" "$user" "$server")") || exit 1
+
+pkexec "$HELPER" add "$letter" "$server" "$share" "$user" || {
+    kdialog --title "$TITLE" --sorry "$(t "The name or user name has a character network drives can't use.")"; exit 1; }
+printf '%s' "$pw" | secret-tool store --label="$(t "Network drive %1" "$letter:")" fennek-network-drive "$letter" 2>/dev/null
+if ! where=$(connect "$letter"); then
+    pkexec "$HELPER" remove "$letter"
+    secret-tool clear fennek-network-drive "$letter" 2>/dev/null
+    kdialog --title "$TITLE" --sorry "$(t "Couldn't connect to %1. Check the name, the user name and the password, and that the other computer is on." "\\\\$server\\${share//\//\\}")"
+    exit 1
+fi
+exec dolphin --new-window "$where"

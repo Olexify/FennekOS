@@ -1,0 +1,10 @@
+[Unit]
+Description=Reconnect your network drives
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/fennek-network-drive --reconnect
+
+[Install]
+WantedBy=graphical-session.target

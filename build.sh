@@ -705,7 +705,7 @@ chmod 0600 "/usr/lib/modules/$KVER/initramfs.img"
 (cd "$files" && find . -type f) | while read -r f; do [ -e "/${f#./}" ] || continue; chmod 644 "/${f#./}"; chown root:root "/${f#./}"; done
 # Belt and braces: everything we ship belongs to root (a build-context owner would be a local root hole).
 (cd "$files" && find . -mindepth 1 -type d) | while read -r d; do chown root:root "/${d#./}"; done
-chmod 755 /usr/bin/fennek-* /usr/libexec/fennek-* /usr/lib/NetworkManager/dispatcher.d/90-fennek-everyday-apps /usr/lib/NetworkManager/dispatcher.d/90-fennek-sharing
+chmod 755 /usr/bin/fennek-* /usr/libexec/fennek-* /usr/lib/NetworkManager/dispatcher.d/90-fennek-everyday-apps /usr/lib/NetworkManager/dispatcher.d/90-fennek-sharing /usr/lib/NetworkManager/dispatcher.d/90-fennek-network-drives
 # KWin's data folder: newer releases load scripts from kwin/ again (kwin-wayland/ before). Ours follow KDE's own.
 if [ -d /usr/share/kwin/scripts/minimizeall ] && [ ! -d /usr/share/kwin-wayland/scripts/minimizeall ]; then
     for d in /usr/share/kwin-wayland/scripts/fennek*; do
@@ -777,7 +777,7 @@ systemctl enable fennek-boot-guard.service fennek-boot-guard-vet.path
 systemctl enable fennek-detect-windows.service fennek-windows-scan.service fennek-essential-apps.service fennek-greeter-lang.service
 
 # Instant file search feeds the Start menu / KRunner.
-systemctl --global enable fennek-search.service fennek-windows-drives.service fennek-graphics-check.service fennek-exe-entries.service fennek-taskbars.service fennek-usage.service fennek-update-ready.service fennek-update-ready.path fennek-shortcuts-update.service fennek-app-names.service fennek-backup.timer fennek-power-feedback.service fennek-new-apps.path fennek-new-apps.service
+systemctl --global enable fennek-search.service fennek-windows-drives.service fennek-network-drives.service fennek-graphics-check.service fennek-exe-entries.service fennek-taskbars.service fennek-usage.service fennek-update-ready.service fennek-update-ready.path fennek-shortcuts-update.service fennek-app-names.service fennek-backup.timer fennek-power-feedback.service fennek-new-apps.path fennek-new-apps.service
 
 # Classic command names (calc, notepad, control, taskmgr, ncpa.cpl...) for the Run box and the terminal.
 for c in $(sed -n 's/^    \([a-z0-9.| ]*\)) .*/\1/p' /usr/libexec/fennek-classic-command | tr -d ' ' | tr '|' ' '); do
@@ -995,6 +995,8 @@ done
 [ -n "${added_gettext:-}" ] && dnf -y remove gettext
 # The gettext command stays: Fennek's alerts and update notices (shell and Rust) read the catalog through it.
 command -v gettext >/dev/null || dnf -y install gettext-runtime
+command -v secret-tool >/dev/null || dnf -y install libsecret   # network drives keep their passwords in the wallet
+command -v mount.cifs >/dev/null || dnf -y install cifs-utils
 # The time zone map (setup wizard, Date & Time): its background drawn from Natural Earth's Ukraine-view country borders
 # (public domain), so Crimea is Ukraine. KDE's own built-in tiles draw it otherwise. src/timezone-map/render.py.
 ne=https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_admin_0_countries_ukr.geojson

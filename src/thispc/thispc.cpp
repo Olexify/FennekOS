@@ -19,6 +19,7 @@
 #include <QLocale>
 #include <QMimeDatabase>
 #include <QProcess>
+#include <QRegularExpression>
 #include <QStandardPaths>
 #include <QStorageInfo>
 #include <QUrl>
@@ -220,8 +221,10 @@ QList<Item> items()
         // No label of its own: not the folder's name, which is then a hex code.
         const bool usb = QFileInfo(QStringLiteral("/sys/class/block/") + QFileInfo(QString::fromLocal8Bit(s.device())).fileName())
                              .canonicalFilePath().contains(QLatin1String("/usb"));
-        // An encrypted classic drive opened here has no udev name: the classic system drive, by what's on it.
-        const QString label = dir.startsWith(QLatin1String("Windows (")) ? dir
+        // A folder named with its letter ("Photos on nas (N:)", a network drive) is its name. An encrypted classic drive
+        // opened here has no udev name: the classic system drive, by what's on it.
+        static const QRegularExpression lettered(QStringLiteral("\\([A-Z]:\\)$"));
+        const QString label = lettered.match(dir).hasMatch() ? dir
             : QFileInfo(root + QStringLiteral("/Windows/System32")).isDir() ? QStringLiteral("Windows (C:)")
             : !s.name().isEmpty()                                        ? s.name()
             : usb                                                        ? QStringLiteral("USB Drive")
@@ -257,6 +260,8 @@ QList<Item> items()
     for (auto it = net.cbegin(); it != net.cend(); ++it)
         out.append({QStringLiteral("@net-%1").arg(++n), it.value(), QStringLiteral("folder-network"), QStringLiteral("inode/x-fennek-network"), it.key()});
     out.append({QStringLiteral("@add-network"), QStringLiteral("Add a network location"), QStringLiteral("list-add"),
+                QStringLiteral("inode/x-fennek-network"), QString()});
+    out.append({QStringLiteral("@map-drive"), QStringLiteral("Map network drive"), QStringLiteral("folder-remote"),
                 QStringLiteral("inode/x-fennek-network"), QString()});
     return out;
 }
@@ -341,8 +346,10 @@ public:
     {
         if (url.path().length() > 1) { // inside a folder or drive: hand over to the real place
             const QString path = url.path().mid(1);
-            if (path == QLatin1String("@add-network")) {   // KDE's Add Network Folder; the new place shows on Home after it
-                QProcess::startDetached(QStringLiteral("knetattach"), {});
+            if (path == QLatin1String("@add-network") || path == QLatin1String("@map-drive")) {
+                // KDE's Add Network Folder (a link), or a real drive with a letter (fennek-network-drive); either shows on Home after it
+                QProcess::startDetached(path == QLatin1String("@map-drive") ? QStringLiteral("/usr/libexec/fennek-network-drive")
+                                                                            : QStringLiteral("knetattach"), {});
                 return KIO::WorkerResult::fail(KIO::ERR_USER_CANCELED, QString());
             }
             if (path.startsWith(QLatin1String("@locked-"))) {   // ask for the key, open the drive, go there
@@ -382,7 +389,7 @@ public:
         }
         // A locked drive: only described here, never unlocked (stat comes before every open, and on mere hovering).
         const QString key = url.path().mid(1).section(QLatin1Char('/'), 0, 0);
-        if (key.startsWith(QLatin1String("@locked-")) || key == QLatin1String("@add-network")) {
+        if (key.startsWith(QLatin1String("@locked-")) || key == QLatin1String("@add-network") || key == QLatin1String("@map-drive")) {
             const auto all = items();
             for (const Item &i : all)
                 if (i.key == key) {
