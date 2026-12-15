@@ -10,6 +10,9 @@ fi
 ln -sf /usr/bin/true /run/fennek/has-windows
 stamp=/var/lib/fennek/windows-clock-set
 if [ ! -e "$stamp" ]; then
-    timedatectl set-local-rtc 1 --adjust-system-clock && mkdir -p "${stamp%/*}" && touch "$stamp"
+    # The installer usually set local time already; then nothing is touched. Otherwise the system clock is read again from
+    # the hardware clock as local time (without --adjust-system-clock the wrong time would be written back to it).
+    { [ "$(timedatectl show -p LocalRTC --value)" = yes ] || timedatectl set-local-rtc 1 --adjust-system-clock; } \
+        && mkdir -p "${stamp%/*}" && touch "$stamp"
 fi
 exit 0

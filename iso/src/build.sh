@@ -23,6 +23,12 @@ kernel=$(kernel-install list --json pretty | jq -r '.[] | select(.has_kernel == 
 DRACUT_NO_XATTR=1 dracut -v --force --zstd --reproducible --no-hostonly \
     --add "dmsquash-live dmsquash-live-autooverlay" "/usr/lib/modules/${kernel}/initramfs.img" "${kernel}"
 sed -i 's/^livesys_session=.*/livesys_session=kde/' /etc/sysconfig/livesys
+# The USB session never writes the computer's hardware clock: on a dual-boot PC it keeps the classic system's local time,
+# and an installed Fennek reads it that way. makestep without a limit: the installer sets the live clock back to that
+# local time when it starts, and chrony may then step it right again instead of slewing for a day.
+grep -q '^rtcsync' /etc/chrony.conf
+sed -i -e '/^rtcsync/d' -e 's/^makestep .*/makestep 1.0 -1/' /etc/chrony.conf
+grep -q '^makestep 1.0 -1$' /etc/chrony.conf
 systemctl enable livesys.service livesys-late.service
 # livesys signs the live user in through Plasma's login manager when that's installed, and ours is SDDM: without this the
 # USB stops at a sign-in screen nobody has an account for.
