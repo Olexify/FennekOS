@@ -1230,3 +1230,33 @@ msgstr "Цей ключ не відкрив диск. Перевірте циф�
 
 msgid "The drive is unlocked, but it couldn't be opened."
 msgstr "Диск розблоковано, але його не вдалося відкрити."
+
+msgid "Map network drive"
+msgstr "Під'єднати мережевий диск"
+
+msgid "Which network folder? For example \\\\nas\\Photos"
+msgstr "Яка мережева тека? Наприклад, \\\\nas\\Photos"
+
+msgid "That isn't a network folder name. Type it as \\\\computer\\folder, for example \\\\nas\\Photos"
+msgstr "Це не назва мережевої теки. Введіть її у форматі \\\\computer\\folder, наприклад, \\\\nas\\Photos"
+
+msgid "Every drive letter is taken."
+msgstr "Усі літери дисків зайняті."
+
+msgid "Drive letter:"
+msgstr "Літера диска:"
+
+msgid "User name on %1:"
+msgstr "Ім'я користувача на %1:"
+
+msgid "Password for %1 on %2:"
+msgstr "Пароль для %1 на %2:"
+
+msgid "The name or user name has a character network drives can't use."
+msgstr "Назва або ім'я користувача містить символ, який не можна використовувати для мережевих дисків."
+
+msgid "Network drive %1"
+msgstr "Мережевий диск %1"
+
+msgid "Couldn't connect to %1. Check the name, the user name and the password, and that the other computer is on."
+msgstr "Не вдалося під'єднатися до %1. Перевірте назву, ім'я користувача, пароль і те, чи увімкнений інший комп'ютер."
