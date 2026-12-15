@@ -21,4 +21,10 @@
     <comment xml:lang="uk">Мережеві розташування</comment>
     <generic-icon name="folder-network"/>
   </mime-type>
+  <!-- Mapped network drives: in the same group (same heading), but their own type so only they get Disconnect. -->
+  <mime-type type="inode/x-fennek-netdrive">
+    <comment>Network locations</comment>
+    <comment xml:lang="uk">Мережеві розташування</comment>
+    <generic-icon name="folder-network"/>
+  </mime-type>
 </mime-info>

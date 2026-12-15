@@ -236,8 +236,10 @@ QList<Item> items()
             : !s.name().isEmpty()                                        ? s.name()
             : usb                                                        ? fennekText("USB Drive")
                                                                          : fennekText("Local Disk");
+        // Mapped network drives (fennek-network-drive) go with the network locations, like on the classic page.
+        const bool network = s.fileSystemType() == "cifs" || s.fileSystemType() == "smb3";
         out.append({QStringLiteral("@drive-%1").arg(++n), describe(label, s), usageIcon(s),
-                    QStringLiteral("inode/x-fennek-drive"), root});
+                    network ? QStringLiteral("inode/x-fennek-netdrive") : QStringLiteral("inode/x-fennek-drive"), root});
     }
 
     // Encrypted classic drives: a tile that asks for the key when opened (fennek-open-locked-drive, see

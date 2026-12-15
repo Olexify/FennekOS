@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Service
+# Right-click a mapped network drive on Files' Home page: Disconnect (fennek-network-drive).
+MimeType=inode/x-fennek-netdrive;
+Actions=disconnect
+X-KDE-Priority=TopLevel
+
+[Desktop Action disconnect]
+Name=Disconnect
+Icon=network-disconnect
+Exec=/usr/libexec/fennek-network-drive --remove %f
