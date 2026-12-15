@@ -101,4 +101,12 @@ grep -q DNS-OK <<<"$net"   || { echo "FAIL: no DNS in the sandbox"; exit 1; }
 grep -q NET-OK <<<"$net"   || { echo "FAIL: no internet in the sandbox"; exit 1; }
 echo "sandbox test passed"
 EOF
+# All of it takes a few minutes. Stuck after 15: say where (the programs still running, the end of each log) and stop.
+{
+    sleep 900
+    echo "FAIL: stuck for 15 minutes"
+    ps -eo pid,ppid,user,etimes,stat,wchan:24,args --forest | cut -c1-220
+    for log in /tmp/*.log; do echo "== $log"; tail -25 "$log" | cut -c1-300; done
+    pkill -KILL -u tester
+} &
 su tester -c 'bash /tmp/inner.sh </dev/null'
