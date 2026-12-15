@@ -28,7 +28,7 @@ jobs:
           sudo mkdir -p /mnt/containers && sudo rm -rf /var/lib/containers && sudo ln -s /mnt/containers /var/lib/containers
       - name: The test program
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq gcc-mingw-w64-x86-64
+          { sudo apt-get update -qq || true; } && sudo apt-get install -y -qq gcc-mingw-w64-x86-64
           mkdir fixtures && x86_64-w64-mingw32-gcc -static -o fixtures/probe.exe tests/probe.c
       - name: Run
         env:

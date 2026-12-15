@@ -32,7 +32,7 @@ jobs:
       # Image + live layer + ISO need ~40 GB: put container storage on the runner's big /mnt disk.
       - name: Make room
         run: |
-          command -v podman >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q podman jq; }
+          command -v podman >/dev/null || { { sudo apt-get update -q || true; } && sudo apt-get install -y -q podman jq; }
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
           [ -d /mnt ] && [ "$(df --output=avail -BG /mnt | tail -1 | tr -dc 0-9)" -gt 40 ] || exit 0   # small runners: keep default storage
           sudo mkdir -p /mnt/containers && sudo rm -rf /var/lib/containers && sudo ln -s /mnt/containers /var/lib/containers
@@ -73,7 +73,7 @@ jobs:
       # ARM runners have no KVM: emulated boot, hence the long limit.
       - name: Boot test
         run: |
-          sudo apt-get update -q && sudo apt-get install -y -q qemu-system-x86 qemu-system-arm ovmf qemu-efi-aarch64
+          { sudo apt-get update -q || true; } && sudo apt-get install -y -q qemu-system-x86 qemu-system-arm ovmf qemu-efi-aarch64
           sudo chmod 666 /dev/kvm 2>/dev/null || true
           bash iso/boot-test.sh "output/$NAME.iso" ${{ inputs.arch == 'aarch64' && 45 || 10 }}
 

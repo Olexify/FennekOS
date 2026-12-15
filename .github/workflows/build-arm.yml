@@ -27,7 +27,7 @@ jobs:
 
       - name: Tools and disk space
         run: |
-          command -v podman >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q podman skopeo jq; }
+          command -v podman >/dev/null || { { sudo apt-get update -q || true; } && sudo apt-get install -y -q podman skopeo jq; }
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
           df -h /
 
