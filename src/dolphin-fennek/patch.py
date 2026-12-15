@@ -110,11 +110,6 @@ patch_view("""    if (reload) {
         m_model->loadDirectory(url);
     }
 }""")
-patch_view("""    if (m_viewPropertiesContext.isEmpty()) {
-        return m_url;
-    }""", """    if (m_viewPropertiesContext.isEmpty()) {
-        return fennekIsHome(m_url) ? fennekHomePage : m_url; // Fennek OS: Home keeps the Home page's view
-    }""")
 # 4. The details pop-up: only for a selected item the pointer rests on, after a longer pause.
 patch_view("""void DolphinView::slotItemHovered(int index)
 {
@@ -195,6 +190,23 @@ t = t.replace(old, """    case OwnDefaultStyle::None:
     }
     setZoomLevel(-1);
 """)
+# Home keeps the Home page's view, whoever asks: the window reads a folder's view mode before the view itself does.
+for old, new in [
+    ("ViewProperties::ViewProperties(const QUrl &url)\n", """// Fennek OS: the home folder is shown as the Home page (thispc:/), and has its settings.
+static QUrl fennekShownAs(const QUrl &url)
+{
+    const bool home = url.isLocalFile() && QDir(url.toLocalFile()).canonicalPath() == QDir(QDir::homePath()).canonicalPath();
+    return home ? QUrl(QStringLiteral("thispc:/")) : url;
+}
+
+ViewProperties::ViewProperties(const QUrl &asked)
+"""),
+    ("    , m_url(url)\n", "    , m_url(fennekShownAs(asked))\n"),
+    ("    GeneralSettings *settings = GeneralSettings::self();\n    const bool useGlobalViewProps",
+     "    const QUrl &url = m_url;\n    GeneralSettings *settings = GeneralSettings::self();\n    const bool useGlobalViewProps"),
+]:
+    assert t.count(old) == 1, "viewproperties.cpp: " + old[:60]
+    t = t.replace(old, new)
 if "#include <QStandardPaths>" not in t:
     t = t.replace("#include <QBuffer>\n", "#include <QBuffer>\n#include <QStandardPaths>\n", 1)
 props.write_text(t, encoding="utf-8")
