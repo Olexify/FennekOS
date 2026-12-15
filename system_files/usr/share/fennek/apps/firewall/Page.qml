@@ -34,6 +34,12 @@ Item {
     function iconFor(name) { return name.toLowerCase().replace(/\.exe$/, "") }
     function card(alpha) { return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, alpha) }
 
+    // Long languages wrap instead of pushing the page past its edge (the style's own label cuts the text off)
+    component Choice: QQC2.RadioButton {
+        Layout.fillWidth: true
+        Component.onCompleted: contentItem.wrapMode = Text.Wrap
+    }
+
     P5Support.DataSource {
         id: run
         engine: "executable"
@@ -134,19 +140,19 @@ Item {
                 Layout.rightMargin: Kirigami.Units.gridUnit * 2
                 spacing: Kirigami.Units.smallSpacing
                 Kirigami.Heading { text: tr.i18n("This network"); level: 2 }
-                QQC2.RadioButton {
+                Choice {
                     text: tr.i18n("Home or work: other devices can find printers and pair your phone")
                     checked: root.profile === "home"
                     enabled: !root.busy
                     onClicked: if (root.profile !== "home") { root.busy = true; run.connectSource(root.profileCmd + " home") }
                 }
-                QQC2.RadioButton {
+                Choice {
                     text: tr.i18n("Home, sharing folders: other computers here can open folders you share")
                     checked: root.profile === "sharing"
                     enabled: !root.busy
                     onClicked: if (root.profile !== "sharing") { root.busy = true; run.connectSource(root.profileCmd + " sharing") }
                 }
-                QQC2.RadioButton {
+                Choice {
                     text: tr.i18n("Public (café, airport, hotel): nothing can connect to this PC")
                     checked: root.profile === "public"
                     enabled: !root.busy
@@ -161,7 +167,7 @@ Item {
                 Layout.rightMargin: Kirigami.Units.gridUnit * 2
                 spacing: Kirigami.Units.smallSpacing
                 Kirigami.Heading { text: tr.i18n("Using the internet now"); level: 2 }
-                QQC2.Label { text: tr.i18n("Click an app to see where it lives, its processes and each connection."); opacity: 0.7; font: Kirigami.Theme.smallFont }
+                QQC2.Label { Layout.fillWidth: true; wrapMode: Text.Wrap; text: tr.i18n("Click an app to see where it lives, its processes and each connection."); opacity: 0.7; font: Kirigami.Theme.smallFont }
                 Kirigami.PlaceholderMessage {
                     Layout.fillWidth: true
                     visible: root.online.length === 0
