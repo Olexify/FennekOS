@@ -30,6 +30,7 @@ jobs:
         run: |
           { sudo apt-get update -qq || true; } && sudo apt-get install -y -qq gcc-mingw-w64-x86-64
           mkdir fixtures && x86_64-w64-mingw32-gcc -static -o fixtures/probe.exe tests/probe.c
+          x86_64-w64-mingw32-gcc -static -mwindows -o fixtures/gui.exe tests/gui.c -lgdi32
       - name: Run
         env:
           IMAGE: ghcr.io/olexify/fennekos:${{ inputs.tag || 'latest' }}
