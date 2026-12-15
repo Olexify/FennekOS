@@ -61,7 +61,7 @@ PlasmoidItem {
         PC3.Label {
             Layout.leftMargin: Kirigami.Units.largeSpacing
             text: root.now.toLocaleDateString(root.locale, Locale.LongFormat)
-            color: Kirigami.Theme.highlightColor
+            opacity: 0.8   // not the accent colour: too dark to read on a dark theme
         }
         Kirigami.Separator { Layout.fillWidth: true; Layout.topMargin: Kirigami.Units.largeSpacing }
 
