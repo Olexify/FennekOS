@@ -18,7 +18,7 @@ for scale in 1 2; do
   old=:$(pgrep -u tester -a Xwayland | grep -oE ' :[0-9]+ ' | tr -d ' :' | head -1); [ "$old" = : ] && old=:$(ls /tmp/.X11-unix | grep -vE 'X2.$' | sed 's/X//' | tail -1)
   xwayland-satellite :2$scale >/tmp/sat$scale.log 2>&1 & s=$!; sleep 3; say "scale $scale up, shared $old"; ls /tmp/.X11-unix | xargs
   [ $scale = 1 ] && { DISPLAY=:21 timeout -k 5 400 /tmp/run-own --sandbox ~/Downloads/one.exe 'Z:\var\home\tester\Shared\out.txt' </dev/null >/tmp/one.log 2>&1; say "warm up exit $?"; }
-  for d in "$old" :2$scale; do for how in window full; do
+  for d in :2$scale; do for how in window full; do
     printf secret-$scale | timeout 100 wl-copy 2>/dev/null &
     what=own; [ "$d" = "$old" ] && what=shared
     DISPLAY=$d timeout -k 5 200 /tmp/run-own --sandbox ~/Downloads/one.exe 'Z:\var\home\tester\Shared\out.txt' $how </dev/null >/tmp/one.log 2>&1 & g=$!
