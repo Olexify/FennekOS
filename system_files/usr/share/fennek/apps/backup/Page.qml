@@ -149,7 +149,7 @@ Item {
             RowLayout {
                 visible: root.busy
                 QQC2.BusyIndicator { running: root.busy; Layout.preferredHeight: Kirigami.Units.gridUnit * 1.5 }
-                QQC2.Label { text: tr.i18n("Backing up… this can take a while the first time.") }
+                QQC2.Label { Layout.fillWidth: true; wrapMode: Text.Wrap; text: tr.i18n("Backing up… this can take a while the first time.") }
             }
             QQC2.Label {
                 visible: root.message !== "" && !root.busy

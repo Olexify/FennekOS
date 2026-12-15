@@ -416,7 +416,7 @@ Item {
                 Layout.rightMargin: Kirigami.Units.gridUnit * 2
                 spacing: Kirigami.Units.largeSpacing
                 Kirigami.Heading { text: tr.i18n("Your Fennek trail"); level: 2 }
-                QQC2.Label { text: tr.i18n("The milestones of Fennek OS, and what each one brought."); opacity: 0.7 }
+                QQC2.Label { Layout.fillWidth: true; wrapMode: Text.Wrap; text: tr.i18n("The milestones of Fennek OS, and what each one brought."); opacity: 0.7 }
                 Repeater {
                     model: root.milestones
                     delegate: Rectangle {
@@ -494,7 +494,7 @@ Item {
                         }
                     }
                     QQC2.BusyIndicator { visible: root.switching; running: visible }
-                    QQC2.Label { visible: root.switching; opacity: 0.8; text: tr.i18n("Downloading. This can take a while; you can keep working.") }
+                    QQC2.Label { Layout.fillWidth: true; wrapMode: Text.Wrap; visible: root.switching; opacity: 0.8; text: tr.i18n("Downloading. This can take a while; you can keep working.") }
                 }
             }
 

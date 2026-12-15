@@ -82,12 +82,13 @@ Item {
             Item { Layout.preferredHeight: Kirigami.Units.gridUnit }
             RowLayout {
                 Layout.leftMargin: Kirigami.Units.gridUnit * 2
+                Layout.rightMargin: Kirigami.Units.gridUnit * 2
                 spacing: Kirigami.Units.largeSpacing * 2
                 Kirigami.Icon { source: "fennek-quarantine"; Layout.preferredWidth: 48; Layout.preferredHeight: 48 }
                 ColumnLayout {
                     spacing: 2
                     Kirigami.Heading { text: tr.i18n("Quarantine"); level: 1 }
-                    QQC2.Label { text: tr.i18n("Downloads that were blocked as harmful, kept where they can't do anything."); opacity: 0.75 }
+                    QQC2.Label { Layout.fillWidth: true; wrapMode: Text.Wrap; text: tr.i18n("Downloads that were blocked as harmful, kept where they can't do anything."); opacity: 0.75 }
                 }
             }
 
