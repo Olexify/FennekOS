@@ -348,4 +348,8 @@ for old, new in [
     assert t.count(old) == 1, "popup.cpp: " + old[:60]
     t = t.replace(old, new)
 popup.write_text(t, encoding="utf-8")
+# A drive's name is two lines on the Home page ("Local Disk", then its free space); the status bar has one.
+patch("../statusbar/dolphinstatusbar.cpp",
+      "m_label->setText(m_hoveredItemText.isEmpty() ? m_defaultText : m_hoveredItemText);",
+      "m_label->setText(QString(m_hoveredItemText.isEmpty() ? m_defaultText : m_hoveredItemText).replace(QChar(0x2028), QStringLiteral(\", \")));")
 print("dolphin: Fennek changes applied")
