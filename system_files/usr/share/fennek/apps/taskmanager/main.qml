@@ -301,7 +301,7 @@ QQC2.ApplicationWindow {
     component Graph: Canvas {
         property var values: []
         property real ceiling: 100      // 0: scale to the highest value
-        property color lineColor: Kirigami.Theme.highlightColor
+        property color lineColor: Kirigami.Theme.linkColor   // the accent made to be read on the window; highlightColor is too dark there
         onValuesChanged: requestPaint()
         onWidthChanged: requestPaint()
         onPaint: {
@@ -486,7 +486,7 @@ QQC2.ApplicationWindow {
                                 Layout.preferredHeight: Kirigami.Units.gridUnit * 2.4
                                 color: "transparent"
                                 // on the picked one (violet behind it) the graph is drawn in the text colour
-                                readonly property color tone: root.perfView === index ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.highlightColor
+                                readonly property color tone: root.perfView === index ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.linkColor
                                 border.color: Qt.rgba(tone.r, tone.g, tone.b, 0.5)
                                 Graph { anchors.fill: parent; anchors.margins: 1; values: modelData[1]; ceiling: modelData[2]; lineColor: parent.tone }
                             }
@@ -537,7 +537,7 @@ QQC2.ApplicationWindow {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     color: "transparent"
-                    border.color: Qt.rgba(Kirigami.Theme.highlightColor.r, Kirigami.Theme.highlightColor.g, Kirigami.Theme.highlightColor.b, 0.5)
+                    border.color: Qt.rgba(Kirigami.Theme.linkColor.r, Kirigami.Theme.linkColor.g, Kirigami.Theme.linkColor.b, 0.5)
                     Graph {
                         anchors.fill: parent
                         anchors.margins: 1

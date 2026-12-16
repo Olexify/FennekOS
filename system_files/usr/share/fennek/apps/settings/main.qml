@@ -166,7 +166,7 @@ QQC2.ApplicationWindow {
                                 visible: parent.parent.current
                                 width: 3; radius: 2
                                 anchors { left: parent.left; top: parent.top; bottom: parent.bottom; topMargin: 8; bottomMargin: 8 }
-                                color: Kirigami.Theme.highlightColor
+                                color: Kirigami.Theme.linkColor
                             }
                         }
                         contentItem: RowLayout {
@@ -189,7 +189,7 @@ QQC2.ApplicationWindow {
                                     visible: parent.parent.current
                                     width: 3; radius: 2
                                     anchors { left: parent.left; top: parent.top; bottom: parent.bottom; topMargin: 8; bottomMargin: 8 }
-                                    color: Kirigami.Theme.highlightColor
+                                    color: Kirigami.Theme.linkColor
                                 }
                             }
                             contentItem: RowLayout {

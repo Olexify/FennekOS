@@ -316,7 +316,7 @@ Item {
                                 radius: 10
                                 color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, face.hovered ? 0.08 : 0.04)
                                 border.width: face.current ? 2 : 1
-                                border.color: face.current ? Kirigami.Theme.highlightColor
+                                border.color: face.current ? Kirigami.Theme.linkColor
                                     : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.1)
                             }
                             contentItem: ColumnLayout {

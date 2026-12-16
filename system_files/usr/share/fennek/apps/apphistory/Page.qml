@@ -94,7 +94,7 @@ Item {
                             Rectangle {
                                 width: parent.width * modelData.cpu_ms / root.total
                                 height: parent.height; radius: 3
-                                color: Kirigami.Theme.highlightColor
+                                color: Kirigami.Theme.linkColor
                             }
                         }
                         QQC2.Label { text: root.duration(modelData.cpu_ms); Layout.preferredWidth: Kirigami.Units.gridUnit * 4; horizontalAlignment: Text.AlignRight }

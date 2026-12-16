@@ -109,7 +109,7 @@ Item {
                             radius: 8
                             color: card.hovered ? Qt.lighter(Kirigami.Theme.alternateBackgroundColor, 1.2) : Kirigami.Theme.alternateBackgroundColor
                             border.width: root.chosen === card.modelData ? 1 : 0
-                            border.color: Kirigami.Theme.highlightColor
+                            border.color: Kirigami.Theme.linkColor
                         }
                         contentItem: RowLayout {
                             spacing: Kirigami.Units.smallSpacing

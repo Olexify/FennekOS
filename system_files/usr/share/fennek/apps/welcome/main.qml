@@ -332,7 +332,7 @@ QQC2.ApplicationWindow {
                         model: 5
                         Rectangle {
                             width: 8; height: 8; radius: 4
-                            color: Kirigami.Theme.highlightColor
+                            color: Kirigami.Theme.linkColor
                             opacity: index === root.page ? 1 : 0.3
                         }
                     }

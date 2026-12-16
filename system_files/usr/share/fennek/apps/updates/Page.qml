@@ -430,7 +430,7 @@ Item {
                         color: current ? Qt.rgba(Kirigami.Theme.highlightColor.r, Kirigami.Theme.highlightColor.g, Kirigami.Theme.highlightColor.b, 0.14)
                                        : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.05)
                         border.width: current ? 1 : 0
-                        border.color: Kirigami.Theme.highlightColor
+                        border.color: Kirigami.Theme.linkColor
                         ColumnLayout {
                             id: card
                             anchors { left: parent.left; right: parent.right; top: parent.top; margins: Kirigami.Units.gridUnit * 0.75 }
