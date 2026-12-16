@@ -1752,3 +1752,6 @@ msgstr "Встановити Fennek OS"
 
 msgid "You can start the installer later from the desktop or Start."
 msgstr "Інсталятор можна запустити пізніше зі стільниці або з меню «Пуск»."
+
+msgid "The highlighted folders are copied. Click one to add it or leave it out."
+msgstr "Копіюються виділені теки. Клацніть теку, щоб додати її або не копіювати."

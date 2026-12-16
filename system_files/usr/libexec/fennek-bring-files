@@ -172,7 +172,8 @@ def bookmarks(account, target):
 
 
 def kdialog(*args):
-    r = subprocess.run(["kdialog", "--title", tr("Bring files from your old system"), *args], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+    r = subprocess.run(["kdialog", "--title", tr("Bring files from your old system"), "--icon", "fennek-set-bringfiles",
+                        "--desktopfile", "fennek-bring-files", *args], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
     return r.returncode, r.stdout.strip()
 
 
@@ -216,7 +217,8 @@ def main():
     rows = [x for i, (a, f) in enumerate(items)
             for x in (str(i), f"{a.name}: {f.name}" if len(people) > 1 else f.name, "off" if f.name == "Downloads" else "on")]
     rc, picked = kdialog("--separate-output", "--checklist", tr("What should come along? It's copied: your old system keeps everything. "
-                                                                "Browser bookmarks come too."), *rows)
+                                                                "Browser bookmarks come too.")
+                         + "\n\n" + tr("The highlighted folders are copied. Click one to add it or leave it out."), *rows)
     items = [items[int(i)] for i in picked.split() if i.isdigit()]
     if rc or not items:
         return 1

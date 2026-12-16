@@ -1746,3 +1746,6 @@ msgstr "Fennek OS installieren"
 
 msgid "You can start the installer later from the desktop or Start."
 msgstr "Sie können die Installation später vom Desktop oder über das Startmenü starten."
+
+msgid "The highlighted folders are copied. Click one to add it or leave it out."
+msgstr "Die markierten Ordner werden kopiert. Klicken Sie auf einen, um ihn hinzuzufügen oder wegzulassen."

@@ -147,7 +147,8 @@ rm -f /var/tmp/fennek-disc.img
 check "the old system's people are found" test "$(as_user /usr/libexec/fennek-bring-files --found)" = Oma
 old=$(findmnt -rno TARGET,FSTYPE | awk '$2 ~ /fuseblk|ntfs/ { print $1 }' | while read -r m; do m=$(printf '%b' "$m"); [ -d "$m/Users/Oma" ] && echo "$m/Users/Oma"; done | head -1)
 brought="/var/home/$user/Files from Oma"
-check "they can be brought over" as_user /usr/libexec/fennek-bring-files --copy "$old" "$brought"
+# In the person's own session, as Start runs it: from a system service SELinux confines rsync as if it were the server.
+check "they can be brought over" in_session /usr/libexec/fennek-bring-files --copy "$old" "$brought"
 check "the files arrive, not runnable" bash -c '[ "$(cat "$1/Documents/Work/letter.txt")" = letter ] && [ ! -x "$1/Documents/Work/letter.txt" ]' - "$brought"
 check "the bookmarks arrive" grep -q 'HREF="https://fox.example/"' "$brought/Bookmarks from Chrome.html"
 rm -rf "$brought"
