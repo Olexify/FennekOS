@@ -429,6 +429,10 @@ for n in 16 22 24 32 48 64 96 128 256; do grep -q "^\[${n}x$n/apps\]" /usr/share
 [ ! -e /usr/share/icons/hicolor/scalable/apps/fennek.svg ] && [ -s /usr/share/fennek/fennek.svg ] || fail "the fox: small sizes from their own pictures"
 w=/usr/share/plasma/packages/org.kde.plasmasetup
 { rpm -V plasma-setup || true; } | grep -q ' /usr/libexec/plasma-setup$' && [ -s /usr/share/wallpapers/Fennek/contents/images_dark/3840x2160.jpg ] && grep -q 'apps/fennek.png' "$w.finished/contents/ui/main.qml" && [ ! -e "$w.prepare" ] && [ -d "$w.account" ] && grep -q 'plasma-setup \]; then' /usr/libexec/fennek-first-login || fail "first-run wizard: Fennek's name, fox and wallpaper, no Welcome on top"
+c() { kreadconfig6 --file "$1" --group Colors:Window --key BackgroundNormal; }; k() { kreadconfig6 --file "$1" --group General --key Name; }
+h=$(mktemp -d); (USER=plasma-setup HOME=$h XDG_CONFIG_HOME=$h; . /etc/xdg/plasma-workspace/env/fennek-wizard-colours.sh); d=/usr/share/color-schemes/FennekDark.colors
+[ -n "$(c $d)" ] && [ "$(c "$h/kdeglobals")" = "$(c $d)" ] && [ -n "$(k $d)" ] && ! grep -q '^\[General\]\|^Name=' "$h/kdeglobals" || fail "first-run wizard opens in the dark colours"
+rm -rf "$h"
 /usr/libexec/fennek-pin-quick-access --selftest >/dev/null && /usr/libexec/fennek-pin-start --selftest >/dev/null && grep -q "^Exec=/usr/libexec/fennek-pin-start" /usr/share/kio/servicemenus/fennek-pin-quick-access.desktop && grep -q "^X-KDE-Submenu=Pin to" /usr/share/kio/servicemenus/fennek-pin-quick-access.desktop || fail "Pin to: Start and Quick access"
 h=$(mktemp -d); touch "$h/a b" "$h/c"
 /usr/libexec/fennek-hide "$h/a b" "$h/a b" "file://$h/c" && [ "$(cat "$h/.hidden")" = "$(printf 'a b\nc')" ] \
