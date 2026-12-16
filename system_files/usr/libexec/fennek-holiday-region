@@ -1,0 +1,20 @@
+#!/bin/bash
+# Taskbar calendar: the holiday lists pick a country's list by the region format, but two countries only have lists for
+# their parts, so nothing would be shown. Australia: the state follows from the time zone. United Kingdom: England and
+# Wales (ponytail: Scotland and Northern Ireland differ on a few days; needs a choice in Settings).
+# Usage: fennek-holiday-region <region format, e.g. en_AU>. A list the user chose stays.
+f=plasma_calendar_holiday_regions
+cur=$(kreadconfig6 --file "$f" --group General --key selectedRegions)
+want=
+case $1 in
+    *_GB) want=gb-eaw_en-gb ;;
+    *_AU) case $(readlink "${LOCALTIME:-/etc/localtime}") in
+            */Melbourne) s=vic ;; */Brisbane|*/Lindeman) s=qld ;; */Adelaide|*/Broken_Hill) s=sa ;;
+            */Perth|*/Eucla) s=wa ;; */Hobart) s=tas ;; */Darwin) s=nt ;; *) s=nsw ;;
+          esac
+          want=au-${s}_en-gb ;;
+esac
+case $cur in ''|gb-eaw_en-gb|au-*_en-gb) ;; *) exit 0 ;; esac
+[ "$cur" = "$want" ] && exit 0
+if [ -n "$want" ]; then kwriteconfig6 --notify --file "$f" --group General --key selectedRegions "$want"
+else kwriteconfig6 --notify --file "$f" --group General --key selectedRegions --delete; fi

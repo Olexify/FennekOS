@@ -70,7 +70,7 @@ PlasmoidItem {
         }
         Connections { target: root; function onShownChanged() { full.isPicked = false } }
 
-        // ponytail: countries with regional lists only (United Kingdom, Australia) show no holidays; needs a region choice.
+        Component.onCompleted: run.connectSource("/usr/libexec/fennek-holiday-region " + root.locale.name)   // once per session
         PlasmaCalendar.EventPluginsManager { id: plugins; enabledPlugins: ["holidaysevents"] }
         PlasmaCalendar.Calendar {
             id: cal

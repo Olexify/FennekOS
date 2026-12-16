@@ -652,6 +652,10 @@ grep -q '^X-KDE-Shortcuts=Meta+I' /usr/share/applications/fennek-settings.deskto
 grep -q 'invokeDefaultAction' /usr/share/plasma/plasmoids/org.fennek.actioncenter/contents/ui/main.qml && grep -q 'invokeAction' /usr/share/plasma/plasmoids/org.fennek.actioncenter/contents/ui/main.qml || fail "action center: a click on a notification and its buttons"
 ls /usr/lib64/qt6/qml/org/kde/plasma/clock/qmldir >/dev/null && grep -q 'import org.kde.plasma.clock' /usr/share/plasma/plasmoids/org.fennek.clock/contents/ui/main.qml || fail "taskbar clock: follows the real time after sleep"
 [ -f /usr/lib64/qt6/plugins/plasmacalendarplugins/holidaysevents.so ] && [ -f /usr/lib64/qt6/qml/org/kde/plasma/workspace/calendar/qmldir ] || fail "taskbar clock: the calendar's holidays"
+( export XDG_CONFIG_HOME=$(mktemp -d); g() { kreadconfig6 --file plasma_calendar_holiday_regions --group General --key selectedRegions; }; h=/usr/libexec/fennek-holiday-region
+    ln -s /usr/share/zoneinfo/Australia/Perth "$XDG_CONFIG_HOME/lt"; export LOCALTIME=$XDG_CONFIG_HOME/lt
+    $h en_AU; [ "$(g)" = au-wa_en-gb ] && $h en_GB && [ "$(g)" = gb-eaw_en-gb ] && $h de_DE && [ -z "$(g)" ] \
+        && kwriteconfig6 --file plasma_calendar_holiday_regions --group General --key selectedRegions gb-sct_en-gb && $h en_GB && [ "$(g)" = gb-sct_en-gb ] ) || fail "calendar: holidays in the United Kingdom and Australia"
 echo "--- privacy audit ---"
 echo "enabled timers: $(systemctl list-unit-files --type=timer --state=enabled --no-legend 2>/dev/null | awk '{print $1}' | tr '\n' ' ')"
 echo "user timers:    $(ls /etc/systemd/user/timers.target.wants/ 2>/dev/null | tr '\n' ' ')"
