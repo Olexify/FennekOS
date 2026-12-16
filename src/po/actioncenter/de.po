@@ -56,3 +56,6 @@ msgid "%1 new"
 msgid_plural "%1 new"
 msgstr[0] "%1 neu"
 msgstr[1] "%1 neu"
+
+msgid "Remove"
+msgstr "Entfernen"

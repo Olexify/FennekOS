@@ -57,3 +57,6 @@ msgid_plural "%1 new"
 msgstr[0] "%1 нове"
 msgstr[1] "%1 нові"
 msgstr[2] "%1 нових"
+
+msgid "Remove"
+msgstr "Прибрати"

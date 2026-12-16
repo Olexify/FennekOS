@@ -170,6 +170,8 @@ PlasmoidItem {
             visible: root.page === "notifications"
             Layout.fillWidth: true
             Layout.fillHeight: true
+            Layout.leftMargin: Kirigami.Units.smallSpacing   // in line with the tiles below
+            Layout.rightMargin: Kirigami.Units.smallSpacing
             clip: true
             spacing: Kirigami.Units.smallSpacing
             model: root.expanded ? history : null
@@ -202,7 +204,7 @@ PlasmoidItem {
                     anchors { fill: parent; margins: Kirigami.Units.largeSpacing }
                     spacing: Kirigami.Units.largeSpacing
                     Kirigami.Icon {
-                        source: model.applicationIconName || "preferences-desktop-notification"
+                        source: model.applicationIconName || model.iconName || "fennek-set-notifications"
                         Layout.preferredWidth: Kirigami.Units.iconSizes.medium
                         Layout.preferredHeight: Layout.preferredWidth
                         Layout.alignment: Qt.AlignTop
@@ -210,7 +212,16 @@ PlasmoidItem {
                     ColumnLayout {
                         spacing: 2
                         Layout.fillWidth: true
-                        PC3.Label { text: model.applicationName || ""; opacity: 0.7; font: Kirigami.Theme.smallFont; Layout.fillWidth: true; elide: Text.ElideRight }
+                        RowLayout {
+                            opacity: 0.7
+                            PC3.Label { text: model.applicationName || ""; font: Kirigami.Theme.smallFont; Layout.fillWidth: true; elide: Text.ElideRight }
+                            PC3.Label {   // when it came: the time today, the date before that
+                                readonly property var when: model.updated || model.created
+                                font: Kirigami.Theme.smallFont
+                                text: !when ? "" : when.toDateString() === new Date().toDateString() ? when.toLocaleTimeString(Qt.locale(), Locale.ShortFormat)
+                                                                                                    : when.toLocaleDateString(Qt.locale(), Locale.ShortFormat)
+                            }
+                        }
                         PC3.Label { text: model.summary || ""; font.weight: Font.DemiBold; Layout.fillWidth: true; wrapMode: Text.Wrap }
                         PC3.Label { text: model.body || ""; visible: text !== ""; Layout.fillWidth: true; wrapMode: Text.Wrap
                                     maximumLineCount: 3; elide: Text.ElideRight; textFormat: Text.StyledText }
@@ -232,14 +243,17 @@ PlasmoidItem {
                             image: noteCard.model.image
                             fillMode: KQuickAddons.QImageItem.PreserveAspectFit
                             Layout.fillWidth: true
+                            Layout.maximumWidth: nativeHeight > 0 ? Layout.preferredHeight * nativeWidth / nativeHeight : 0   // starts where the text does
                             Layout.preferredHeight: visible ? Kirigami.Units.gridUnit * 7 : 0
                         }
                         Flow {   // its buttons (Save, Annotate, ...) stay usable after the pop-up has gone
                             Layout.fillWidth: true
+                            Layout.topMargin: Kirigami.Units.smallSpacing
+                            visible: (noteCard.model.actionNames || []).length > 0
                             spacing: Kirigami.Units.smallSpacing
                             Repeater {
                                 model: noteCard.model.actionNames || []
-                                PC3.ToolButton {
+                                PC3.Button {
                                     required property int index
                                     required property string modelData
                                     text: noteCard.model.actionLabels[index]
@@ -255,6 +269,7 @@ PlasmoidItem {
                         icon.color: Kirigami.Theme.textColor   // symbolic icons follow the panel's text colour
                         icon.name: "dialog-close"
                         Layout.alignment: Qt.AlignTop
+                        Accessible.name: i18n("Remove")
                         onClicked: history.close(history.index(index, 0))
                     }
                 }
@@ -273,6 +288,8 @@ PlasmoidItem {
             visible: root.page === "clipboard"
             Layout.fillWidth: true
             Layout.fillHeight: true
+            Layout.leftMargin: Kirigami.Units.smallSpacing
+            Layout.rightMargin: Kirigami.Units.smallSpacing
             clip: true
             spacing: Kirigami.Units.smallSpacing
             model: root.expanded && root.page === "clipboard" ? clipHistory : null
@@ -324,6 +341,7 @@ PlasmoidItem {
                         icon.color: Kirigami.Theme.textColor
                         icon.name: "dialog-close"
                         Layout.alignment: Qt.AlignTop
+                        Accessible.name: i18n("Remove")
                         onClicked: clipHistory.remove(clipCard.uuid)
                     }
                 }
