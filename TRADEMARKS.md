@@ -19,7 +19,7 @@ real, official Fennek OS, built and signed by this project.
 - **Distributing a modified version under the name "Fennek OS"** or with the fox logo. If you ship your own
   build or fork, give it **a different name and logo**, and remove ours from:
   - `/usr/lib/os-release` (`NAME`, `PRETTY_NAME`, `LOGO`)
-  - `system_files/usr/share/icons/hicolor/scalable/apps/fennek.svg`
+  - `system_files/usr/share/fennek/fennek.svg`
   - the wallpaper, boot splash and Start-menu icon
 - Using the name or logo for another product, a company, a domain, or merchandise.
 - Implying that the Fennek OS project endorses your product.

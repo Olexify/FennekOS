@@ -29,9 +29,10 @@ Rectangle {
 
         Image {
             anchors.horizontalCenter: parent.horizontalCenter
-            source: "file:///usr/share/icons/hicolor/scalable/apps/fennek.svg"
-            sourceSize.width: 132
-            sourceSize.height: 132
+            source: "file:///usr/share/icons/hicolor/256x256/apps/fennek.png"
+            width: 132
+            height: 132
+            mipmap: true
         }
         Text {
             anchors.horizontalCenter: parent.horizontalCenter

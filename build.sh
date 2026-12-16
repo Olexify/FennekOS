@@ -151,6 +151,12 @@ sed -i -e "s/^PRETTY_NAME=.*/PRETTY_NAME=\"Fennek OS $fmajor · $fname\"/" -e "s
 printf 'IMAGE_ID=fennek\nIMAGE_VERSION=%s\nBUILD_ID=%s\n' "$fv" "$fb" >> /usr/lib/os-release
 if rpm -q plasma-welcome-fedora >/dev/null; then dnf -y remove plasma-welcome-fedora; fi   # "Fedora loves KDE" pages
 # Wallpaper, generated at build time (no binaries in the repo).
+# The fox as an icon (Start button, windows), one picture per size: the logo is a 512-pixel drawing, and the desktop shrinks
+# that so coarsely that its edges went jagged. No scalable copy beside them: it would win over these.
+for n in 16 22 24 32 48 64 96 128 256; do
+    mkdir -p "/usr/share/icons/hicolor/${n}x$n/apps"
+    magick -background none -density 384 /usr/share/fennek/fennek.svg -filter Lanczos -resize "${n}x$n" "/usr/share/icons/hicolor/${n}x$n/apps/fennek.png"
+done
 mkdir -p /usr/share/wallpapers/Fennek/contents/images
 # Wallpaper: the desert at dusk under a crescent moon (branding/wallpaper.py), rendered from its vector source to 4K.
 # All wallpapers ship as high-quality JPEG (a fraction of a PNG: a few MB each instead of 7-10).
@@ -603,8 +609,7 @@ p = d / "main.qml"
 s = p.read_text()
 old = 'source: "konqi-calling.png"'
 assert s.count(old) == 1, "the wizard's last page changed upstream: revisit the Fennek patch"
-p.write_text(s.replace(old, '''source: "file:///usr/share/icons/hicolor/scalable/apps/fennek.svg"
-                sourceSize.height: Kirigami.Units.gridUnit * 10'''))
+p.write_text(s.replace(old, '''source: "file:///usr/share/icons/hicolor/256x256/apps/fennek.png"'''))
 (d / "konqi-calling.png").unlink()
 EOF
 rm -rf /usr/share/plasma/packages/org.kde.plasmasetup.prepare
@@ -706,7 +711,7 @@ rm /tmp/xmlgui.py
 sed -i 's|/usr/share/wallpapers/Fedora/|/usr/share/wallpapers/Fennek/|g' /usr/lib/plasmalogin/defaults.conf
 # Boot splash watermark (bgrt theme reads spinner's images). rm first: the file is hardlinked.
 wm=/usr/share/plymouth/themes/spinner/watermark.png
-(cd /tmp && magick -background none -density 384 /usr/share/icons/hicolor/scalable/apps/fennek.svg -resize 72x72 l.png &&
+(cd /tmp && magick -background none -density 384 /usr/share/fennek/fennek.svg -resize 72x72 l.png &&
     magick -background none -fill white -font Noto-Sans-Medium -pointsize 44 label:"Fennek OS" t.png &&
     rm -f "$wm" && magick l.png t.png -background none -gravity center +smush 18 +repage -depth 8 "$wm" && rm l.png t.png)
 # The splash lives in the initramfs, so rebuild it.
