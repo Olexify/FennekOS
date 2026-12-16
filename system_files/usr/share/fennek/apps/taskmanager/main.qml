@@ -263,7 +263,7 @@ QQC2.ApplicationWindow {
             onTriggered: root.act((rowMenu.limited ? "unlimit " : "limit ") + root.q(rowMenu.unit))
         }
         QQC2.MenuItem {
-            text: tr.i18n("Block internet"); icon.name: "network-disconnect"
+            text: tr.i18n("Block internet"); icon.name: "fennek-offline-symbolic"
             enabled: rowMenu.pid > 0
             onTriggered: root.act("block " + rowMenu.pid)
         }

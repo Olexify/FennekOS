@@ -106,27 +106,30 @@ Item {
                 spacing: Kirigami.Units.largeSpacing
                 Repeater {
                     model: [
-                        { icon: root.profile === "public" ? "network-wireless-hotspot" : "go-home", title: tr.i18n("This network"),
+                        { icon: root.profile === "public" ? "network-wireless-hotspot" : "user-home-symbolic", title: tr.i18n("This network"),
                           text: root.profile === "public" ? tr.i18n("Public: nothing can connect") : root.profile === "home" ? tr.i18n("Home or work") : root.profile === "sharing" ? tr.i18n("Home, sharing folders") : "…" },
-                        { icon: "network-connect", title: tr.i18n("Online now"),
+                        { icon: "fennek-online-symbolic", title: tr.i18n("Online now"),
                           text: tr.i18np("%1 app", "%1 apps", root.online.length) },
-                        { icon: "network-disconnect", title: tr.i18n("Blocked"),
+                        { icon: "fennek-offline-symbolic", title: tr.i18n("Blocked"),
                           text: root.blocked.length === 0 ? tr.i18n("No app") : tr.i18np("%1 app", "%1 apps", root.blocked.length) }
                     ]
                     Rectangle {
                         required property var modelData
                         Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        Layout.preferredWidth: 1   // all three equally wide
                         implicitHeight: tile.implicitHeight + Kirigami.Units.gridUnit
                         radius: 10
                         color: root.card(0.05)
                         RowLayout {
                             id: tile
                             anchors { fill: parent; margins: Kirigami.Units.gridUnit * 0.5 }
+                            spacing: Kirigami.Units.largeSpacing
                             Kirigami.Icon { source: modelData.icon; Layout.preferredWidth: 28; Layout.preferredHeight: 28 }
                             ColumnLayout {
                                 spacing: 0
-                                QQC2.Label { text: modelData.title; font.weight: Font.DemiBold }
-                                QQC2.Label { text: modelData.text; opacity: 0.75; font: Kirigami.Theme.smallFont }
+                                QQC2.Label { Layout.fillWidth: true; wrapMode: Text.Wrap; text: modelData.title; font.weight: Font.DemiBold }
+                                QQC2.Label { Layout.fillWidth: true; wrapMode: Text.Wrap; text: modelData.text; opacity: 0.75; font: Kirigami.Theme.smallFont }
                             }
                         }
                     }
@@ -171,7 +174,7 @@ Item {
                 Kirigami.PlaceholderMessage {
                     Layout.fillWidth: true
                     visible: root.online.length === 0
-                    icon.name: "network-connect"
+                    icon.name: "fennek-online-symbolic"
                     text: tr.i18n("No app is online right now")
                 }
                 Repeater {
@@ -204,7 +207,7 @@ Item {
                                         QQC2.Label { text: tr.i18np("%1 connection", "%1 connections", app.modelData.connections); opacity: 0.7 }
                                     }
                                 }
-                                QQC2.Button { text: tr.i18n("Block"); icon.name: "network-disconnect"; enabled: !root.busy; onClicked: root.change("block", app.modelData.program) }
+                                QQC2.Button { text: tr.i18n("Block"); icon.name: "fennek-offline-symbolic"; enabled: !root.busy; onClicked: root.change("block", app.modelData.program) }
                             }
                             // Details.
                             GridLayout {
@@ -266,14 +269,14 @@ Item {
                         RowLayout {
                             id: brow
                             anchors { fill: parent; margins: Kirigami.Units.gridUnit * 0.5 }
-                            Kirigami.Icon { source: "network-disconnect"; Layout.preferredWidth: 28; Layout.preferredHeight: 28 }
+                            Kirigami.Icon { source: "fennek-offline-symbolic"; Layout.preferredWidth: 28; Layout.preferredHeight: 28 }
                             ColumnLayout {
                                 Layout.fillWidth: true
                                 spacing: 0
                                 QQC2.Label { text: modelData.name; font.weight: Font.DemiBold; elide: Text.ElideMiddle; Layout.fillWidth: true; textFormat: Text.PlainText }
                                 QQC2.Label { text: modelData.program; opacity: 0.6; font: Kirigami.Theme.smallFont; elide: Text.ElideMiddle; Layout.fillWidth: true; textFormat: Text.PlainText }
                             }
-                            QQC2.Button { text: tr.i18n("Allow internet"); icon.name: "network-connect"; enabled: !root.busy; onClicked: root.change("allow", modelData.program) }
+                            QQC2.Button { text: tr.i18n("Allow internet"); icon.name: "fennek-online-symbolic"; enabled: !root.busy; onClicked: root.change("allow", modelData.program) }
                         }
                     }
                 }
@@ -289,7 +292,7 @@ Item {
                     QQC2.Button { text: tr.i18n("Browse…"); icon.name: "document-open"; onClicked: picker.open() }
                     QQC2.Button {
                         text: tr.i18n("Block internet")
-                        icon.name: "network-disconnect"
+                        icon.name: "fennek-offline-symbolic"
                         enabled: !root.busy && program.text.trim() !== ""
                         onClicked: root.change("block", program.text)
                         QQC2.ToolTip.visible: hovered

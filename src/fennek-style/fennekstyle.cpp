@@ -225,6 +225,10 @@ public:
             scrollHandle(p, s);
             return;
         }
+        if (const auto *t = ce == CE_TabBarTabShape ? qstyleoption_cast<const QStyleOptionTab *>(opt) : nullptr; t && level(t)) {
+            tab(p, t, w && p->device() != w);
+            return;
+        }
         QProxyStyle::drawControl(ce, opt, p, w);
     }
     void drawPrimitive(PrimitiveElement pe, const QStyleOption *opt, QPainter *p, const QWidget *w) const override
@@ -508,6 +512,38 @@ private:
         p->setPen(Qt::NoPen);
         p->setBrush(down ? accent : QColor(ink.red(), ink.green(), ink.blue(), near && mine ? 150 : near ? 115 : 80));
         p->drawRoundedRect(pill, thick / 2, thick / 2);
+        p->restore();
+    }
+    static bool level(const QStyleOptionTab *t)
+    {
+        return t->shape == QTabBar::RoundedNorth || t->shape == QTabBar::RoundedSouth;   // not the ones on the side
+    }
+    // A tab: no box; the open one on a soft patch with an accent line under its name.
+    static void tab(QPainter *p, const QStyleOptionTab *t, bool dragged)
+    {
+        const bool on = t->state & State_Enabled, open = t->state & State_Selected, hover = on && (t->state & State_MouseOver);
+        const QColor ink = t->palette.color(QPalette::WindowText), accent = t->palette.color(on ? QPalette::Active : QPalette::Disabled, QPalette::Highlight);
+        const QRectF r = QRectF(t->rect).adjusted(1, 2, -1, -2);
+        p->save();
+        p->setRenderHint(QPainter::Antialiasing);
+        p->setPen(Qt::NoPen);
+        if (dragged) {   // over the other tabs: nothing shows through
+            p->setBrush(t->palette.color(QPalette::Window));
+            p->drawRoundedRect(r, 6, 6);
+        }
+        if (open || hover) {
+            p->setBrush(QColor(ink.red(), ink.green(), ink.blue(), open ? 24 : 14));
+            p->drawRoundedRect(r, 6, 6);
+        }
+        if (open) {
+            p->setBrush(accent);
+            p->drawRoundedRect(QRectF(r.left() + 10, t->shape == QTabBar::RoundedSouth ? r.top() : r.bottom() - 2, r.width() - 20, 2), 1, 1);
+        }
+        if (on && (t->state & State_HasFocus) && (t->state & State_KeyboardFocusChange)) {
+            p->setBrush(Qt::NoBrush);
+            p->setPen(QPen(accent, 1.5));
+            p->drawRoundedRect(r.adjusted(0.75, 0.75, -0.75, -0.75), 6, 6);
+        }
         p->restore();
     }
     // A row of a plain list (not a table or a tree, whose cells join up, and not one a program coloured itself).

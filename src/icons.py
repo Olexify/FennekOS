@@ -8,7 +8,7 @@ import sys
 
 HEAD = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><defs>'
         '<style type="text/css" id="current-color-scheme">.ColorScheme-Text{color:#232629;}'
-        '.ColorScheme-NegativeText{color:#da4453;}.ColorScheme-NeutralText{color:#f67400;}</style></defs>')
+        '.ColorScheme-NegativeText{color:#da4453;}.ColorScheme-NeutralText{color:#f67400;}.ColorScheme-PositiveText{color:#27ae60;}</style></defs>')
 
 
 def line(d, opacity=1, ink="Text"):
@@ -98,6 +98,14 @@ add("network-bluetooth network-wireless-bluetooth network-bluetooth-symbolic pre
 add("network-bluetooth-activated preferences-system-bluetooth-activated-symbolic", line(rune) + fill(circle(2.6, 8, 0.9), 1) + fill(circle(13.2, 8, 0.9), 1))
 add("network-bluetooth-inactive-symbolic preferences-system-bluetooth-inactive-symbolic", line(rune, 0.5))
 
+globe = circle(8, 8, 6)
+lines = "M2 8H14M8 2C10.2 4 10.7 6 10.7 8S10.2 12 8 14C5.8 12 5.3 10 5.3 8S5.8 4 8 2"
+add("fennek-online", shape(globe) + line(lines))
+add("fennek-offline", line(globe, 0.5) + line(lines, 0.5) + line("M2.4 2.4 13.6 13.6"))
+shield = "M8 1.7 13.2 3.6V7.6C13.2 10.9 11.1 13.2 8 14.4 4.9 13.2 2.8 10.9 2.8 7.6V3.6Z"
+add("security-high", shape(shield) + line("M5.7 8 7.4 9.7 10.5 6.4", ink="PositiveText"))
+add("security-low", shape(shield) + line("M8 5V8.6M8 10.9V10.95", ink="NeutralText"))
+
 # Battery
 bolt = "M8.6 2.6 4.9 8.6H7.5L6.6 13.4 10.6 7.2H7.9Z"
 for level in range(0, 101, 10):
@@ -136,6 +144,7 @@ add("configure-symbolic", line("M2.2 5H8M12 5H13.8M2.2 11H4M8 11H13.8") + shape(
 add("klipper-symbolic", shape(box(3.2, 3.2, 9.6, 10.8, 1.7)) + line("M6 3.2V2.9A1 1 0 0 1 7 1.9H9A1 1 0 0 1 10 2.9V3.2A1 1 0 0 1 9 4.4H7A1 1 0 0 1 6 3.2ZM5.8 7.6H10.2M5.8 10.4H8.8"))
 add("view-calendar-symbolic", fill("M2.2 6.4H13.8V4.9A1.7 1.7 0 0 0 12.1 3.2H3.9A1.7 1.7 0 0 0 2.2 4.9Z", 0.3) + line(box(2.2, 3.2, 11.6, 10.6, 1.7) + "M2.2 6.6H13.8M5.2 1.9V4.2M10.8 1.9V4.2M5.2 9.2H5.25M8 9.2H8.05M10.8 9.2H10.85M5.2 11.4H5.25M8 11.4H8.05"))
 add("preferences-system-time-symbolic", shape(circle(8, 8, 6)) + line("M8 4.4V8L10.4 9.6"))
+add("printer-symbolic", line("M4.6 6V2.2H11.4V6M4.6 11.4H3.5A1.4 1.4 0 0 1 2.1 10V7.4A1.4 1.4 0 0 1 3.5 6H12.5A1.4 1.4 0 0 1 13.9 7.4V10A1.4 1.4 0 0 1 12.5 11.4H11.4M11.7 8.2H11.75") + shape("M4.6 9.6H11.4V13.8H4.6Z"))
 add("device-notifier", shape("M4.6 6.5H11.4V12.3A1.7 1.7 0 0 1 9.7 14H6.3A1.7 1.7 0 0 1 4.6 12.3Z") + line("M5.9 6.5V2.1H10.1V6.5M7.2 4.3H7.25M8.8 4.3H8.85"))
 
 if __name__ == "__main__":

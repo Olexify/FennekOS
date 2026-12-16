@@ -101,7 +101,7 @@ Item {
                     model: [
                         { icon: root.guardOn ? "security-high" : "security-low", title: tr.i18n("Download guard"),
                           text: root.guardOn ? tr.i18n("On: new downloads are checked") : tr.i18n("Off") },
-                        { icon: "view-calendar-day", title: tr.i18n("Virus definitions"),
+                        { icon: "view-calendar-symbolic", title: tr.i18n("Virus definitions"),
                           text: root.defsTime ? tr.i18n("Updated %1", new Date(root.defsTime * 1000).toLocaleDateString(Qt.locale(), Locale.ShortFormat)) : tr.i18n("Not downloaded yet") },
                         { icon: "fennek-quarantine", title: tr.i18n("In quarantine"),
                           text: root.items.length === 0 ? tr.i18n("Nothing") : tr.i18np("%1 file", "%1 files", root.items.length) }
@@ -109,17 +109,20 @@ Item {
                     Rectangle {
                         required property var modelData
                         Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        Layout.preferredWidth: 1   // all three equally wide
                         implicitHeight: tile.implicitHeight + Kirigami.Units.gridUnit
                         radius: 10
                         color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.05)
                         RowLayout {
                             id: tile
                             anchors { fill: parent; margins: Kirigami.Units.gridUnit * 0.5 }
+                            spacing: Kirigami.Units.largeSpacing
                             Kirigami.Icon { source: modelData.icon; Layout.preferredWidth: 28; Layout.preferredHeight: 28 }
                             ColumnLayout {
                                 spacing: 0
-                                QQC2.Label { text: modelData.title; font.weight: Font.DemiBold }
-                                QQC2.Label { text: modelData.text; opacity: 0.75; font: Kirigami.Theme.smallFont }
+                                QQC2.Label { Layout.fillWidth: true; wrapMode: Text.Wrap; text: modelData.title; font.weight: Font.DemiBold }
+                                QQC2.Label { Layout.fillWidth: true; wrapMode: Text.Wrap; text: modelData.text; opacity: 0.75; font: Kirigami.Theme.smallFont }
                             }
                         }
                     }
