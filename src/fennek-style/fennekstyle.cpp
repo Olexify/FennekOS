@@ -247,6 +247,24 @@ public:
         }
         const bool ownEdges = w && w->property("_breeze_borders_sides").isValid();   // joined to its neighbours: Breeze's
         switch (pe) {
+        case PE_PanelMenu:   // right-click and drop-down menus: a softer card. Joined to a toolbar or see-through: Breeze's.
+            if (w && w->testAttribute(Qt::WA_TranslucentBackground) && !w->property("_breeze_menu_seamless_edges").toInt()
+                && opt->palette.color(QPalette::Window).alpha() == 255) {
+                QColor edge = opt->palette.color(QPalette::WindowText);
+                edge.setAlphaF(0.16);
+                p->save();
+                p->setRenderHint(QPainter::Antialiasing);
+                p->setPen(Qt::NoPen);
+                const QColor c1 = opt->palette.color(QPalette::Window), c2 = opt->palette.color(QPalette::Base);
+                p->setBrush(QColor((c1.red() + c2.red()) / 2, (c1.green() + c2.green()) / 2, (c1.blue() + c2.blue()) / 2));
+                p->drawRoundedRect(opt->rect, 10, 10);
+                p->setPen(edge);
+                p->setBrush(Qt::NoBrush);
+                p->drawRoundedRect(QRectF(opt->rect).adjusted(0.5, 0.5, -0.5, -0.5), 9.5, 9.5);
+                p->restore();
+                return;
+            }
+            break;
         case PE_PanelLineEdit:   // without the square fill behind the rounded box
             if (const auto *f = qstyleoption_cast<const QStyleOptionFrame *>(opt); f && f->lineWidth > 0 && !ownEdges) {
                 drawPrimitive(PE_FrameLineEdit, opt, p, w);
@@ -354,6 +372,9 @@ public:
         }
         if (const auto *c = ct == CT_ComboBox ? qstyleoption_cast<const QStyleOptionComboBox *>(opt) : nullptr; c && !c->editable)
             return QProxyStyle::sizeFromContents(ct, opt, size, w) + QSize(14, 0);
+        if (const auto *m = ct == CT_MenuItem ? qstyleoption_cast<const QStyleOptionMenuItem *>(opt) : nullptr;
+            m && m->menuItemType != QStyleOptionMenuItem::Separator)
+            return QProxyStyle::sizeFromContents(ct, opt, size, w) + QSize(8, 3);   // a little air between the rows
         return QProxyStyle::sizeFromContents(ct, opt, size, w);
     }
     void unpolish(QWidget *w) override

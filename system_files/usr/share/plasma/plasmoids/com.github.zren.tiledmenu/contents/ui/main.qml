@@ -235,18 +235,18 @@ PlasmoidItem {
 	function run(cmd) { quickRun.connectSource(cmd) }
 
 	Plasmoid.contextualActions: [
-		PlasmaCore.Action { text: i18n("Install or remove apps"); icon.name: "plasmadiscover"; onTriggered: widget.run("fennek-app settings installedapps") },
-		PlasmaCore.Action { text: i18n("Power options"); icon.name: "preferences-system-power-management"; onTriggered: widget.run("fennek-app settings kcm_powerdevilprofilesconfig") },
-		PlasmaCore.Action { text: i18n("System"); icon.name: "hwinfo"; onTriggered: widget.run("kinfocenter") },
-		PlasmaCore.Action { text: i18n("Network connections"); icon.name: "network-wired"; onTriggered: widget.run("fennek-app settings kcm_networkmanagement") },
-		PlasmaCore.Action { text: i18n("Storage"); icon.name: "drive-harddisk"; onTriggered: widget.run("filelight") },
-		PlasmaCore.Action { text: i18n("Disk management"); icon.name: "partitionmanager"; onTriggered: widget.run("partitionmanager") },
+		PlasmaCore.Action { text: i18n("Install or remove apps"); icon.name: "fennek-set-defaultapps"; onTriggered: widget.run("fennek-app settings installedapps") },
+		PlasmaCore.Action { text: i18n("Power options"); icon.name: "fennek-set-power"; onTriggered: widget.run("fennek-app settings kcm_powerdevilprofilesconfig") },
+		PlasmaCore.Action { text: i18n("System"); icon.name: "fennek-settings-system"; onTriggered: widget.run("kinfocenter") },
+		PlasmaCore.Action { text: i18n("Network connections"); icon.name: "fennek-settings-network"; onTriggered: widget.run("fennek-app settings kcm_networkmanagement") },
+		PlasmaCore.Action { text: i18n("Storage"); icon.name: "filelight"; onTriggered: widget.run("filelight") },
+		PlasmaCore.Action { text: i18n("Disk management"); icon.name: "drive-harddisk"; onTriggered: widget.run("partitionmanager") },
 		PlasmaCore.Action { isSeparator: true },
 		PlasmaCore.Action { text: i18n("Terminal"); icon.name: "utilities-terminal"; onTriggered: widget.run("konsole") },
 		PlasmaCore.Action { text: i18n("Task Manager"); icon.name: "fennek-taskmanager"; onTriggered: widget.run("fennek-app taskmanager") },
 		PlasmaCore.Action { text: i18n("Settings"); icon.name: "fennek-settings"; onTriggered: widget.run("fennek-app settings") },
 		PlasmaCore.Action { text: i18n("File Explorer"); icon.name: "system-file-manager"; onTriggered: widget.run("dolphin") },
-		PlasmaCore.Action { text: i18n("Launch"); icon.name: "system-search"; onTriggered: widget.run("fennek-app run") },
+		PlasmaCore.Action { text: i18n("Launch"); icon.name: "fennek-run"; onTriggered: widget.run("fennek-app run") },
 		PlasmaCore.Action { isSeparator: true },
 		PlasmaCore.Action { text: i18n("Shut down or sign out"); icon.name: "system-shutdown"; onTriggered: widget.run("dbus-send --session --dest=org.kde.LogoutPrompt --type=method_call /LogoutPrompt org.kde.LogoutPrompt.promptAll") },
 		PlasmaCore.Action { text: i18n("Desktop"); icon.name: "user-desktop"; onTriggered: widget.run("dbus-send --session --dest=org.kde.kglobalaccel --type=method_call /component/kwin org.kde.kglobalaccel.Component.invokeShortcut string:'Fennek Show Desktop'") }
