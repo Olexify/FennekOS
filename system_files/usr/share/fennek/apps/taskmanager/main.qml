@@ -89,8 +89,8 @@ QQC2.ApplicationWindow {
             (order[a.active] ?? 4) - (order[b.active] ?? 4) || a.desc.localeCompare(b.desc))
     }
     function stateText(u) {
-        return u.active === "active" ? (u.sub === "running" ? "Running" : "Done") : u.active === "failed" ? "Failed"
-             : u.active === "activating" ? "Starting" : u.active === "deactivating" ? "Stopping" : "Stopped"
+        return u.active === "active" ? (u.sub === "running" ? tr.i18n("Running") : tr.i18n("Done")) : u.active === "failed" ? tr.i18n("Failed")
+             : u.active === "activating" ? tr.i18n("Starting") : u.active === "deactivating" ? tr.i18n("Stopping") : tr.i18n("Stopped")
     }
     function ask(what) { if (!run.busy[what]) { const b = Object.assign({}, run.busy); b[what] = true; run.busy = b; run.connectSource(helper + " " + what) } }
     function refresh() {
@@ -338,9 +338,9 @@ QQC2.ApplicationWindow {
                     Layout.bottomMargin: Kirigami.Units.smallSpacing
                     QQC2.Label { text: tr.i18n("Name"); opacity: 0.6; Layout.fillWidth: true }
                     // like the classic columns: the computer's total above its name
-                    QQC2.Label { text: Math.round(root.cpuPct) + "%\n" + tr.i18n(tr.i18n("Processor")); opacity: 0.6; Layout.preferredWidth: Kirigami.Units.gridUnit * 5; horizontalAlignment: Text.AlignRight }
-                    QQC2.Label { text: Math.round(root.perfNow.mem_total ? 100 * root.perfNow.mem_used / root.perfNow.mem_total : 0) + "%\n" + tr.i18n(tr.i18n("Memory")); opacity: 0.6; Layout.preferredWidth: Kirigami.Units.gridUnit * 5; horizontalAlignment: Text.AlignRight }
-                    QQC2.Label { text: root.rate(root.diskRate) + "\n" + tr.i18n(tr.i18n("Disk")); opacity: 0.6; Layout.preferredWidth: Kirigami.Units.gridUnit * 5; horizontalAlignment: Text.AlignRight }
+                    QQC2.Label { text: Math.round(root.cpuPct) + "%\n" + tr.i18n("Processor"); opacity: 0.6; Layout.preferredWidth: Kirigami.Units.gridUnit * 5; horizontalAlignment: Text.AlignRight }
+                    QQC2.Label { text: Math.round(root.perfNow.mem_total ? 100 * root.perfNow.mem_used / root.perfNow.mem_total : 0) + "%\n" + tr.i18n("Memory"); opacity: 0.6; Layout.preferredWidth: Kirigami.Units.gridUnit * 8; horizontalAlignment: Text.AlignRight }
+                    QQC2.Label { text: root.rate(root.diskRate) + "\n" + tr.i18n("Disk"); opacity: 0.6; Layout.preferredWidth: Kirigami.Units.gridUnit * 5; horizontalAlignment: Text.AlignRight }
                 }
                 Repeater {
                     model: root.data.groups
@@ -414,7 +414,7 @@ QQC2.ApplicationWindow {
                                         }
                                         QQC2.Label {
                                             text: root.size(row.modelData.mem)
-                                            Layout.preferredWidth: Kirigami.Units.gridUnit * 5
+                                            Layout.preferredWidth: Kirigami.Units.gridUnit * 8
                                             horizontalAlignment: Text.AlignRight
                                         }
                                         QQC2.Label {
@@ -447,7 +447,7 @@ QQC2.ApplicationWindow {
                                         QQC2.Label {
                                             text: root.size(modelData.mem)
                                             opacity: 0.8
-                                            Layout.preferredWidth: Kirigami.Units.gridUnit * 5
+                                            Layout.preferredWidth: Kirigami.Units.gridUnit * 8
                                             horizontalAlignment: Text.AlignRight
                                         }
                                     }
@@ -591,7 +591,7 @@ QQC2.ApplicationWindow {
                     QQC2.Label { text: tr.i18n("Signed in"); opacity: 0.6; Layout.fillWidth: true }
                     QQC2.Label { text: tr.i18n("Processes"); opacity: 0.6; Layout.preferredWidth: Kirigami.Units.gridUnit * 5; horizontalAlignment: Text.AlignRight }
                     QQC2.Label { text: tr.i18n("Processor"); opacity: 0.6; Layout.preferredWidth: Kirigami.Units.gridUnit * 5; horizontalAlignment: Text.AlignRight }
-                    QQC2.Label { text: tr.i18n("Memory"); opacity: 0.6; Layout.preferredWidth: Kirigami.Units.gridUnit * 5; horizontalAlignment: Text.AlignRight }
+                    QQC2.Label { text: tr.i18n("Memory"); opacity: 0.6; Layout.preferredWidth: Kirigami.Units.gridUnit * 8; horizontalAlignment: Text.AlignRight }
                 }
                 Repeater {
                     model: root.people
@@ -604,7 +604,7 @@ QQC2.ApplicationWindow {
                             QQC2.Label { textFormat: Text.PlainText; text: modelData.name + (modelData.you ? " (" + tr.i18n("you") + ")" : ""); Layout.fillWidth: true; elide: Text.ElideRight }
                             QQC2.Label { text: modelData.procs; Layout.preferredWidth: Kirigami.Units.gridUnit * 5; horizontalAlignment: Text.AlignRight }
                             QQC2.Label { text: modelData.cpu.toFixed(1) + "%"; Layout.preferredWidth: Kirigami.Units.gridUnit * 5; horizontalAlignment: Text.AlignRight }
-                            QQC2.Label { text: root.size(modelData.mem); Layout.preferredWidth: Kirigami.Units.gridUnit * 5; horizontalAlignment: Text.AlignRight }
+                            QQC2.Label { text: root.size(modelData.mem); Layout.preferredWidth: Kirigami.Units.gridUnit * 8; horizontalAlignment: Text.AlignRight }
                         }
                     }
                 }
@@ -621,10 +621,10 @@ QQC2.ApplicationWindow {
                 SortTitle { key: "name"; label: tr.i18n("Name"); Layout.preferredWidth: Kirigami.Units.gridUnit * 10 }
                 SortTitle { key: "pid"; label: "PID"; Layout.preferredWidth: Kirigami.Units.gridUnit * 4 }
                 SortTitle { key: "status"; label: tr.i18n("Status"); Layout.preferredWidth: Kirigami.Units.gridUnit * 5 }
-                SortTitle { key: "user"; label: "User"; Layout.preferredWidth: Kirigami.Units.gridUnit * 6 }
+                SortTitle { key: "user"; label: tr.i18n("User"); Layout.preferredWidth: Kirigami.Units.gridUnit * 6 }
                 SortTitle { key: "cpu"; label: tr.i18n("Processor"); Layout.preferredWidth: Kirigami.Units.gridUnit * 6 }
-                SortTitle { key: "mem"; label: tr.i18n("Memory"); Layout.preferredWidth: Kirigami.Units.gridUnit * 5 }
-                SortTitle { key: "cmd"; label: "Command"; Layout.fillWidth: true }
+                SortTitle { key: "mem"; label: tr.i18n("Memory"); Layout.preferredWidth: Kirigami.Units.gridUnit * 8 }
+                SortTitle { key: "cmd"; label: tr.i18n("Command"); Layout.fillWidth: true }
             }
             Kirigami.Separator { Layout.fillWidth: true }
             ListView {
@@ -653,10 +653,10 @@ QQC2.ApplicationWindow {
                         spacing: 0
                         QQC2.Label { textFormat: Text.PlainText; text: modelData.name; elide: Text.ElideRight; Layout.preferredWidth: Kirigami.Units.gridUnit * 10 }
                         QQC2.Label { text: modelData.pid; Layout.preferredWidth: Kirigami.Units.gridUnit * 4 }
-                        QQC2.Label { text: modelData.status; Layout.preferredWidth: Kirigami.Units.gridUnit * 5 }
+                        QQC2.Label { text: tr.i18n(modelData.status); Layout.preferredWidth: Kirigami.Units.gridUnit * 5 }
                         QQC2.Label { textFormat: Text.PlainText; text: modelData.user; elide: Text.ElideRight; Layout.preferredWidth: Kirigami.Units.gridUnit * 6 }
                         QQC2.Label { text: modelData.cpu.toFixed(1) + "%"; Layout.preferredWidth: Kirigami.Units.gridUnit * 6 }
-                        QQC2.Label { text: root.size(modelData.mem); Layout.preferredWidth: Kirigami.Units.gridUnit * 5 }
+                        QQC2.Label { text: root.size(modelData.mem); Layout.preferredWidth: Kirigami.Units.gridUnit * 8 }
                         QQC2.Label { textFormat: Text.PlainText; text: modelData.cmd; elide: Text.ElideRight; opacity: 0.6; Layout.fillWidth: true }
                     }
                 }
@@ -702,7 +702,7 @@ QQC2.ApplicationWindow {
                             QQC2.Label { textFormat: Text.PlainText; text: modelData.desc || modelData.unit; elide: Text.ElideRight; Layout.fillWidth: true }
                             QQC2.Label { textFormat: Text.PlainText; text: modelData.unit; opacity: 0.5; font: Kirigami.Theme.smallFont; elide: Text.ElideRight; Layout.fillWidth: true }
                         }
-                        QQC2.Label { text: modelData.scope === "user" ? "Your account" : "The computer"; opacity: 0.7; Layout.preferredWidth: Kirigami.Units.gridUnit * 7 }
+                        QQC2.Label { text: modelData.scope === "user" ? tr.i18n("Your account") : tr.i18n("The computer"); opacity: 0.7; Layout.preferredWidth: Kirigami.Units.gridUnit * 7 }
                         QQC2.Label {
                             text: root.stateText(modelData)
                             Layout.preferredWidth: Kirigami.Units.gridUnit * 5

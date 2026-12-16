@@ -7,11 +7,13 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 QQC2.ApplicationWindow {
     id: root
+    KI18nContext { id: tr; translationDomain: "fennek" }   // Fennek's own words in the person's language
     visible: true
-    title: query.text ? "Search: " + query.text : "Search"
+    title: query.text ? tr.i18n("Search: %1", query.text) : tr.i18n("Search")
     width: Kirigami.Units.gridUnit * 52
     height: Kirigami.Units.gridUnit * 34
     minimumWidth: Kirigami.Units.gridUnit * 30
@@ -78,7 +80,7 @@ QQC2.ApplicationWindow {
             Kirigami.SearchField {
                 id: query
                 Layout.fillWidth: true
-                placeholderText: "Search your files and folders   (filters: ext:pdf  type:image  size:>10mb  dm:week)"
+                placeholderText: tr.i18n("Search your files and folders   (filters: ext:pdf  type:image  size:>10mb  dm:week)")
                 onTextChanged: later.restart()
                 Keys.onDownPressed: { list.forceActiveFocus(); list.currentIndex = 0 }
                 onAccepted: if (list.count) Qt.openUrlExternally("file://" + list.model[0].path)
@@ -89,11 +91,11 @@ QQC2.ApplicationWindow {
         QQC2.Label {
             anchors.verticalCenter: parent.verticalCenter
             opacity: 0.6
-            text: root.failed ? "Search isn't running yet. It starts with your session; try again in a moment."
-                : root.searching ? "Searching…"
-                : query.text.trim() === "" ? "Type to search. Your home folder and plugged-in drives."
-                : root.rows.length >= 500 ? "The first 500 matches. Type more to narrow it down."
-                : root.rows.length + (root.rows.length === 1 ? " match" : " matches")
+            text: root.failed ? tr.i18n("Search isn't running yet. It starts with your session; try again in a moment.")
+                : root.searching ? tr.i18n("Searching…")
+                : query.text.trim() === "" ? tr.i18n("Type to search. Your home folder and plugged-in drives.")
+                : root.rows.length >= 500 ? tr.i18n("The first 500 matches. Type more to narrow it down.")
+                : tr.i18np("%1 match", "%1 matches", root.rows.length)
         }
     }
 
@@ -117,8 +119,8 @@ QQC2.ApplicationWindow {
     QQC2.Menu {
         id: menu
         property string path: ""
-        QQC2.MenuItem { text: "Open"; icon.name: "document-open"; onTriggered: Qt.openUrlExternally("file://" + menu.path) }
-        QQC2.MenuItem { text: "Open file location"; icon.name: "folder-open"; onTriggered: ds.connectSource("setsid -f dolphin --select " + root.q(menu.path)) }
+        QQC2.MenuItem { text: tr.i18n("Open"); icon.name: "document-open"; onTriggered: Qt.openUrlExternally("file://" + menu.path) }
+        QQC2.MenuItem { text: tr.i18n("Open file location"); icon.name: "folder-open"; onTriggered: ds.connectSource("setsid -f dolphin --select " + root.q(menu.path)) }
     }
 
     ColumnLayout {
@@ -128,10 +130,10 @@ QQC2.ApplicationWindow {
             Layout.fillWidth: true
             Layout.rightMargin: Kirigami.Units.largeSpacing * 2
             spacing: 0
-            Title { key: "name"; label: "Name"; Layout.fillWidth: true; Layout.minimumWidth: Kirigami.Units.gridUnit * 12 }
-            Title { key: "folder"; label: "Folder"; Layout.preferredWidth: Kirigami.Units.gridUnit * 16 }
-            Title { key: "mtime"; label: "Date modified"; Layout.preferredWidth: Kirigami.Units.gridUnit * 8 }
-            Title { key: "size"; label: "Size"; Layout.preferredWidth: Kirigami.Units.gridUnit * 5 }
+            Title { key: "name"; label: tr.i18n("Name"); Layout.fillWidth: true; Layout.minimumWidth: Kirigami.Units.gridUnit * 12 }
+            Title { key: "folder"; label: tr.i18n("Folder"); Layout.preferredWidth: Kirigami.Units.gridUnit * 16 }
+            Title { key: "mtime"; label: tr.i18n("Date modified"); Layout.preferredWidth: Kirigami.Units.gridUnit * 8 }
+            Title { key: "size"; label: tr.i18n("Size"); Layout.preferredWidth: Kirigami.Units.gridUnit * 5 }
         }
         Kirigami.Separator { Layout.fillWidth: true }
         ListView {

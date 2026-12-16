@@ -318,6 +318,7 @@ Item {
                 Kirigami.Heading { text: tr.i18n("Automatic updates"); level: 2; Layout.columnSpan: 2 }
                 QQC2.Label { text: tr.i18n("Fennek OS:"); Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter }
                 QQC2.Switch {
+                    Layout.fillWidth: true   // long translations wrap instead of pushing the page wider
                     text: tr.i18n("Download updates by themselves")
                     checked: root.settings.auto
                     onToggled: root.set("auto " + (checked ? "on" : "off"))
@@ -357,6 +358,7 @@ Item {
                 }
                 QQC2.Label { text: tr.i18n("Metered connections:"); Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter }
                 QQC2.Switch {
+                    Layout.fillWidth: true   // long translations wrap instead of pushing the page wider
                     text: tr.i18n("Download there too (phone hotspot, mobile data)")
                     checked: !!root.settings.on_metered
                     onToggled: root.set("metered " + (checked ? "on" : "off"))
@@ -366,6 +368,7 @@ Item {
                 }
                 QQC2.Label { text: tr.i18n("Store apps:"); Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter }
                 QQC2.Switch {
+                    Layout.fillWidth: true   // long translations wrap instead of pushing the page wider
                     text: tr.i18n("Update by themselves")
                     checked: root.settings.apps_auto
                     onToggled: root.set("apps " + (checked ? "on" : "off"))

@@ -6,9 +6,11 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 Item {
     id: root
+    KI18nContext { id: tr; translationDomain: "fennek" }   // Fennek's own words in the person's language
     signal openSetting(string kcm)
 
     readonly property string helper: "/usr/libexec/fennek-cleanup"
@@ -21,7 +23,7 @@ Item {
         if (b >= 1073741824) return (b / 1073741824).toFixed(1) + " GB"
         if (b >= 1048576) return Math.round(b / 1048576) + " MB"
         if (b >= 1024) return Math.round(b / 1024) + " KB"
-        return b > 0 ? b + " bytes" : "Nothing"
+        return b > 0 ? tr.i18n("%1 bytes", b) : tr.i18n("Nothing")
     }
     readonly property real total: items.filter(i => i.action === "clean").reduce((a, i) => a + i.bytes, 0)
 
@@ -52,8 +54,8 @@ Item {
                 Layout.margins: Kirigami.Units.largeSpacing * 2
                 Layout.bottomMargin: 0
                 spacing: Kirigami.Units.smallSpacing
-                Kirigami.Heading { text: root.loaded ? root.size(root.total) + " can be freed" : "Looking…"; level: 1 }
-                QQC2.Label { text: "Only things that are safe to remove. Your own files are never touched here."; opacity: 0.7 }
+                Kirigami.Heading { text: root.loaded ? tr.i18n("%1 can be freed", root.size(root.total)) : tr.i18n("Looking…"); level: 1 }
+                QQC2.Label { text: tr.i18n("Only things that are safe to remove. Your own files are never touched here."); opacity: 0.7 }
             }
 
             Repeater {
@@ -74,24 +76,24 @@ Item {
                     ColumnLayout {
                         spacing: 0
                         Layout.fillWidth: true
-                        QQC2.Label { text: row.modelData.name; font.weight: Font.DemiBold }
-                        QQC2.Label { text: row.modelData.desc; opacity: 0.6; wrapMode: Text.Wrap; Layout.fillWidth: true }
+                        QQC2.Label { text: tr.i18n(row.modelData.name); font.weight: Font.DemiBold }
+                        QQC2.Label { text: tr.i18n(row.modelData.desc); opacity: 0.6; wrapMode: Text.Wrap; Layout.fillWidth: true }
                     }
                     QQC2.Label {
                         text: row.modelData.key === "apps"
-                              ? (row.modelData.count ? row.modelData.count + (row.modelData.count === 1 ? " part" : " parts") : "Nothing")
+                              ? (row.modelData.count ? tr.i18np("%1 part", "%1 parts", row.modelData.count) : tr.i18n("Nothing"))
                               : root.size(row.modelData.bytes)
                         opacity: 0.85
                     }
                     QQC2.Button {
                         visible: row.modelData.action === "clean"
-                        text: root.busy === row.modelData.key ? "Cleaning…" : "Clean"
+                        text: root.busy === row.modelData.key ? tr.i18n("Cleaning…") : tr.i18n("Clean")
                         enabled: root.busy === "" && (row.modelData.bytes > 0 || row.modelData.count > 0)
                         onClicked: { root.busy = row.modelData.key; run.connectSource(root.helper + " clean " + row.modelData.key) }
                     }
                     QQC2.Button {
                         visible: row.modelData.action === "open"
-                        text: "Open"
+                        text: tr.i18n("Open")
                         onClicked: run.connectSource("xdg-open \"$(xdg-user-dir DOWNLOAD)\"")
                     }
                 }
@@ -99,7 +101,7 @@ Item {
 
             QQC2.Button {
                 Layout.margins: Kirigami.Units.largeSpacing * 2
-                text: "See what uses space on your disks…"
+                text: tr.i18n("See what uses space on your disks…")
                 icon.name: "fennek-set-storage"
                 flat: true
                 onClicked: run.connectSource("setsid -f filelight")

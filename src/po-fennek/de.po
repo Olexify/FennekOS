@@ -1749,3 +1749,298 @@ msgstr "Sie können die Installation später vom Desktop oder über das Startmen
 
 msgid "The highlighted folders are copied. Click one to add it or leave it out."
 msgstr "Die markierten Ordner werden kopiert. Klicken Sie auf einen, um ihn hinzuzufügen oder wegzulassen."
+
+msgid "%1 bytes"
+msgstr "%1 Bytes"
+
+msgid "%1 can be freed"
+msgstr "%1 können freigegeben werden"
+
+msgid "A thinner taskbar, more room for your windows"
+msgstr "Schmalere Taskleiste, mehr Platz für Ihre Fenster"
+
+msgid "Added by Fennek OS on request"
+msgstr "Von Fennek OS auf Anfrage hinzugefügt"
+
+msgid "Also delete its settings and saved data"
+msgstr "Auch Einstellungen und gespeicherte Daten löschen"
+
+msgid "App caches not used for 30 days"
+msgstr "App-Caches, die 30 Tage nicht genutzt wurden"
+
+msgid "Apps you added. What Fennek OS itself needs doesn't show here and can't be removed by accident."
+msgstr "Von Ihnen hinzugefügte Apps. Was Fennek OS selbst braucht, wird hier nicht angezeigt und kann nicht versehentlich entfernt werden."
+
+msgid "Automatically hide the taskbar"
+msgstr "Taskleiste automatisch ausblenden"
+
+msgid "Change a password"
+msgstr "Passwort ändern"
+
+msgid "Classic program, in its sandbox"
+msgstr "Klassisches Programm, in seiner Sandbox"
+
+msgid "Classic program, trusted"
+msgstr "Klassisches Programm, vertrauenswürdig"
+
+msgid "Clean"
+msgstr "Bereinigen"
+
+msgid "Cleaning…"
+msgstr "Wird bereinigt…"
+
+msgid "Combine taskbar buttons"
+msgstr "Schaltflächen der Taskleiste gruppieren"
+
+msgid "Command"
+msgstr "Befehl"
+
+msgid "Copied"
+msgstr "Kopiert"
+
+msgid "Copy address"
+msgstr "Adresse kopieren"
+
+msgid "Date modified"
+msgstr "Änderungsdatum"
+
+msgid "Disk management"
+msgstr "Datenträgerverwaltung"
+
+msgid "Done"
+msgstr "Fertig"
+
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+msgid "Fennek OS is free and made by one person, with no ads and nothing sold. If it made leaving your old system a little less scary, you can share some love."
+msgstr "Fennek OS ist kostenlos und wird von einer Person entwickelt – ohne Werbung und ohne Verkäufe. Wenn es den Abschied von Ihrem alten System etwas leichter gemacht hat, können Sie das Projekt unterstützen."
+
+msgid "File Explorer"
+msgstr "Dateien"
+
+msgid "Files you deleted"
+msgstr "Von Ihnen gelöschte Dateien"
+
+msgid "Find an app"
+msgstr "App suchen"
+
+msgid "Folder"
+msgstr "Ordner"
+
+msgid "From the Store"
+msgstr "Aus dem Store"
+
+msgid "It comes back when the pointer reaches the bottom of the screen"
+msgstr "Sie erscheint wieder, wenn der Zeiger den unteren Bildschirmrand erreicht"
+
+msgid "It takes up %1, and its saved data %2."
+msgstr "Belegt %1, gespeicherte Daten: %2."
+
+msgid "It wasn't removed."
+msgstr "Wurde nicht entfernt."
+
+msgid "Its own files and settings go. What you saved from inside it stays, in its folder under Sandbox."
+msgstr "Eigene Dateien und Einstellungen werden gelöscht. Was Sie darin gespeichert haben, bleibt im zugehörigen Ordner unter „Sandbox“."
+
+msgid "Its own uninstaller runs. Close any other classic programs first: it waits for them."
+msgstr "Das eigene Deinstallationsprogramm wird gestartet. Schließen Sie zuerst andere klassische Programme: Es wartet darauf."
+
+msgid "Left over from apps you removed"
+msgstr "Überreste von entfernten Apps"
+
+msgid "Lock"
+msgstr "Sperren"
+
+msgid "Looking…"
+msgstr "Suche läuft…"
+
+msgid "Monthly support, even a small one, helps plan ahead, and every one-time coffee means a lot too. Thank you!"
+msgstr "Monatliche Unterstützung, auch eine kleine, hilft bei der Planung – und jeder einmalige Kaffee bedeutet ebenfalls viel. Vielen Dank!"
+
+msgid "More ways to donate"
+msgstr "Weitere Spendenmöglichkeiten"
+
+msgid "Move and arrange what's on the taskbar"
+msgstr "Elemente auf der Taskleiste verschieben und anordnen"
+
+msgid "Network connections"
+msgstr "Netzwerkverbindungen"
+
+msgid "No app by that name"
+msgstr "Keine App mit diesem Namen"
+
+msgid "No apps added yet"
+msgstr "Noch keine Apps hinzugefügt"
+
+msgid "Nothing recorded yet. Check back in a few minutes."
+msgstr "Noch nichts aufgezeichnet. Schauen Sie in ein paar Minuten wieder vorbei."
+
+msgid "Off: only the main display has one"
+msgstr "Aus: nur auf dem Hauptbildschirm"
+
+msgid "Old temporary files"
+msgstr "Alte temporäre Dateien"
+
+msgid "One button for all the windows of an app. Off: a button for each window"
+msgstr "Eine Schaltfläche für alle Fenster einer App. Aus: eine Schaltfläche pro Fenster"
+
+msgid "Only things that are safe to remove. Your own files are never touched here."
+msgstr "Nur Dinge, die sicher entfernt werden können. Ihre eigenen Dateien werden hier nie angetastet."
+
+msgid "Pay by card"
+msgstr "Mit Karte bezahlen"
+
+msgid "Peek at a window"
+msgstr "Vorschau auf ein Fenster"
+
+msgid "Picture previews, made again when needed"
+msgstr "Bildvorschauen, werden bei Bedarf neu erstellt"
+
+msgid "Pointing at a button's preview shows that window for a moment"
+msgstr "Beim Zeigen auf die Vorschau einer Schaltfläche wird das Fenster kurz eingeblendet"
+
+msgid "Power"
+msgstr "Ein/Aus"
+
+msgid "Power options"
+msgstr "Energieoptionen"
+
+msgid "Processor time is what uses the battery most. Recorded once a minute on this computer only."
+msgstr "Prozessorzeit verbraucht am meisten Akku. Wird einmal pro Minute nur auf diesem Computer aufgezeichnet."
+
+msgid "Recycle Bin"
+msgstr "Papierkorb"
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "Remove %1?"
+msgstr "%1 entfernen?"
+
+msgid "Removing…"
+msgstr "Wird entfernt…"
+
+msgid "Restarting…"
+msgstr "Wird neu gestartet…"
+
+msgid "Running"
+msgstr "Läuft"
+
+msgid "Search isn't running yet. It starts with your session; try again in a moment."
+msgstr "Die Suche läuft noch nicht. Sie startet mit Ihrer Sitzung; versuchen Sie es gleich noch einmal."
+
+msgid "Search your files and folders   (filters: ext:pdf  type:image  size:>10mb  dm:week)"
+msgstr "Dateien und Ordner durchsuchen (Filter: ext:pdf type:image size:>10mb dm:week)"
+
+msgid "Search: %1"
+msgstr "Suche: %1"
+
+msgid "Searching…"
+msgstr "Suche läuft…"
+
+msgid "See what uses space on your disks…"
+msgstr "Anzeigen, was Speicherplatz auf Ihren Laufwerken belegt…"
+
+msgid "Send only %1 on %2 to this address. Anything else can be lost."
+msgstr "Senden Sie nur %1 über %2 an diese Adresse. Alles andere kann verloren gehen."
+
+msgid "Show taskbar on all displays"
+msgstr "Taskleiste auf allen Bildschirmen anzeigen"
+
+msgid "Shut down"
+msgstr "Herunterfahren"
+
+msgid "Shut down or sign out"
+msgstr "Herunterfahren oder abmelden"
+
+msgid "Shutting down…"
+msgstr "Wird heruntergefahren…"
+
+msgid "Sign out"
+msgstr "Abmelden"
+
+msgid "Signing out…"
+msgstr "Wird abgemeldet…"
+
+msgid "Size"
+msgstr "Größe"
+
+msgid "Sleep"
+msgstr "Energie sparen"
+
+msgid "Small taskbar buttons"
+msgstr "Kleine Schaltflächen auf der Taskleiste"
+
+msgid "Sort by name"
+msgstr "Nach Name sortieren"
+
+msgid "Sort by size"
+msgstr "Nach Größe sortieren"
+
+msgid "Starting"
+msgstr "Wird gestartet"
+
+msgid "Stopped"
+msgstr "Angehalten"
+
+msgid "Stopping"
+msgstr "Wird angehalten"
+
+msgid "Storage"
+msgstr "Speicher"
+
+msgid "Switch user"
+msgstr "Benutzer wechseln"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "The computer"
+msgstr "Der Computer"
+
+msgid "The first 500 matches. Type more to narrow it down."
+msgstr "Die ersten 500 Treffer. Tippen Sie weiter, um die Suche einzugrenzen."
+
+msgid "This takes it off the computer."
+msgstr "Wird vom Computer entfernt."
+
+msgid "Thumbnails"
+msgstr "Miniaturansichten"
+
+msgid "Type to search. Your home folder and plugged-in drives."
+msgstr "Zum Suchen tippen. Ihr persönlicher Ordner und angeschlossene Laufwerke."
+
+msgid "Unused app parts"
+msgstr "Ungenutzte App-Teile"
+
+msgid "User"
+msgstr "Benutzer"
+
+msgid "Your account"
+msgstr "Ihr Konto"
+
+msgid "Your downloads: check them yourself"
+msgstr "Ihre Downloads: bitte selbst prüfen"
+
+msgid "not available yet"
+msgstr "noch nicht verfügbar"
+
+msgid "Ended"
+msgstr "Beendet"
+
+msgid "Paused"
+msgstr "Pausiert"
+
+msgid "Waiting"
+msgstr "Wartet"
+
+msgid "%1 match"
+msgid_plural "%1 matches"
+msgstr[0] "%1 Treffer"
+msgstr[1] "%1 Treffer"
+
+msgid "%1 part"
+msgid_plural "%1 parts"
+msgstr[0] "%1 Teil"
+msgstr[1] "%1 Teile"

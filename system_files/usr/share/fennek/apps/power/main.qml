@@ -3,9 +3,11 @@
 // (an app asking "save your changes?" stays usable). Started by fennek-power-feedback: fennek-app power MODE.
 import QtQuick
 import QtQuick.Controls as QQC2
+import org.kde.ki18n
 
 Window {
     id: root
+    KI18nContext { id: tr; translationDomain: "fennek" }   // Fennek's own words in the person's language
     readonly property string mode: Qt.application.arguments[2] || "shutdown"
     visible: true
     visibility: Window.FullScreen
@@ -37,7 +39,7 @@ Window {
             anchors.horizontalCenter: parent.horizontalCenter
             color: "white"
             font.pixelSize: 26
-            text: root.mode === "restart" ? "Restarting…" : root.mode === "signout" ? "Signing out…" : "Shutting down…"
+            text: root.mode === "restart" ? tr.i18n("Restarting…") : root.mode === "signout" ? tr.i18n("Signing out…") : tr.i18n("Shutting down…")
         }
     }
     // If nothing happened after two minutes (cancelled somewhere we didn't hear about), get out of the way.

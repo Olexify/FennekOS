@@ -166,12 +166,13 @@ LANGUAGE=uk LANG=uk_UA.UTF-8 fennek-app permissions >/out/permissions-uk.log 2>&
 LANGUAGE=uk LANG=uk_UA.UTF-8 fennek-app personalize >/out/personalize-uk.log 2>&1 & shot 60-personalize-uk 10; close
 # The same windows in German, whose words are the longest: nothing may be cut off or overlap.
 n=70
-for a in welcome settings updates firewall taskmanager quarantine backup permissions personalize; do
-    LANGUAGE=de LANG=de_DE.UTF-8 fennek-app $a >/out/$a-de.log 2>&1 & shot $n-$a-de 8; close; n=$((n+1))
+for a in welcome settings updates firewall taskmanager quarantine backup permissions personalize \
+         "settings installedapps" "settings cleanup" "settings taskbar" "settings support" "settings apphistory" search winx security; do
+    LANGUAGE=de LANG=de_DE.UTF-8 fennek-app $a >"/out/${a#settings }-de.log" 2>&1 & shot "$n-${a#settings }-de" 8; close; n=$((n+1))
 done
 EOF
 } >/tmp/session2.sh
-timeout 420 runuser -u anna -- env XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" HOME=/home/anna dbus-run-session -- bash /tmp/session2.sh
+timeout 600 runuser -u anna -- env XDG_RUNTIME_DIR="$XDG_RUNTIME_DIR" HOME=/home/anna dbus-run-session -- bash /tmp/session2.sh
 # Pointer sheet: every Fennek pointer at 48 px on light and on dark (screenshots don't show the pointer).
 s=/usr/share/fennek/cursor-src
 for bg in '#f3f3f3' '#2b2b2b'; do

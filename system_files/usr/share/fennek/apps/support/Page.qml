@@ -5,13 +5,15 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 Item {
     id: root
+    KI18nContext { id: tr; translationDomain: "fennek" }   // Fennek's own words in the person's language
 
     readonly property string evm: "0x97369cf0f17593505df60249cc48bd1a60cefb32"
     readonly property var methods: [
-        { name: "Monobank", chip: "M", net: "Pay by card", url: "https://send.monobank.ua/jar/4jizk5cDBp" },
+        { name: "Monobank", chip: "M", net: tr.i18n("Pay by card"), url: "https://send.monobank.ua/jar/4jizk5cDBp" },
         { name: "USDT", chip: "₮", net: "Ethereum (ERC-20)", addr: evm },
         { name: "USDC", chip: "$", net: "Ethereum (ERC-20)", addr: evm },
         { name: "BTC", chip: "₿", net: "Bitcoin", addr: "bc1q9ajz2q3evfrw4jkpyck6jtgvlz8pgkk4duw2wp" },
@@ -19,7 +21,7 @@ Item {
         { name: "XMR", chip: "ɱ", net: "Monero", addr: "83VuZZ56m5UALCf8kuuSY9dbNxj9AH3uxcLZv7CEx3fYfimjKprtAaHGTGzBeyDzRRVZEqJPDBUYQirQiyCSjANSBtwDxFj" },
         { name: "SOL", chip: "◎", net: "Solana", addr: "CELaFhXdDAWD5AZc6WARgMe2guHbuN3pHroQWRwKMe2U" },
         { name: "LTC", chip: "Ł", net: "Litecoin", addr: "ltc1qxrgvajveu2w05ktyyhpwu6g45llexe5vjqxcjt" },
-        { name: "Ko-fi", chip: "K", net: "not available yet", off: true }
+        { name: "Ko-fi", chip: "K", net: tr.i18n("not available yet"), off: true }
     ]
     property int current: 0
     property bool open: false
@@ -60,7 +62,7 @@ Item {
                 Layout.leftMargin: Kirigami.Units.gridUnit * 2
                 Layout.rightMargin: Kirigami.Units.gridUnit * 2
                 wrapMode: Text.Wrap
-                text: "Fennek OS is free and made by one person, with no ads and nothing sold. If it made leaving your old system a little less scary, you can share some love."
+                text: tr.i18n("Fennek OS is free and made by one person, with no ads and nothing sold. If it made leaving your old system a little less scary, you can share some love.")
             }
 
             RowLayout {
@@ -80,7 +82,7 @@ Item {
                 QQC2.Button {
                     icon.name: root.open ? "go-up" : "go-down"
                     display: QQC2.AbstractButton.IconOnly
-                    text: "More ways to donate"
+                    text: tr.i18n("More ways to donate")
                     QQC2.ToolTip.text: text
                     QQC2.ToolTip.visible: hovered
                     onClicked: root.open = !root.open
@@ -149,11 +151,11 @@ Item {
                     Layout.fillWidth: true
                     wrapMode: Text.Wrap
                     opacity: 0.75
-                    text: root.chosen ? "Send only " + root.chosen.name + " on " + root.chosen.net + " to this address. Anything else can be lost." : ""
+                    text: root.chosen ? tr.i18n("Send only %1 on %2 to this address. Anything else can be lost.", root.chosen.name, root.chosen.net) : ""
                 }
                 QQC2.Button {
                     icon.name: "edit-copy"
-                    text: root.copied ? "Copied" : "Copy address"
+                    text: root.copied ? tr.i18n("Copied") : tr.i18n("Copy address")
                     onClicked: {
                         run.connectSource("wl-copy " + root.chosen.addr)
                         root.copied = true
@@ -168,7 +170,7 @@ Item {
                 Layout.rightMargin: Kirigami.Units.gridUnit * 2
                 wrapMode: Text.Wrap
                 opacity: 0.75
-                text: "Monthly support, even a small one, helps plan ahead, and every one-time coffee means a lot too. Thank you!"
+                text: tr.i18n("Monthly support, even a small one, helps plan ahead, and every one-time coffee means a lot too. Thank you!")
             }
         }
     }

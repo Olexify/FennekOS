@@ -7,9 +7,11 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 Item {
     id: root
+    KI18nContext { id: tr; translationDomain: "fennek" }   // Fennek's own words in the person's language
     property int hours: 8
     property var rows: []
     readonly property real total: rows.reduce((s, r) => s + r.cpu_ms, 0) || 1
@@ -46,7 +48,7 @@ Item {
             spacing: Kirigami.Units.largeSpacing
 
             RowLayout {
-                Kirigami.Heading { text: "App history"; level: 1; Layout.fillWidth: true }
+                Kirigami.Heading { text: tr.i18n("App history"); level: 1; Layout.fillWidth: true }
                 Repeater {
                     model: [[1, "1 hour"], [8, "8 hours"], [24, "24 hours"], [168, "7 days"]]
                     QQC2.Button {
@@ -61,7 +63,7 @@ Item {
                 Layout.fillWidth: true
                 wrapMode: Text.Wrap
                 opacity: 0.7
-                text: "Processor time is what uses the battery most. Recorded once a minute on this computer only."
+                text: tr.i18n("Processor time is what uses the battery most. Recorded once a minute on this computer only.")
             }
 
             ListView {
@@ -110,7 +112,7 @@ Item {
                     anchors.centerIn: parent
                     visible: root.rows.length === 0
                     opacity: 0.7
-                    text: "Nothing recorded yet. Check back in a few minutes."
+                    text: tr.i18n("Nothing recorded yet. Check back in a few minutes.")
                 }
             }
         }

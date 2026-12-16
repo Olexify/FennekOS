@@ -5,11 +5,13 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 QQC2.ApplicationWindow {
     id: root
+    KI18nContext { id: tr; translationDomain: "fennek" }   // Fennek's own words in the person's language
     visible: true
-    title: "Quick links"
+    title: tr.i18n("Quick links")
     flags: Qt.FramelessWindowHint | Qt.Tool
     width: Kirigami.Units.gridUnit * 15
     height: list.implicitHeight + Kirigami.Units.smallSpacing * 2
@@ -22,22 +24,22 @@ QQC2.ApplicationWindow {
         onNewData: (source, data) => { root.hasWindows = data["exit code"] === 0; disconnectSource(source) }
     }
     readonly property var links: [
-        ["Installed apps", "fennek-set-defaultapps", "fennek-app installedapps"],
-        ["Power options", "preferences-system-power-management", "fennek-app settings kcm_powerdevilprofilesconfig"],
-        ["System", "hwinfo", "kinfocenter"],
-        ["Network connections", "network-wired", "fennek-app settings kcm_networkmanagement"],
-        ["Storage", "drive-harddisk", "filelight"],
-        ["Disk management", "partitionmanager", "partitionmanager"],
+        [tr.i18n("Installed apps"), "fennek-set-defaultapps", "fennek-app installedapps"],
+        [tr.i18n("Power options"), "preferences-system-power-management", "fennek-app settings kcm_powerdevilprofilesconfig"],
+        [tr.i18n("System"), "hwinfo", "kinfocenter"],
+        [tr.i18n("Network connections"), "network-wired", "fennek-app settings kcm_networkmanagement"],
+        [tr.i18n("Storage"), "drive-harddisk", "filelight"],
+        [tr.i18n("Disk management"), "partitionmanager", "partitionmanager"],
         [],
-        ["Terminal", "utilities-terminal", "konsole"],
-        ["Task Manager", "fennek-taskmanager", "fennek-app taskmanager"],
-        ["Settings", "fennek-settings", "fennek-app settings"],
-        ["File Explorer", "system-file-manager", "dolphin"],
-        ["Launch", "system-search", "fennek-app run"],
+        [tr.i18n("Terminal"), "utilities-terminal", "konsole"],
+        [tr.i18n("Task Manager"), "fennek-taskmanager", "fennek-app taskmanager"],
+        [tr.i18n("Settings"), "fennek-settings", "fennek-app settings"],
+        [tr.i18n("File Explorer"), "system-file-manager", "dolphin"],
+        [tr.i18n("Launch"), "system-search", "fennek-app run"],
         [],
-        ...(hasWindows ? [["Restart to Windows", "system-reboot", "fennek-reboot-windows"]] : []),
-        ["Shut down or sign out", "system-shutdown", "dbus-send --session --dest=org.kde.LogoutPrompt --type=method_call /LogoutPrompt org.kde.LogoutPrompt.promptAll"],
-        ["Desktop", "user-desktop", "dbus-send --session --dest=org.kde.kglobalaccel --type=method_call /component/kwin org.kde.kglobalaccel.Component.invokeShortcut string:'Fennek Show Desktop'"]
+        ...(hasWindows ? [[tr.i18n("Restart to Windows"), "system-reboot", "fennek-reboot-windows"]] : []),
+        [tr.i18n("Shut down or sign out"), "system-shutdown", "dbus-send --session --dest=org.kde.LogoutPrompt --type=method_call /LogoutPrompt org.kde.LogoutPrompt.promptAll"],
+        [tr.i18n("Desktop"), "user-desktop", "dbus-send --session --dest=org.kde.kglobalaccel --type=method_call /component/kwin org.kde.kglobalaccel.Component.invokeShortcut string:'Fennek Show Desktop'"]
     ]
 
     // Started detached, so it keeps running after this menu closes.

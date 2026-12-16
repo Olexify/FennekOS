@@ -5,9 +5,11 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 Item {
     id: root
+    KI18nContext { id: tr; translationDomain: "fennek" }   // Fennek's own words in the person's language
 
     readonly property string helper: "/usr/libexec/fennek-installed-apps"
     readonly property string listCmd: helper + " list"
@@ -47,7 +49,7 @@ Item {
                 try { root.apps = JSON.parse(data.stdout) } catch (e) {}
                 root.loaded = true
             } else {
-                if (data["exit code"] !== 0) root.error = "It wasn't removed. " + (data.stderr || "").trim()
+                if (data["exit code"] !== 0) root.error = tr.i18n("It wasn't removed.") + " " + (data.stderr || "").trim()
                 root.busy = ""
                 connectSource(root.listCmd)
             }
@@ -57,16 +59,16 @@ Item {
     Kirigami.PromptDialog {
         id: confirm
         parent: QQC2.Overlay.overlay
-        title: root.pending ? "Remove " + root.pending.name.replace(/[<>]/g, "") + "?" : ""
+        title: root.pending ? tr.i18n("Remove %1?", root.pending.name.replace(/[<>]/g, "")) : ""
         subtitle: !root.pending ? ""
-            : root.pending.kind === "classic" ? "Its own files and settings go. What you saved from inside it stays, in its folder under Sandbox."
-            : root.pending.kind === "trusted" ? "Its own uninstaller runs. Close any other classic programs first: it waits for them."
-            : root.pending.kind === "store" && root.pending.data > 0 ? "It takes up " + root.size(root.pending.size) + ", and its saved data " + root.size(root.pending.data) + "."
-            : "This takes it off the computer."
+            : root.pending.kind === "classic" ? tr.i18n("Its own files and settings go. What you saved from inside it stays, in its folder under Sandbox.")
+            : root.pending.kind === "trusted" ? tr.i18n("Its own uninstaller runs. Close any other classic programs first: it waits for them.")
+            : root.pending.kind === "store" && root.pending.data > 0 ? tr.i18n("It takes up %1, and its saved data %2.", root.size(root.pending.size), root.size(root.pending.data))
+            : tr.i18n("This takes it off the computer.")
         standardButtons: Kirigami.Dialog.Cancel
         customFooterActions: [
             Kirigami.Action {
-                text: "Remove"
+                text: tr.i18n("Remove")
                 icon.name: "edit-delete"
                 onTriggered: { confirm.close(); root.remove(root.pending, deleteData.checked) }
             }
@@ -74,7 +76,7 @@ Item {
         QQC2.CheckBox {
             id: deleteData
             visible: !!root.pending && root.pending.kind === "store" && root.pending.data > 0
-            text: "Also delete its settings and saved data"
+            text: tr.i18n("Also delete its settings and saved data")
         }
     }
 
@@ -87,10 +89,10 @@ Item {
             Layout.bottomMargin: 0
             spacing: Kirigami.Units.smallSpacing
             Kirigami.Heading {
-                text: !root.loaded ? "Looking…" : root.apps.length === 1 ? "1 app" : root.apps.length + " apps"
+                text: !root.loaded ? tr.i18n("Looking…") : tr.i18np("%1 app", "%1 apps", root.apps.length)
                 level: 1
             }
-            QQC2.Label { text: "Apps you added. What Fennek OS itself needs doesn't show here and can't be removed by accident."; opacity: 0.7; wrapMode: Text.Wrap; Layout.fillWidth: true }
+            QQC2.Label { text: tr.i18n("Apps you added. What Fennek OS itself needs doesn't show here and can't be removed by accident."); opacity: 0.7; wrapMode: Text.Wrap; Layout.fillWidth: true }
             QQC2.Label { visible: root.error !== ""; text: root.error; color: Kirigami.Theme.negativeTextColor; wrapMode: Text.Wrap; Layout.fillWidth: true }
         }
 
@@ -99,15 +101,15 @@ Item {
             Layout.rightMargin: Kirigami.Units.largeSpacing * 2
             Kirigami.SearchField {
                 Layout.fillWidth: true
-                placeholderText: "Find an app"
+                placeholderText: tr.i18n("Find an app")
                 onTextChanged: root.search = text
             }
             QQC2.ComboBox {
-                model: ["Sort by name", "Sort by size"]
+                model: [tr.i18n("Sort by name"), tr.i18n("Sort by size")]
                 onActivated: index => root.sortBy = index === 1 ? "size" : "name"
             }
             QQC2.Button {
-                text: "Get more apps"
+                text: tr.i18n("Get more apps")
                 icon.name: "plasmadiscover"
                 onClicked: run.connectSource("setsid -f plasma-discover")
             }
@@ -140,7 +142,7 @@ Item {
                             Layout.fillWidth: true
                             QQC2.Label { textFormat: Text.PlainText; text: row.modelData.name; font.weight: Font.DemiBold; elide: Text.ElideRight; Layout.fillWidth: true }
                             QQC2.Label {
-                                text: row.modelData.kind === "classic" ? "Classic program, in its sandbox" : row.modelData.kind === "trusted" ? "Classic program, trusted" : row.modelData.kind === "extra" ? "Added by Fennek OS on request" : "From the Store"
+                                text: row.modelData.kind === "classic" ? tr.i18n("Classic program, in its sandbox") : row.modelData.kind === "trusted" ? tr.i18n("Classic program, trusted") : row.modelData.kind === "extra" ? tr.i18n("Added by Fennek OS on request") : tr.i18n("From the Store")
                                 opacity: 0.6
                                 elide: Text.ElideRight
                                 Layout.fillWidth: true
@@ -148,7 +150,7 @@ Item {
                         }
                         QQC2.Label { text: root.size(row.modelData.size + (row.modelData.data || 0)); opacity: 0.85 }
                         QQC2.Button {
-                            text: root.busy === row.modelData.id ? "Removing…" : "Remove"
+                            text: root.busy === row.modelData.id ? tr.i18n("Removing…") : tr.i18n("Remove")
                             enabled: root.busy === ""
                             onClicked: { deleteData.checked = false; root.pending = row.modelData; confirm.open() }
                         }
@@ -159,7 +161,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.margins: Kirigami.Units.gridUnit * 2
                     icon.name: "fennek-set-defaultapps"
-                    text: root.search === "" ? "No apps added yet" : "No app by that name"
+                    text: root.search === "" ? tr.i18n("No apps added yet") : tr.i18n("No app by that name")
                 }
             }
         }

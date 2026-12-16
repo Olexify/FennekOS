@@ -1755,3 +1755,300 @@ msgstr "Інсталятор можна запустити пізніше зі �
 
 msgid "The highlighted folders are copied. Click one to add it or leave it out."
 msgstr "Копіюються виділені теки. Клацніть теку, щоб додати її або не копіювати."
+
+msgid "%1 bytes"
+msgstr "%1 байтів"
+
+msgid "%1 can be freed"
+msgstr "Можна звільнити %1"
+
+msgid "A thinner taskbar, more room for your windows"
+msgstr "Тонша панель завдань — більше місця для вікон"
+
+msgid "Added by Fennek OS on request"
+msgstr "Додано Fennek OS за запитом"
+
+msgid "Also delete its settings and saved data"
+msgstr "Також видалити налаштування й збережені дані"
+
+msgid "App caches not used for 30 days"
+msgstr "Кеш програм, яким не користувалися 30 днів"
+
+msgid "Apps you added. What Fennek OS itself needs doesn't show here and can't be removed by accident."
+msgstr "Додані вами програми. Потрібні самій Fennek OS тут не показані, тому їх неможливо випадково вилучити."
+
+msgid "Automatically hide the taskbar"
+msgstr "Автоматично ховати панель завдань"
+
+msgid "Change a password"
+msgstr "Змінити пароль"
+
+msgid "Classic program, in its sandbox"
+msgstr "Класична програма, у пісочниці"
+
+msgid "Classic program, trusted"
+msgstr "Класична програма, довірена"
+
+msgid "Clean"
+msgstr "Очистити"
+
+msgid "Cleaning…"
+msgstr "Очищення…"
+
+msgid "Combine taskbar buttons"
+msgstr "Об’єднувати кнопки на панелі завдань"
+
+msgid "Command"
+msgstr "Команда"
+
+msgid "Copied"
+msgstr "Скопійовано"
+
+msgid "Copy address"
+msgstr "Копіювати адресу"
+
+msgid "Date modified"
+msgstr "Дата зміни"
+
+msgid "Disk management"
+msgstr "Керування дисками"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Failed"
+msgstr "Помилка"
+
+msgid "Fennek OS is free and made by one person, with no ads and nothing sold. If it made leaving your old system a little less scary, you can share some love."
+msgstr "Fennek OS безкоштовна, її створює одна людина — без реклами й продажів. Якщо вона зробила перехід зі старої системи менш лячним, ви можете підтримати проєкт."
+
+msgid "File Explorer"
+msgstr "Файли"
+
+msgid "Files you deleted"
+msgstr "Видалені вами файли"
+
+msgid "Find an app"
+msgstr "Знайти програму"
+
+msgid "Folder"
+msgstr "Тека"
+
+msgid "From the Store"
+msgstr "З Магазину"
+
+msgid "It comes back when the pointer reaches the bottom of the screen"
+msgstr "Вона повертається, коли вказівник торкається нижнього краю екрана"
+
+msgid "It takes up %1, and its saved data %2."
+msgstr "Займає %1, а збережені дані — %2."
+
+msgid "It wasn't removed."
+msgstr "Її не було вилучено."
+
+msgid "Its own files and settings go. What you saved from inside it stays, in its folder under Sandbox."
+msgstr "Її власні файли й налаштування буде видалено. Те, що ви зберегли з неї, залишиться в її теці в «Пісочниці»."
+
+msgid "Its own uninstaller runs. Close any other classic programs first: it waits for them."
+msgstr "Запуститься її власна програма видалення. Спочатку закрийте інші класичні програми: вона чекатиме на них."
+
+msgid "Left over from apps you removed"
+msgstr "Залишилося після вилучених програм"
+
+msgid "Lock"
+msgstr "Заблокувати"
+
+msgid "Looking…"
+msgstr "Пошук…"
+
+msgid "Monthly support, even a small one, helps plan ahead, and every one-time coffee means a lot too. Thank you!"
+msgstr "Щомісячна підтримка, навіть невелика, допомагає планувати наперед, але й кожна разова чашка кави дуже важлива. Дякую!"
+
+msgid "More ways to donate"
+msgstr "Інші способи підтримати"
+
+msgid "Move and arrange what's on the taskbar"
+msgstr "Переміщуйте й упорядковуйте елементи на панелі завдань"
+
+msgid "Network connections"
+msgstr "Мережеві з’єднання"
+
+msgid "No app by that name"
+msgstr "Програми з такою назвою немає"
+
+msgid "No apps added yet"
+msgstr "Програм ще не додано"
+
+msgid "Nothing recorded yet. Check back in a few minutes."
+msgstr "Ще нічого не записано. Зазирніть за кілька хвилин."
+
+msgid "Off: only the main display has one"
+msgstr "Вимк.: лише на основному екрані"
+
+msgid "Old temporary files"
+msgstr "Старі тимчасові файли"
+
+msgid "One button for all the windows of an app. Off: a button for each window"
+msgstr "Одна кнопка для всіх вікон програми. Вимк.: окрема кнопка для кожного вікна"
+
+msgid "Only things that are safe to remove. Your own files are never touched here."
+msgstr "Лише те, що безпечно видаляти. Ваші власні файли тут ніколи не зачіпаються."
+
+msgid "Pay by card"
+msgstr "Оплатити карткою"
+
+msgid "Peek at a window"
+msgstr "Швидкий перегляд вікна"
+
+msgid "Picture previews, made again when needed"
+msgstr "Мініатюри зображень, створюються знову за потреби"
+
+msgid "Pointing at a button's preview shows that window for a moment"
+msgstr "Наведення на мініатюру кнопки ненадовго показує це вікно"
+
+msgid "Power"
+msgstr "Живлення"
+
+msgid "Power options"
+msgstr "Параметри живлення"
+
+msgid "Processor time is what uses the battery most. Recorded once a minute on this computer only."
+msgstr "Процесорний час найбільше витрачає заряд батареї. Записується раз на хвилину лише на цьому комп’ютері."
+
+msgid "Recycle Bin"
+msgstr "Кошик"
+
+msgid "Remove"
+msgstr "Вилучити"
+
+msgid "Remove %1?"
+msgstr "Вилучити %1?"
+
+msgid "Removing…"
+msgstr "Вилучення…"
+
+msgid "Restarting…"
+msgstr "Перезавантаження…"
+
+msgid "Running"
+msgstr "Виконується"
+
+msgid "Search isn't running yet. It starts with your session; try again in a moment."
+msgstr "Пошук ще не запущено. Він стартує разом із сеансом — спробуйте за мить."
+
+msgid "Search your files and folders   (filters: ext:pdf  type:image  size:>10mb  dm:week)"
+msgstr "Шукайте файли й теки (фільтри: ext:pdf type:image size:>10mb dm:week)"
+
+msgid "Search: %1"
+msgstr "Пошук: %1"
+
+msgid "Searching…"
+msgstr "Пошук…"
+
+msgid "See what uses space on your disks…"
+msgstr "Подивитися, що займає місце на дисках…"
+
+msgid "Send only %1 on %2 to this address. Anything else can be lost."
+msgstr "Надсилайте на цю адресу лише %1 у мережі %2. Усе інше може бути втрачено."
+
+msgid "Show taskbar on all displays"
+msgstr "Показувати панель завдань на всіх екранах"
+
+msgid "Shut down"
+msgstr "Вимкнути"
+
+msgid "Shut down or sign out"
+msgstr "Вимкнути або вийти"
+
+msgid "Shutting down…"
+msgstr "Вимкнення…"
+
+msgid "Sign out"
+msgstr "Вийти"
+
+msgid "Signing out…"
+msgstr "Вихід…"
+
+msgid "Size"
+msgstr "Розмір"
+
+msgid "Sleep"
+msgstr "Сон"
+
+msgid "Small taskbar buttons"
+msgstr "Маленькі кнопки на панелі завдань"
+
+msgid "Sort by name"
+msgstr "Сортувати за назвою"
+
+msgid "Sort by size"
+msgstr "Сортувати за розміром"
+
+msgid "Starting"
+msgstr "Запускається"
+
+msgid "Stopped"
+msgstr "Зупинено"
+
+msgid "Stopping"
+msgstr "Зупиняється"
+
+msgid "Storage"
+msgstr "Сховище"
+
+msgid "Switch user"
+msgstr "Змінити користувача"
+
+msgid "Terminal"
+msgstr "Термінал"
+
+msgid "The computer"
+msgstr "Комп’ютер"
+
+msgid "The first 500 matches. Type more to narrow it down."
+msgstr "Перші 500 збігів. Введіть більше, щоб уточнити пошук."
+
+msgid "This takes it off the computer."
+msgstr "Це видалить її з комп’ютера."
+
+msgid "Thumbnails"
+msgstr "Мініатюри"
+
+msgid "Type to search. Your home folder and plugged-in drives."
+msgstr "Введіть текст для пошуку. Ваша домашня тека й під’єднані диски."
+
+msgid "Unused app parts"
+msgstr "Невикористовувані частини програм"
+
+msgid "User"
+msgstr "Користувач"
+
+msgid "Your account"
+msgstr "Ваш обліковий запис"
+
+msgid "Your downloads: check them yourself"
+msgstr "Ваші завантаження: перевірте їх самостійно"
+
+msgid "not available yet"
+msgstr "ще недоступно"
+
+msgid "Ended"
+msgstr "Завершено"
+
+msgid "Paused"
+msgstr "Призупинено"
+
+msgid "Waiting"
+msgstr "Очікує"
+
+msgid "%1 match"
+msgid_plural "%1 matches"
+msgstr[0] "%1 збіг"
+msgstr[1] "%1 збіги"
+msgstr[2] "%1 збігів"
+
+msgid "%1 part"
+msgid_plural "%1 parts"
+msgstr[0] "%1 частина"
+msgstr[1] "%1 частини"
+msgstr[2] "%1 частин"
