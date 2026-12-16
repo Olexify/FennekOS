@@ -3,8 +3,8 @@
 # Microsoft-signed firmware keys of a normal PC), signs in like a person and checks the desktop that comes up.
 #   tests/vm-test.sh IMAGE OUTPUT_DIR [EXPECT_EDITION]
 # Also, when set to 1: FENNEK_VM_ROLLBACK a bad update undoes itself; FENNEK_VM_MOK the Secure Boot key step, from the
-# failing driver through the firmware's blue screen to the loaded driver (NVIDIA edition); FENNEK_VM_WIZARD only a picture
-# of what a first start shows with no account yet.
+# failing driver through the firmware's blue screen to the loaded driver (NVIDIA edition); FENNEK_VM_WIZARD only a first
+# start with no account yet: the wizard comes up.
 # Needs: podman (image in root's storage), qemu-system-x86, ovmf, gdisk, KVM. Test settings reach the VM only through
 # systemd credentials and kernel arguments of this test install; the image itself isn't touched.
 set -uo pipefail
@@ -132,11 +132,15 @@ stage "Boot and sign in"
 wait_for setup-done 300 || { sleep 1; shot boot-stuck; die "no sign of a booted system after 5 minutes"; }
 echo "System up"
 if [ -e "$share/wizard-wanted" ]; then
-    sleep 90
+    wait_for wizard 260 || { shot wizard-stuck; die "no answer from the VM: wizard"; }
     shot wizard-1
+    qmp --key ret >/dev/null   # Begin Setup has the focus
+    sleep 5
+    shot wizard-2
+    vm_says_ok wizard 10
     cp -a "$share/out/." "$out/"
     end
-    echo "VM test passed: the system booted, wizard-1.png shows what it brings up."
+    echo "VM test passed: the system booted, the first-run wizard came up (wizard-1.png, wizard-2.png)."
     exit 0
 fi
 # Sign in like a person: any key on the clock screen, then the password.

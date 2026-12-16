@@ -58,7 +58,7 @@ QQC2.ApplicationWindow {
                 // 1. Greeting
                 ColumnLayout {
                     spacing: Kirigami.Units.gridUnit
-                    Item { Layout.fillHeight: true }
+                    Item { Layout.fillHeight: true; Layout.fillWidth: true }   // wide, or the page is only as wide as its text
                     Kirigami.Icon { source: "fennek"; Layout.preferredWidth: 128; Layout.preferredHeight: 128; Layout.alignment: Qt.AlignHCenter }
                     Kirigami.Heading {
                         Layout.alignment: Qt.AlignHCenter
@@ -127,7 +127,7 @@ QQC2.ApplicationWindow {
                             }
                         }
                     }
-                    Item { Layout.fillHeight: true }
+                    Item { Layout.fillHeight: true; Layout.fillWidth: true }
                 }
 
                 // 3. Safety

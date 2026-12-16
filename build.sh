@@ -595,6 +595,20 @@ p.write_text(s.replace(old, '''            const noLatin = /^(am|ara|bd|bg|by|ge
 '''))
 EOF
 
+# Its last page: the fox. And no light/dark page: it switches to looks that aren't ours, and Welcome asks right after.
+python3 - <<'EOF'
+import pathlib
+d = pathlib.Path("/usr/share/plasma/packages/org.kde.plasmasetup.finished/contents/ui")
+p = d / "main.qml"
+s = p.read_text()
+old = 'source: "konqi-calling.png"'
+assert s.count(old) == 1, "the wizard's last page changed upstream: revisit the Fennek patch"
+p.write_text(s.replace(old, '''source: "file:///usr/share/icons/hicolor/scalable/apps/fennek.svg"
+                sourceSize.height: Kirigami.Units.gridUnit * 10'''))
+(d / "konqi-calling.png").unlink()
+EOF
+rm -rf /usr/share/plasma/packages/org.kde.plasmasetup.prepare
+
 # One Settings: KDE's applets open a page with `systemsettings kcm_NAME`, which lands in Fennek's. With nothing else asked,
 # it's KDE's window ("All KDE settings"). kinfocenter is the same program under another name: it stays that.
 mkdir -p /usr/libexec/fennek
@@ -955,6 +969,8 @@ from_source kf6-kio "$files/../src/kio-fennek/patch.py" "$(ls /usr/lib64/libKF6K
 from_source kf6-solid "$files/../src/solid-fennek/patch.py" "$(ls /usr/lib64/libKF6Solid.so.*.* 2>/dev/null | head -1):KF6Solid"
 # Sign-in screen, src/sddm-fennek/patch.py: no more sign-ins that hang for 30 seconds and end a minute later.
 from_source sddm "$files/../src/sddm-fennek/patch.py" /usr/bin/sddm-greeter-qt6:sddm-greeter-qt6
+# First-run wizard, src/setup-fennek/patch.py: it welcomes to Fennek OS, with its fox and wallpaper.
+from_source plasma-setup "$files/../src/setup-fennek/patch.py" /usr/libexec/plasma-setup:plasma-setup
 # Settings in Start search (fennek-search's /settings runner): Settings' catalog as a plain list, only pages that
 # exist in this image (optional KDE pages may be missing, e.g. on ARM).
 python3 - <<'EOF'

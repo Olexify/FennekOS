@@ -3,6 +3,9 @@
 # and give Files the classic sidebar. The base writes Fedora's theme into new users' own settings, which
 # would hide the Fennek default.
 set -u
+# The first-run wizard's own session, before any account exists: only the dark colours every new account starts with.
+# No Welcome on top of it, and no look saved there: the wizard hands its settings to the new account.
+if [ "${USER:-}" = plasma-setup ]; then plasma-apply-colorscheme FennekDark; exit; fi
 places="${XDG_DATA_HOME:-$HOME/.local/share}/user-places.xbel"
 [ -e "$places" ] || /usr/libexec/fennek-first-login-places "$places"
 /usr/libexec/fennek-first-login-keyboard   # taskbar language labels: ENG / УКР …

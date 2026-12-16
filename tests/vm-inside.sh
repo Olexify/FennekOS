@@ -13,8 +13,9 @@ if [ "${1:-}" = setup ]; then
         exit 0
     fi
     exec >"$out/setup.log" 2>&1
-    if [ -e /run/t/wizard-wanted ]; then   # only a look at the first start: no account, the wizard isn't skipped
+    if [ -e /run/t/wizard-wanted ]; then   # only the first start: no account, the wizard isn't skipped
         touch "$out/setup-done"
+        systemd-run --unit=fennek-vmtest-wizard --no-block bash /run/t/vm-inside.sh wizard
         exit 0
     fi
     useradd -m -c "Anna" -G wheel "$user" && echo "$user:fennektest" | chpasswd   # the host types this at the sign-in screen
@@ -24,6 +25,18 @@ if [ "${1:-}" = setup ]; then
     touch /etc/plasma-setup-done   # the account exists: no first-run account wizard
     touch "$out/setup-done"
     systemd-run --unit=fennek-vmtest-watch --no-block bash /run/t/vm-inside.sh watch
+    exit 0
+fi
+
+# First start of an installed system: the wizard is what comes up, alone.
+if [ "${1:-}" = wizard ]; then
+    for ((i = 0; i < 180; i++)); do pgrep -u plasma-setup -x plasma-setup >/dev/null && break; sleep 1; done
+    sleep 25   # the session's own start-up steps
+    said=ok
+    pgrep -u plasma-setup -x plasma-setup >/dev/null || said="the first-run wizard isn't running"
+    pgrep -u plasma-setup -f 'fennek-app welcome' >/dev/null && said="Welcome opened on top of the first-run wizard"
+    { ps -u plasma-setup -o args; journalctl -b --no-pager _UID="$(id -u plasma-setup)"; cat /run/plasma-setup/.config/kdeglobals; } >"$out/wizard.txt" 2>&1
+    echo "$said" >"$out/wizard"
     exit 0
 fi
 

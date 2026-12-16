@@ -25,7 +25,7 @@ on:
         type: boolean
         default: false
       wizard:
-        description: "Only a picture of the first-run wizard (wizard-1.png): no account, no other checks"
+        description: "Only the first-run wizard, with pictures: no account, no other checks"
         type: boolean
         default: false
 

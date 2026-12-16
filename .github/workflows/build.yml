@@ -123,6 +123,7 @@ jobs:
           FENNEK_VM_ROLLBACK: ${{ inputs.rollback && '1' || '' }}
         run: |
           { sudo apt-get update -q || true; } && sudo apt-get install -y -q qemu-system-x86 ovmf ntfs-3g gdisk genisoimage
+          [ -n "$FENNEK_EDITION" ] || FENNEK_VM_WIZARD=1 FENNEK_VM_ROLLBACK= bash tests/vm-test.sh localhost/fennek:publish "$PWD/vm-out/wizard"
           bash tests/vm-test.sh localhost/fennek:publish "$PWD/vm-out" "$FENNEK_EDITION"
           df -h / /mnt
           sudo rm -rf /mnt/vmtest
