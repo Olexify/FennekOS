@@ -344,13 +344,15 @@ p = sys.argv[1]; s = open(p).read()
 m = re.search(r"\n        Clock \{\n            id: clock\n.*?\n        \}\n", s, re.S)
 assert m, "lock screen clock block changed upstream: revisit the greeting"
 greeting = '''
-        // Fennek OS: a personal greeting under the clock (time of day, in English or Ukrainian).
+        // Fennek OS: a personal greeting under the clock (time of day, in English, Ukrainian or German).
         PlasmaComponents3.Label {
             id: fennekGreeting
             // The lock screen starts when the lid closes: a lid closed in the evening mustn't say good evening next morning.
             property int hour: new Date().getHours()
             Timer { interval: 30000; running: true; repeat: true; onTriggered: fennekGreeting.hour = new Date().getHours() }
-            readonly property bool uk: Qt.locale().name.startsWith("uk")
+            readonly property string lang: Qt.locale().name.slice(0, 2)
+            readonly property var greetings: ({ uk: ["Доброї ночі", "Доброго ранку", "Добрий день", "Добрий вечір"],
+                                                        de: ["Hallo", "Guten Morgen", "Guten Tag", "Guten Abend"] })[lang] || ["Good night", "Good morning", "Good afternoon", "Good evening"]
             readonly property string who: kscreenlocker_userName.charAt(0).toUpperCase() + kscreenlocker_userName.slice(1)
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: clock.bottom
@@ -359,8 +361,7 @@ greeting = '''
             color: "white"
             font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.8
             font.weight: Font.Light
-            text: (hour < 5 ? (uk ? "Доброї ночі" : "Good night") : hour < 12 ? (uk ? "Доброго ранку" : "Good morning")
-                   : hour < 18 ? (uk ? "Добрий день" : "Good afternoon") : (uk ? "Добрий вечір" : "Good evening")) + ", " + who
+            text: greetings[hour < 5 ? 0 : hour < 12 ? 1 : hour < 18 ? 2 : 3] + ", " + who
         }
 '''
 s = s[:m.end()] + greeting + s[m.end():]

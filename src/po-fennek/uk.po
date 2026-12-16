@@ -1638,3 +1638,117 @@ msgstr "Швидкі посилання"
 
 msgid "The quick-link menu (Super+X)"
 msgstr "Меню швидких посилань (Super+X)"
+
+msgid "Welcome to Fennek OS"
+msgstr "Вітаємо у Fennek OS"
+
+msgid "Your desktop is ready. A familiar place, private by default, and built to keep you safe. Let's set it up the way you like."
+msgstr "Ваша стільниця готова. Знайоме місце, приватне за замовчуванням і створене, щоб захищати вас. Налаштуймо її під вас."
+
+msgid "Pick your look"
+msgstr "Оберіть тему"
+
+msgid "You can change it later in Settings."
+msgstr "Це можна змінити пізніше в Налаштуваннях."
+
+msgid "Day & Night"
+msgstr "День і ніч"
+
+msgid "What keeps you safe"
+msgstr "Що вас захищає"
+
+msgid "Make your recovery key now"
+msgstr "Створіть ключ відновлення зараз"
+
+msgid "Your files are encrypted. If you forget that password, only this key can open them."
+msgstr "Ваші файли зашифровано. Якщо ви забудете цей пароль, відкрити їх зможе лише цей ключ."
+
+msgid "Make a key"
+msgstr "Створити ключ"
+
+msgid "No telemetry"
+msgstr "Без телеметрії"
+
+msgid "Nothing about you is sent anywhere."
+msgstr "Нічого про вас нікуди не надсилається."
+
+msgid "Nobody on the network can connect in. Choose which apps may use the internet."
+msgstr "Ніхто з мережі не може підключитися. Оберіть, яким програмам дозволено доступ до інтернету."
+
+msgid "New downloads are checked; threats go to quarantine."
+msgstr "Нові завантаження перевіряються; загрози потрапляють у карантин."
+
+msgid "Earlier versions of your files"
+msgstr "Попередні версії ваших файлів"
+
+msgid "Kept every hour. Right-click a file: Restore previous versions."
+msgstr "Зберігаються щогодини. Клацніть файл правою кнопкою: Відновити попередні версії."
+
+msgid "Get your apps"
+msgstr "Встановіть свої програми"
+
+msgid "Bring your files from your old system"
+msgstr "Перенесіть файли зі старої системи"
+
+msgid "Found: %1. Copies folders and bookmarks; the old system keeps everything."
+msgstr "Знайдено: %1. Копіює теки й закладки; у старій системі все залишиться."
+
+msgid "Choose"
+msgstr "Вибрати"
+
+msgid "Coming from another system? Sign in to your browser and your bookmarks and passwords come along. If you kept that system, its files are on the Home page in Files."
+msgstr "Переходите з іншої системи? Увійдіть у свій браузер, і закладки та паролі перенесуться самі. Якщо ви залишили ту систему, її файли є на сторінці «Головна» у «Файлах»."
+
+msgid "Opens the app in the Store; click Install there. More apps: Store in Start."
+msgstr "Відкриває програму в Магазині; там натисніть «Встановити». Більше програм: Магазин у меню «Пуск»."
+
+msgid "You're all set"
+msgstr "Усе готово"
+
+msgid "Files"
+msgstr "Файли"
+
+msgid "Screenshot of a part of the screen"
+msgstr "Знімок частини екрана"
+
+msgid "All open windows"
+msgstr "Усі відкриті вікна"
+
+msgid "Notifications and quick settings"
+msgstr "Сповіщення та швидкі налаштування"
+
+msgid "Launch: an app, a file or a command"
+msgstr "Запуск: програма, файл або команда"
+
+msgid "Double-click a .exe"
+msgstr "Двічі клацніть .exe"
+
+msgid "Unknown programs run in a safe sandbox"
+msgstr "Невідомі програми запускаються в безпечній пісочниці"
+
+msgid "Fennek OS is free, with no ads and no tracking, made by one person and a fox."
+msgstr "Fennek OS безкоштовна, без реклами й стеження, її робить одна людина й лисиця."
+
+msgid "Support it"
+msgstr "Підтримати"
+
+msgid "Website"
+msgstr "Сайт"
+
+msgid "Next"
+msgstr "Далі"
+
+msgid "Start using Fennek OS"
+msgstr "Почати роботу"
+
+msgid "Install it on this PC (next to your current system, or instead of it), or look around first. Nothing is changed until you choose Install; what you try here is gone after a restart."
+msgstr "Встановіть її на цей ПК (поруч із поточною системою або замість неї) чи спершу роздивіться. Нічого не змінюється, доки ви не оберете «Встановити»; усе, що ви спробуєте тут, зникне після перезавантаження."
+
+msgid "Try it first"
+msgstr "Спершу спробувати"
+
+msgid "Install Fennek OS"
+msgstr "Встановити Fennek OS"
+
+msgid "You can start the installer later from the desktop or Start."
+msgstr "Інсталятор можна запустити пізніше зі стільниці або з меню «Пуск»."

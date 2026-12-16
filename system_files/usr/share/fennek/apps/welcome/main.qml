@@ -7,22 +7,22 @@ import QtQuick.Controls as QQC2
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.coreaddons as KCoreAddons
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 QQC2.ApplicationWindow {
     visible: true
-    title: "Welcome"
+    title: tr.i18n("Welcome")
     width: Kirigami.Units.gridUnit * 44
     height: Kirigami.Units.gridUnit * 30
     minimumWidth: Kirigami.Units.gridUnit * 28
     minimumHeight: Kirigami.Units.gridUnit * 20
     id: root
     property int page: 0
-    readonly property bool uk: Qt.locale().name.startsWith("uk")
     readonly property string name: {
         const n = kuser.fullName || kuser.loginName || ""
         return n.charAt(0).toUpperCase() + n.slice(1)
     }
-    function t(en, ukr) { return uk ? ukr : en }
+    KI18nContext { id: tr; translationDomain: "fennek" }
 
     KCoreAddons.KUser { id: kuser }
     P5Support.DataSource { id: run; engine: "executable"; onNewData: source => disconnectSource(source) }
@@ -62,7 +62,7 @@ QQC2.ApplicationWindow {
                     Kirigami.Icon { source: "fennek"; Layout.preferredWidth: 128; Layout.preferredHeight: 128; Layout.alignment: Qt.AlignHCenter }
                     Kirigami.Heading {
                         Layout.alignment: Qt.AlignHCenter
-                        text: root.t("Welcome to Fennek OS", "Вітаємо у Fennek OS") + (root.name ? ", " + root.name : "")
+                        text: tr.i18n("Welcome to Fennek OS") + (root.name ? ", " + root.name : "")
                         level: 1
                         font.weight: Font.Light
                     }
@@ -72,10 +72,7 @@ QQC2.ApplicationWindow {
                         horizontalAlignment: Text.AlignHCenter
                         wrapMode: Text.Wrap
                         opacity: 0.8
-                        text: root.t("Your desktop is ready. A familiar place, private by default, and built to keep you safe. "
-                                     + "Let's set it up the way you like.",
-                                     "Ваш робочий стіл готовий. Знайоме місце, приватне за замовчуванням і створене, щоб берегти вас. "
-                                     + "Налаштуймо його під вас.")
+                        text: tr.i18n("Your desktop is ready. A familiar place, private by default, and built to keep you safe. Let's set it up the way you like.")
                     }
                     Item { Layout.fillHeight: true }
                 }
@@ -83,18 +80,18 @@ QQC2.ApplicationWindow {
                 // 2. Look
                 ColumnLayout {
                     spacing: Kirigami.Units.gridUnit
-                    Kirigami.Heading { text: root.t("Pick your look", "Оберіть вигляд"); level: 2 }
-                    QQC2.Label { text: root.t("You can change it later in Settings.", "Це можна змінити пізніше в Налаштуваннях."); opacity: 0.7 }
+                    Kirigami.Heading { text: tr.i18n("Pick your look"); level: 2 }
+                    QQC2.Label { text: tr.i18n("You can change it later in Settings."); opacity: 0.7 }
                     RowLayout {
                         spacing: Kirigami.Units.gridUnit * 2
                         Layout.alignment: Qt.AlignHCenter
                         Layout.topMargin: Kirigami.Units.gridUnit
                         Repeater {
                             model: [
-                                { label: root.t("Light", "Світлий"), lnf: "org.fennek.desktop", auto: false, top: "#f4f2f8", bar: "#eceaf2" },
-                                { label: root.t("Dark", "Темний"), lnf: "org.fennek.dark.desktop", auto: false, top: "#26232e", bar: "#18161d" },
+                                { label: tr.i18n("Light"), lnf: "org.fennek.desktop", auto: false, top: "#f4f2f8", bar: "#eceaf2" },
+                                { label: tr.i18n("Dark"), lnf: "org.fennek.dark.desktop", auto: false, top: "#26232e", bar: "#18161d" },
                                 // Light by day, dark at night (the same switch as "Automatic" in KDE's Quick Settings).
-                                { label: root.t("Day & Night", "День і ніч"), lnf: "", auto: true, top: "#8c88a0", bar: "#3a3644" }
+                                { label: tr.i18n("Day & Night"), lnf: "", auto: true, top: "#8c88a0", bar: "#3a3644" }
                             ]
                             delegate: ColumnLayout {
                                 spacing: Kirigami.Units.largeSpacing
@@ -136,7 +133,7 @@ QQC2.ApplicationWindow {
                 // 3. Safety
                 ColumnLayout {
                     spacing: Kirigami.Units.largeSpacing
-                    Kirigami.Heading { text: root.t("What keeps you safe", "Що вас захищає"); level: 2 }
+                    Kirigami.Heading { text: tr.i18n("What keeps you safe"); level: 2 }
                     // Encrypted: nothing else opens the files if that password is forgotten, and the installer doesn't make a key.
                     RowLayout {
                         visible: root.encrypted
@@ -146,33 +143,29 @@ QQC2.ApplicationWindow {
                         ColumnLayout {
                             spacing: 0
                             Layout.fillWidth: true
-                            QQC2.Label { text: root.t("Make your recovery key now", "Створіть ключ відновлення зараз"); font.weight: Font.DemiBold }
+                            QQC2.Label { text: tr.i18n("Make your recovery key now"); font.weight: Font.DemiBold }
                             QQC2.Label {
-                                text: root.t("Your files are encrypted. If you forget that password, only this key can open them.",
-                                             "Ваші файли зашифровано. Якщо ви забудете цей пароль, відкрити їх зможе лише цей ключ.")
+                                text: tr.i18n("Your files are encrypted. If you forget that password, only this key can open them.")
                                 opacity: 0.75; wrapMode: Text.Wrap; Layout.fillWidth: true
                             }
                         }
                         QQC2.Button {
                             highlighted: true
-                            text: root.t("Make a key", "Створити ключ")
+                            text: tr.i18n("Make a key")
                             onClicked: run.connectSource("/usr/libexec/fennek-encryption")
                         }
                     }
                     Repeater {
                         model: [
-                            { icon: "fennek-settings-privacy", title: root.t("No telemetry", "Без телеметрії"),
-                              text: root.t("Nothing about you is sent anywhere.", "Нічого про вас нікуди не надсилається."), cmd: "" },
-                            { icon: "fennek-firewall", title: root.t("Firewall", "Брандмауер"),
-                              text: root.t("Nobody on the network can connect in. Choose which apps may use the internet.",
-                                           "Ніхто з мережі не може підключитися. Оберіть, яким застосункам дозволено інтернет."),
+                            { icon: "fennek-settings-privacy", title: tr.i18n("No telemetry"),
+                              text: tr.i18n("Nothing about you is sent anywhere."), cmd: "" },
+                            { icon: "fennek-firewall", title: tr.i18n("Firewall"),
+                              text: tr.i18n("Nobody on the network can connect in. Choose which apps may use the internet."),
                               cmd: "fennek-app settings firewall" },
-                            { icon: "fennek-quarantine", title: root.t("Download guard", "Захист завантажень"),
-                              text: root.t("New downloads are checked; threats go to quarantine.",
-                                           "Нові завантаження перевіряються; загрози йдуть у карантин."), cmd: "fennek-quarantine" },
-                            { icon: "folder-documents", title: root.t("Earlier versions of your files", "Попередні версії файлів"),
-                              text: root.t("Kept every hour. Right-click a file: Restore previous versions.",
-                                           "Зберігаються щогодини. Клацніть файл правою кнопкою: Відновити попередні версії."), cmd: "" }
+                            { icon: "fennek-quarantine", title: tr.i18n("Download guard"),
+                              text: tr.i18n("New downloads are checked; threats go to quarantine."), cmd: "fennek-quarantine" },
+                            { icon: "folder-documents", title: tr.i18n("Earlier versions of your files"),
+                              text: tr.i18n("Kept every hour. Right-click a file: Restore previous versions."), cmd: "" }
                         ]
                         delegate: RowLayout {
                             spacing: Kirigami.Units.gridUnit
@@ -186,7 +179,7 @@ QQC2.ApplicationWindow {
                             }
                             QQC2.Button {
                                 visible: modelData.cmd !== ""
-                                text: root.t("Open", "Відкрити")
+                                text: tr.i18n("Open")
                                 onClicked: run.connectSource(modelData.cmd)
                             }
                         }
@@ -197,7 +190,7 @@ QQC2.ApplicationWindow {
                 // 4. Your apps: the ones people bring with them, one click to their Store page (Install is there).
                 ColumnLayout {
                     spacing: Kirigami.Units.largeSpacing
-                    Kirigami.Heading { text: root.t("Get your apps", "Ваші застосунки"); level: 2 }
+                    Kirigami.Heading { text: tr.i18n("Get your apps"); level: 2 }
                     RowLayout {
                         visible: root.oldAccounts.length > 0
                         spacing: Kirigami.Units.gridUnit
@@ -206,31 +199,30 @@ QQC2.ApplicationWindow {
                         ColumnLayout {
                             spacing: 0
                             Layout.fillWidth: true
-                            QQC2.Label { text: root.t("Bring your files from your old system", "Перенесіть файли зі старої системи"); font.weight: Font.DemiBold }
+                            QQC2.Label { text: tr.i18n("Bring your files from your old system"); font.weight: Font.DemiBold }
                             QQC2.Label {
-                                text: root.t("Found: %1. Copies folders and bookmarks; the old system keeps everything.",
-                                             "Знайдено: %1. Копіює теки й закладки; у старій системі все залишиться.").arg(root.oldAccounts.join(", "))
+                                text: tr.i18n("Found: %1. Copies folders and bookmarks; the old system keeps everything.", root.oldAccounts.join(", "))
                                 textFormat: Text.PlainText
                                 opacity: 0.75; wrapMode: Text.Wrap; Layout.fillWidth: true
                             }
                         }
                         QQC2.Button {
                             highlighted: true
-                            text: root.t("Choose", "Вибрати")
+                            text: tr.i18n("Choose")
                             onClicked: run.connectSource("setsid -f /usr/libexec/fennek-bring-files >/dev/null 2>&1")
                         }
                     }
                     QQC2.Label {
                         visible: root.oldAccounts.length === 0
-                        text: root.t("Coming from another system? Sign in to your browser and your bookmarks and passwords come along. If you kept that system, its files are on the Home page in Files.",
-                                     "Переходите з іншої системи? Увійдіть у свій браузер, і закладки та паролі з'являться самі. Якщо ви залишили ту систему, її файли є на головній сторінці Файлів.")
+                        text: tr.i18n("Coming from another system? Sign in to your browser and your bookmarks and passwords come along. If you kept that system, its files are on the Home page in Files.")
                         wrapMode: Text.WordWrap
                         Layout.fillWidth: true
                     }
                     QQC2.Label {
-                        text: root.t("Opens the app in the Store; click Install there. More apps: Store in Start.",
-                                     "Відкриває застосунок у Крамниці; там натисніть Встановити. Більше: Крамниця в меню Пуск.")
+                        text: tr.i18n("Opens the app in the Store; click Install there. More apps: Store in Start.")
                         opacity: 0.7
+                        wrapMode: Text.WordWrap
+                        Layout.fillWidth: true
                     }
                     GridLayout {
                         columns: 3
@@ -272,7 +264,7 @@ QQC2.ApplicationWindow {
                                         Layout.preferredHeight: Layout.preferredWidth
                                     }
                                     QQC2.Label { text: modelData[0]; Layout.fillWidth: true; elide: Text.ElideRight }
-                                    QQC2.Label { text: root.t("Get", "Отримати"); color: Kirigami.Theme.linkColor }
+                                    QQC2.Label { text: tr.i18n("Get"); color: Kirigami.Theme.linkColor }
                                 }
                             }
                         }
@@ -283,18 +275,18 @@ QQC2.ApplicationWindow {
                 // 5. Tips
                 ColumnLayout {
                     spacing: Kirigami.Units.largeSpacing
-                    Kirigami.Heading { text: root.t("You're all set", "Усе готово"); level: 2 }
+                    Kirigami.Heading { text: tr.i18n("You're all set"); level: 2 }
                     Repeater {
                         model: [
-                            ["Super + E", root.t("Files", "Файли")],
-                            ["Super + I", root.t("Settings", "Налаштування")],
-                            ["Ctrl + Shift + Esc", root.t("Task Manager", "Диспетчер завдань")],
-                            ["Super + Shift + S", root.t("Screenshot of a part of the screen", "Знімок частини екрана")],
-                            ["Super + Tab", root.t("All open windows", "Усі відкриті вікна")],
-                            ["Super + A", root.t("Notifications and quick settings", "Сповіщення та швидкі налаштування")],
-                            ["Super + R", root.t("Launch: an app, a file or a command", "Запуск: застосунок, файл або команда")],
-                            [root.t("Double-click a .exe", "Подвійний клік на .exe"),
-                             root.t("Unknown programs run in a safe sandbox", "Невідомі програми запускаються в безпечній пісочниці")]
+                            ["Super + E", tr.i18n("Files")],
+                            ["Super + I", tr.i18n("Settings")],
+                            ["Ctrl + Shift + Esc", tr.i18n("Task Manager")],
+                            ["Super + Shift + S", tr.i18n("Screenshot of a part of the screen")],
+                            ["Super + Tab", tr.i18n("All open windows")],
+                            ["Super + A", tr.i18n("Notifications and quick settings")],
+                            ["Super + R", tr.i18n("Launch: an app, a file or a command")],
+                            [tr.i18n("Double-click a .exe"),
+                             tr.i18n("Unknown programs run in a safe sandbox")]
                         ]
                         delegate: RowLayout {
                             spacing: Kirigami.Units.gridUnit
@@ -309,8 +301,7 @@ QQC2.ApplicationWindow {
                     Item { Layout.fillHeight: true }
                     // Fennek OS is free, built by one person: where to say hi or help (opens only when clicked).
                     QQC2.Label {
-                        text: root.t("Fennek OS is free, with no ads and no tracking, made by one person and a fox.",
-                                     "Fennek OS безкоштовна, без реклами й стеження, її робить одна людина й лисиця.")
+                        text: tr.i18n("Fennek OS is free, with no ads and no tracking, made by one person and a fox.")
                         opacity: 0.7
                         wrapMode: Text.Wrap
                         Layout.fillWidth: true
@@ -318,9 +309,9 @@ QQC2.ApplicationWindow {
                     RowLayout {
                         spacing: Kirigami.Units.smallSpacing
                         Repeater {
-                            model: [[root.t("Support it", "Підтримати"), "fennek-set-support", ""],
+                            model: [[tr.i18n("Support it"), "fennek-set-support", ""],
                                     ["Discord", "im-user", "https://discord.gg/UpmNHxT7PF"],
-                                    [root.t("Website", "Сайт"), "internet-web-browser", "https://fennekos.org"]]
+                                    [tr.i18n("Website"), "internet-web-browser", "https://fennekos.org"]]
                             delegate: QQC2.Button {
                                 required property var modelData
                                 text: modelData[0]
@@ -348,13 +339,13 @@ QQC2.ApplicationWindow {
                 }
                 Item { Layout.fillWidth: true }
                 QQC2.Button {
-                    text: root.t("Back", "Назад")
+                    text: tr.i18n("Back")
                     visible: root.page > 0
                     onClicked: root.page--
                 }
                 QQC2.Button {
                     highlighted: true
-                    text: root.page < 4 ? root.t("Next", "Далі") : root.t("Start using Fennek OS", "Почати роботу")
+                    text: root.page < 4 ? tr.i18n("Next") : tr.i18n("Start using Fennek OS")
                     onClicked: root.page < 4 ? root.page++ : Qt.quit()
                 }
             }

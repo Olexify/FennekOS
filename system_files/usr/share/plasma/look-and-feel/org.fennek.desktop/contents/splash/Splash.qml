@@ -6,7 +6,9 @@ Rectangle {
     id: root
     color: "#140c2a"
     property int stage
-    readonly property bool uk: Qt.locale().name.startsWith("uk")
+    readonly property string lang: Qt.locale().name.slice(0, 2)
+    readonly property var greetings: ({ uk: ["Доброї ночі", "Доброго ранку", "Добрий день", "Добрий вечір"],
+                                                de: ["Hallo", "Guten Morgen", "Guten Tag", "Guten Abend"] })[lang] || ["Good night", "Good morning", "Good afternoon", "Good evening"]
     readonly property int hour: new Date().getHours()
 
     Image {
@@ -37,10 +39,7 @@ Rectangle {
             font.family: "Inter"
             font.pixelSize: 28
             font.weight: Font.Light
-            text: root.hour < 5 ? (root.uk ? "Доброї ночі" : "Good night")
-                : root.hour < 12 ? (root.uk ? "Доброго ранку" : "Good morning")
-                : root.hour < 18 ? (root.uk ? "Добрий день" : "Good afternoon")
-                : (root.uk ? "Добрий вечір" : "Good evening")
+            text: root.greetings[root.hour < 5 ? 0 : root.hour < 12 ? 1 : root.hour < 18 ? 2 : 3]
         }
         Rectangle {   // progress: fills with the start-up stages
             anchors.horizontalCenter: parent.horizontalCenter

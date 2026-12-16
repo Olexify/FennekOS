@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.kirigami as Kirigami
+import org.kde.ki18n
 
 QQC2.ApplicationWindow {
     id: root
@@ -14,8 +15,7 @@ QQC2.ApplicationWindow {
     height: Kirigami.Units.gridUnit * 26
     minimumWidth: Kirigami.Units.gridUnit * 28
     minimumHeight: Kirigami.Units.gridUnit * 22
-    readonly property bool uk: Qt.locale().name.startsWith("uk")
-    function t(en, ukr) { return uk ? ukr : en }
+    KI18nContext { id: tr; translationDomain: "fennek" }
 
     P5Support.DataSource { id: run; engine: "executable"; onNewData: source => disconnectSource(source) }
     Timer { id: bye; interval: 3000; onTriggered: Qt.quit() }   // the installer is detached; leave after it started
@@ -30,7 +30,7 @@ QQC2.ApplicationWindow {
             Kirigami.Icon { source: "fennek"; Layout.preferredWidth: 112; Layout.preferredHeight: 112; Layout.alignment: Qt.AlignHCenter }
             Kirigami.Heading {
                 Layout.alignment: Qt.AlignHCenter
-                text: root.t("Welcome to Fennek OS", "Вітаємо у Fennek OS")
+                text: tr.i18n("Welcome to Fennek OS")
                 level: 1
                 font.weight: Font.Light
             }
@@ -40,23 +40,20 @@ QQC2.ApplicationWindow {
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.Wrap
                 opacity: 0.8
-                text: root.t("Install it on this PC (next to your current system, or instead of it), or look around first. "
-                             + "Nothing is changed until you choose Install; what you try here is gone after a restart.",
-                             "Встановіть її на цей ПК (поруч із поточною системою або замість неї) чи спершу роздивіться. "
-                             + "Нічого не змінюється, доки ви не оберете «Встановити»; усе, що ви спробуєте тут, зникне після перезапуску.")
+                text: tr.i18n("Install it on this PC (next to your current system, or instead of it), or look around first. Nothing is changed until you choose Install; what you try here is gone after a restart.")
             }
             Item { Layout.preferredHeight: Kirigami.Units.gridUnit }
             RowLayout {
                 Layout.alignment: Qt.AlignHCenter
                 spacing: Kirigami.Units.gridUnit
                 QQC2.Button {
-                    text: root.t("Try it first", "Спершу спробувати")
+                    text: tr.i18n("Try it first")
                     onClicked: Qt.quit()
                 }
                 QQC2.Button {
                     highlighted: true
                     icon.name: "fennek"
-                    text: root.t("Install Fennek OS", "Встановити Fennek OS")
+                    text: tr.i18n("Install Fennek OS")
                     onClicked: { run.connectSource("setsid -f /usr/libexec/fennek-before-install"); root.hide(); bye.start() }
                 }
             }
@@ -65,8 +62,7 @@ QQC2.ApplicationWindow {
                 Layout.alignment: Qt.AlignHCenter
                 font: Kirigami.Theme.smallFont
                 opacity: 0.6
-                text: root.t("You can start the installer later from the desktop or Start.",
-                             "Інсталятор можна запустити пізніше зі стільниці або з меню «Пуск».")
+                text: tr.i18n("You can start the installer later from the desktop or Start.")
             }
         }
     }

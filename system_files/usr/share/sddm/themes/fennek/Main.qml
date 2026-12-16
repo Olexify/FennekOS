@@ -26,16 +26,15 @@ Rectangle {
     property string realName: userModel.data(userModel.index(userIndex, 0), Qt.UserRole + 2) || userName
     property string userIcon: userModel.data(userModel.index(userIndex, 0), Qt.UserRole + 4) || ""
 
-    readonly property bool uk: Qt.locale().name.startsWith("uk")
+    readonly property string lang: Qt.locale().name.slice(0, 2)
+    readonly property var greetings: ({ uk: ["Доброї ночі", "Доброго ранку", "Добрий день", "Добрий вечір"],
+                                                de: ["Hallo", "Guten Morgen", "Guten Tag", "Guten Abend"] })[lang] || ["Good night", "Good morning", "Good afternoon", "Good evening"]
     // The buttons, the password box and Caps Lock speak every language KDE's own sign-in screen does (its translations).
     readonly property bool english: Qt.locale().name.startsWith("en") || Qt.locale().name === "C"
     KI18nContext { id: kde; translationDomain: "plasma-desktop-sddm-theme" }
     function tr(context, kdeText, ours) { return english ? ours : kde.i18nc(context, kdeText) }
     property int hour: new Date().getHours()
-    readonly property string greeting: hour < 5 ? (uk ? "Доброї ночі" : "Good night")
-                                     : hour < 12 ? (uk ? "Доброго ранку" : "Good morning")
-                                     : hour < 18 ? (uk ? "Добрий день" : "Good afternoon")
-                                     : (uk ? "Добрий вечір" : "Good evening")
+    readonly property string greeting: greetings[hour < 5 ? 0 : hour < 12 ? 1 : hour < 18 ? 2 : 3]
     readonly property string font: "Inter"
 
     function reveal() {
@@ -53,7 +52,8 @@ Rectangle {
         target: sddm
         function onLoginFailed() {
             password.text = ""
-            message.text = root.uk ? "Неправильний пароль. Спробуйте ще раз." : "The password is incorrect. Try again."
+            message.text = ({ uk: "Неправильний пароль. Спробуйте ще раз.", de: "Das Passwort ist falsch. Versuchen Sie es erneut." })[root.lang]
+                           || "The password is incorrect. Try again."
             password.forceActiveFocus()
         }
     }

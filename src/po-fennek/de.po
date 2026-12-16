@@ -1632,3 +1632,117 @@ msgstr "Schnellzugriff"
 
 msgid "The quick-link menu (Super+X)"
 msgstr "Das Schnellzugriff-Menü (Super+X)"
+
+msgid "Welcome to Fennek OS"
+msgstr "Willkommen bei Fennek OS"
+
+msgid "Your desktop is ready. A familiar place, private by default, and built to keep you safe. Let's set it up the way you like."
+msgstr "Ihr Desktop ist bereit. Ein vertrauter Ort, standardmäßig privat und darauf ausgelegt, Sie zu schützen. Richten wir ihn so ein, wie Sie es mögen."
+
+msgid "Pick your look"
+msgstr "Wählen Sie Ihr Design"
+
+msgid "You can change it later in Settings."
+msgstr "Sie können das später in den Einstellungen ändern."
+
+msgid "Day & Night"
+msgstr "Tag & Nacht"
+
+msgid "What keeps you safe"
+msgstr "Was Sie schützt"
+
+msgid "Make your recovery key now"
+msgstr "Erstellen Sie jetzt Ihren Wiederherstellungsschlüssel"
+
+msgid "Your files are encrypted. If you forget that password, only this key can open them."
+msgstr "Ihre Dateien sind verschlüsselt. Wenn Sie dieses Passwort vergessen, kann nur dieser Schlüssel sie öffnen."
+
+msgid "Make a key"
+msgstr "Schlüssel erstellen"
+
+msgid "No telemetry"
+msgstr "Keine Telemetrie"
+
+msgid "Nothing about you is sent anywhere."
+msgstr "Es wird nichts über Sie irgendwohin gesendet."
+
+msgid "Nobody on the network can connect in. Choose which apps may use the internet."
+msgstr "Niemand im Netzwerk kann sich mit diesem PC verbinden. Wählen Sie, welche Programme das Internet nutzen dürfen."
+
+msgid "New downloads are checked; threats go to quarantine."
+msgstr "Neue Downloads werden geprüft; Bedrohungen kommen in Quarantäne."
+
+msgid "Earlier versions of your files"
+msgstr "Frühere Versionen Ihrer Dateien"
+
+msgid "Kept every hour. Right-click a file: Restore previous versions."
+msgstr "Werden stündlich gespeichert. Rechtsklick auf eine Datei: Vorgängerversionen wiederherstellen."
+
+msgid "Get your apps"
+msgstr "Holen Sie sich Ihre Programme"
+
+msgid "Bring your files from your old system"
+msgstr "Übernehmen Sie Ihre Dateien von Ihrem alten System"
+
+msgid "Found: %1. Copies folders and bookmarks; the old system keeps everything."
+msgstr "Gefunden: %1. Kopiert Ordner und Lesezeichen; auf dem alten System bleibt alles erhalten."
+
+msgid "Choose"
+msgstr "Auswählen"
+
+msgid "Coming from another system? Sign in to your browser and your bookmarks and passwords come along. If you kept that system, its files are on the Home page in Files."
+msgstr "Wechseln Sie von einem anderen System? Melden Sie sich in Ihrem Browser an, dann kommen Ihre Lesezeichen und Passwörter mit. Wenn Sie das System behalten haben, finden Sie seine Dateien auf der Startseite von „Dateien“."
+
+msgid "Opens the app in the Store; click Install there. More apps: Store in Start."
+msgstr "Öffnet das Programm im Store; klicken Sie dort auf „Installieren“. Mehr Programme: Store im Startmenü."
+
+msgid "You're all set"
+msgstr "Alles bereit"
+
+msgid "Files"
+msgstr "Dateien"
+
+msgid "Screenshot of a part of the screen"
+msgstr "Bildschirmfoto eines Bereichs"
+
+msgid "All open windows"
+msgstr "Alle offenen Fenster"
+
+msgid "Notifications and quick settings"
+msgstr "Benachrichtigungen und Schnelleinstellungen"
+
+msgid "Launch: an app, a file or a command"
+msgstr "Starten: ein Programm, eine Datei oder ein Befehl"
+
+msgid "Double-click a .exe"
+msgstr "Doppelklick auf eine .exe-Datei"
+
+msgid "Unknown programs run in a safe sandbox"
+msgstr "Unbekannte Programme laufen in einer sicheren Sandbox"
+
+msgid "Fennek OS is free, with no ads and no tracking, made by one person and a fox."
+msgstr "Fennek OS ist kostenlos, ohne Werbung und ohne Tracking, gemacht von einem Menschen und einem Fuchs."
+
+msgid "Support it"
+msgstr "Unterstützen"
+
+msgid "Website"
+msgstr "Website"
+
+msgid "Next"
+msgstr "Weiter"
+
+msgid "Start using Fennek OS"
+msgstr "Loslegen"
+
+msgid "Install it on this PC (next to your current system, or instead of it), or look around first. Nothing is changed until you choose Install; what you try here is gone after a restart."
+msgstr "Installieren Sie es auf diesem PC (neben Ihrem aktuellen System oder stattdessen) oder schauen Sie sich erst um. Nichts wird geändert, bis Sie „Installieren“ wählen; alles, was Sie hier ausprobieren, ist nach einem Neustart wieder weg."
+
+msgid "Try it first"
+msgstr "Erst ausprobieren"
+
+msgid "Install Fennek OS"
+msgstr "Fennek OS installieren"
+
+msgid "You can start the installer later from the desktop or Start."
+msgstr "Sie können die Installation später vom Desktop oder über das Startmenü starten."
