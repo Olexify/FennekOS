@@ -7,6 +7,7 @@ import QtQuick.Controls as QQC2
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.kirigami as Kirigami
 import org.kde.ki18n
+import org.kde.coreaddons as KCoreAddons
 
 QQC2.ApplicationWindow {
     id: root
@@ -15,15 +16,23 @@ QQC2.ApplicationWindow {
     visibility: Window.FullScreen
     flags: Qt.FramelessWindowHint
     title: tr.i18n("Security options")
-    color: Qt.rgba(0.04, 0.04, 0.08, 0.9)
+    color: "transparent"
+    background: Rectangle {
+        gradient: Gradient {
+            GradientStop { position: 0; color: Qt.rgba(0.08, 0.05, 0.16, 0.88) }
+            GradientStop { position: 1; color: Qt.rgba(0.03, 0.03, 0.06, 0.95) }
+        }
+    }
+    KCoreAddons.KUser { id: user }
+    component Line: Text { color: "white"; textFormat: Text.PlainText; renderType: Text.QtRendering }   // smooth on the see-through screen (no colour fringes)
 
     readonly property string ksm: "dbus-send --session --type=method_call --dest=org.kde.Shutdown /Shutdown org.kde.Shutdown."
     readonly property var actions: [
-        [tr.i18n("Lock"), "loginctl lock-session"],
-        [tr.i18n("Switch user"), "dbus-send --session --type=method_call --dest=org.kde.ksmserver /KSMServer org.kde.KSMServerInterface.openSwitchUserDialog"],
-        [tr.i18n("Sign out"), ksm + "logout"],
-        [tr.i18n("Change a password"), "fennek-app settings kcm_users"],
-        [tr.i18n("Task Manager"), "fennek-app taskmanager"]
+        [tr.i18n("Lock"), "loginctl lock-session", "system-lock-screen"],
+        [tr.i18n("Switch user"), "dbus-send --session --type=method_call --dest=org.kde.ksmserver /KSMServer org.kde.KSMServerInterface.openSwitchUserDialog", "system-switch-user"],
+        [tr.i18n("Sign out"), ksm + "logout", "system-log-out"],
+        [tr.i18n("Change a password"), "fennek-app settings kcm_users", "dialog-password"],
+        [tr.i18n("Task Manager"), "fennek-app taskmanager", "fennek-activity"]
     ]
 
     property bool hasWindows: false
@@ -40,7 +49,41 @@ QQC2.ApplicationWindow {
 
     ColumnLayout {
         anchors.centerIn: parent
-        spacing: Kirigami.Units.smallSpacing
+        spacing: 4
+
+        // Who is signed in: the picture, or the first letter, as on the sign-in and lock screens.
+        Rectangle {
+            Layout.alignment: Qt.AlignHCenter
+            implicitWidth: 96
+            implicitHeight: 96
+            radius: 48
+            color: "#3b3155"
+            border.width: 2
+            border.color: Qt.rgba(1, 1, 1, 0.35)
+            Line {
+                anchors.centerIn: parent
+                visible: picture.status !== Image.Ready
+                text: (user.fullName || user.loginName || "?").charAt(0).toUpperCase()
+                font.pixelSize: 42
+            }
+            Kirigami.ShadowedImage {
+                id: picture
+                anchors { fill: parent; margins: 2 }
+                radius: width / 2
+                color: "transparent"
+                source: user.faceIconUrl
+                sourceSize: Qt.size(192, 192)
+                fillMode: Image.PreserveAspectCrop
+            }
+        }
+        Line {
+            Layout.alignment: Qt.AlignHCenter
+            Layout.topMargin: 10
+            Layout.bottomMargin: 22
+            text: user.fullName || user.loginName
+            font { pixelSize: 24; weight: Font.DemiBold }
+        }
+
         Repeater {
             model: root.actions
             delegate: QQC2.AbstractButton {
@@ -48,44 +91,63 @@ QQC2.ApplicationWindow {
                 required property var modelData
                 required property int index
                 focus: index === 0
-                Layout.preferredWidth: Kirigami.Units.gridUnit * 16
-                implicitHeight: label.implicitHeight + Kirigami.Units.largeSpacing * 2
+                text: modelData[0]
+                Layout.preferredWidth: 320
+                Layout.alignment: Qt.AlignHCenter
+                implicitWidth: Math.max(320, implicitContentWidth + leftPadding + rightPadding)
+                implicitHeight: 48
+                leftPadding: 18
+                rightPadding: 18
                 onClicked: root.open(modelData[1])
                 Keys.onReturnPressed: clicked()
+                Keys.onEnterPressed: clicked()
                 Keys.onUpPressed: nextItemInFocusChain(false).forceActiveFocus()
                 Keys.onDownPressed: nextItemInFocusChain(true).forceActiveFocus()
                 background: Rectangle {
-                    radius: 8
-                    color: "white"
-                    opacity: action.pressed ? 0.22 : (action.hovered || action.activeFocus ? 0.12 : 0)
-                    Behavior on opacity { NumberAnimation { duration: 90 } }
+                    radius: 10
+                    color: action.pressed ? "#5a3a9c" : action.activeFocus ? "#6d45b8" : Qt.rgba(1, 1, 1, action.hovered ? 0.16 : 0.07)
+                    border.width: 1
+                    border.color: Qt.rgba(1, 1, 1, action.activeFocus ? 0.3 : 0.08)
+                    Behavior on color { ColorAnimation { duration: 90 } }
                 }
-                contentItem: Text {
-                    id: label
-                    text: action.modelData[0]
-                    color: "white"
-                    font.pixelSize: 22
-                    renderType: Text.QtRendering   // smooth on the see-through screen (no colour fringes)
-                    leftPadding: Kirigami.Units.largeSpacing * 2
-                    verticalAlignment: Text.AlignVCenter
+                contentItem: RowLayout {
+                    spacing: 16
+                    Kirigami.Icon { source: action.modelData[2]; isMask: true; color: "white"; implicitWidth: 22; implicitHeight: 22 }
+                    Line { text: action.text; font.pixelSize: 17; Layout.fillWidth: true }
                 }
             }
         }
     }
 
-    QQC2.Button {
+    QQC2.AbstractButton {
+        id: cancel
         text: tr.i18n("Cancel")
-        anchors { right: parent.right; bottom: parent.bottom; margins: Kirigami.Units.gridUnit * 2 }
-        anchors.rightMargin: Kirigami.Units.gridUnit * 5
+        anchors { right: power.left; rightMargin: 12; verticalCenter: power.verticalCenter }
+        leftPadding: 24
+        rightPadding: 24
+        implicitHeight: 40
         onClicked: Qt.quit()
+        Keys.onReturnPressed: clicked()
+        Keys.onEnterPressed: clicked()
+        background: Rectangle {
+            radius: height / 2
+            color: Qt.rgba(1, 1, 1, cancel.pressed ? 0.26 : cancel.hovered ? 0.2 : 0.12)
+            border.width: cancel.activeFocus ? 2 : 1
+            border.color: cancel.activeFocus ? "#9b7be0" : Qt.rgba(1, 1, 1, 0.25)
+        }
+        contentItem: Line { text: cancel.text; font.pixelSize: 15; verticalAlignment: Text.AlignVCenter }
     }
     QQC2.RoundButton {
         id: power
         icon.name: "system-shutdown"
         icon.color: "white"
+        icon.width: 24
+        icon.height: 24
+        text: tr.i18n("Power")
+        display: QQC2.AbstractButton.IconOnly
         flat: true
         anchors { right: parent.right; bottom: parent.bottom; margins: Kirigami.Units.gridUnit * 2 }
-        QQC2.ToolTip.text: tr.i18n("Power")
+        QQC2.ToolTip.text: text
         QQC2.ToolTip.visible: hovered
         onClicked: powerMenu.popup(power, 0, -powerMenu.implicitHeight)
         QQC2.Menu {

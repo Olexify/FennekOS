@@ -145,6 +145,8 @@ add("klipper-symbolic", shape(box(3.2, 3.2, 9.6, 10.8, 1.7)) + line("M6 3.2V2.9A
 add("view-calendar-symbolic", fill("M2.2 6.4H13.8V4.9A1.7 1.7 0 0 0 12.1 3.2H3.9A1.7 1.7 0 0 0 2.2 4.9Z", 0.3) + line(box(2.2, 3.2, 11.6, 10.6, 1.7) + "M2.2 6.6H13.8M5.2 1.9V4.2M10.8 1.9V4.2M5.2 9.2H5.25M8 9.2H8.05M10.8 9.2H10.85M5.2 11.4H5.25M8 11.4H8.05"))
 add("preferences-system-time-symbolic", shape(circle(8, 8, 6)) + line("M8 4.4V8L10.4 9.6"))
 add("printer-symbolic", line("M4.6 6V2.2H11.4V6M4.6 11.4H3.5A1.4 1.4 0 0 1 2.1 10V7.4A1.4 1.4 0 0 1 3.5 6H12.5A1.4 1.4 0 0 1 13.9 7.4V10A1.4 1.4 0 0 1 12.5 11.4H11.4M11.7 8.2H11.75") + shape("M4.6 9.6H11.4V13.8H4.6Z"))
+add("dialog-password", shape(circle(5.2, 10.8, 3)) + line("M7.4 8.6 13.6 2.4M11 5 13 7M12.6 3.4 13.9 4.7"))
+add("fennek-activity", shape(box(1.9, 3, 12.2, 10, 1.8)) + line("M4 8.6H5.9L7.3 5.6 9 10.6 10.3 8.6H12"))   # Ctrl+Alt+Del > Task Manager
 add("device-notifier", shape("M4.6 6.5H11.4V12.3A1.7 1.7 0 0 1 9.7 14H6.3A1.7 1.7 0 0 1 4.6 12.3Z") + line("M5.9 6.5V2.1H10.1V6.5M7.2 4.3H7.25M8.8 4.3H8.85"))
 
 if __name__ == "__main__":
