@@ -135,6 +135,8 @@ check "and is mounted" findmnt -S "$disc"
 # A picture of Files with every kind of drive there (internal, USB, disc image), one of them selected. For looking at, not a check.
 as_user systemd-run --user --quiet --collect dolphin --new-window --select "thispc:/@drive-1"
 sleep 8
+# The desktop sometimes made KDE's own sidebar before Fennek's was written (a new account's first minute).
+check "Files has Fennek's sidebar" grep -q '<ID>fennek/0</ID>' "$(getent passwd "$user" | cut -d: -f6)/.local/share/user-places.xbel"
 touch "$out/files-open"
 wait_file files-shot 30
 pkill -u "$user" -x dolphin

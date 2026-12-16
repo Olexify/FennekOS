@@ -3,6 +3,9 @@
 # manager starts (KDE copies every shortcut into the user's own file, so new defaults never reach them).
 # New users get the same from /etc/xdg/kglobalshortcutsrc.
 set -u
+# Files sidebar of a new account: written here, before the desktop can make KDE's stock one (which then stayed).
+places=${XDG_DATA_HOME:-$HOME/.local/share}/user-places.xbel
+[ -e "$places" ] || /usr/libexec/fennek-first-login-places "$places"
 # Colour scheme, once: Breeze (blue) -> Fennek (violet). A scheme the user picked themselves stays.
 colors_seen=${XDG_STATE_HOME:-$HOME/.local/state}/fennek/colors-version
 if [ "$(cat "$colors_seen" 2>/dev/null)" != 2026-10-17 ]; then
@@ -215,6 +218,13 @@ if [ "$(cat "$pl_seen" 2>/dev/null)" != 2026-11-03 ]; then   # Home is the start
     kwriteconfig6 --file dolphinrc --group General --key HomeUrl --delete   # Files opens on the home folder
     /usr/libexec/fennek-desktop-icons                                       # This PC icon -> Home
     mkdir -p "${pl_seen%/*}" && echo 2026-11-03 >"$pl_seen"
+fi
+
+# Files sidebar, once: accounts that did end up with KDE's stock one (its bin is still KDE's own entry) get Fennek's.
+stock_seen=${XDG_STATE_HOME:-$HOME/.local/state}/fennek/places-stock-version
+if [ "$(cat "$stock_seen" 2>/dev/null)" != 2026-12-16 ]; then
+    grep -A12 'href="trash:/"' "$places" 2>/dev/null | grep -q '<IsSystemItem>true' && /usr/libexec/fennek-first-login-places --ensure-home "$places"
+    mkdir -p "${stock_seen%/*}" && echo 2026-12-16 >"$stock_seen"
 fi
 
 version=2026-11-13

@@ -69,7 +69,8 @@ names = {
     "trash": ["places/user-trash", "places/trash-empty"], "trashfull": ["places/user-trash-full", "places/trash-full"],
     "drive": ["devices/drive-harddisk", "devices/drive-harddisk-root"],
     "disc": ["devices/" + n for n in ("drive-optical", "media-optical", "media-optical-data", "media-optical-audio", "media-optical-video",
-             "media-optical-mixed-cd", "media-optical-recordable", "media-optical-dvd", "media-optical-dvd-video", "media-optical-blu-ray")],
+             "media-optical-mixed-cd", "media-optical-recordable", "media-optical-dvd", "media-optical-dvd-video", "media-optical-blu-ray",
+             "application-vnd.efi.iso", "application-vnd.efi.img", "application-x-cd-image", "application-x-raw-disk-image")],   # an opened disc image shows its file's icon
     "usbstick": ["devices/" + n for n in ("drive-removable-media", "drive-removable-media-usb", "drive-removable-media-usb-pendrive")],
     "card": ["devices/" + n for n in ("media-flash", "media-flash-sd-mmc", "media-flash-memory-stick", "media-flash-smart-media")],
     "pc": ["devices/computer", "places/computer"],

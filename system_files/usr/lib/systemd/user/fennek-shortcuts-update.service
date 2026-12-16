@@ -1,5 +1,6 @@
 [Unit]
 Description=Apply Fennek's updated keyboard shortcuts (before the window manager starts)
+After=xdg-user-dirs.service
 Before=plasma-kwin_wayland.service plasma-kwin_x11.service
 
 [Service]
