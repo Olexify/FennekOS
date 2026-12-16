@@ -339,37 +339,9 @@ EOF
 kwriteconfig6 --file /etc/xdg/kdeglobals --group General --key ColorScheme FennekLight
 sed -i '/^ColorScheme=/d' "$lnf/contents/defaults"
 printf '\n[kdeglobals][General]\nColorScheme=FennekLight\n' >> "$lnf/contents/defaults"
-# Lock screen: the installed one (password, fingerprint, user switching stay KDE's own) with a personal
-# greeting under the clock, on the Fennek wallpaper.
-cp -a /usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen "$lnf/contents/"
-python3 - "$lnf/contents/lockscreen/LockScreenUi.qml" <<'EOF'
-import os, re, sys
-p = sys.argv[1]; s = open(p).read()
-m = re.search(r"\n        Clock \{\n            id: clock\n.*?\n        \}\n", s, re.S)
-assert m, "lock screen clock block changed upstream: revisit the greeting"
-greeting = '''
-        // Fennek OS: a personal greeting under the clock (time of day, in English, Ukrainian or German).
-        PlasmaComponents3.Label {
-            id: fennekGreeting
-            // The lock screen starts when the lid closes: a lid closed in the evening mustn't say good evening next morning.
-            property int hour: new Date().getHours()
-            Timer { interval: 30000; running: true; repeat: true; onTriggered: fennekGreeting.hour = new Date().getHours() }
-            readonly property string lang: Qt.locale().name.slice(0, 2)
-            readonly property var greetings: ({ uk: ["Доброї ночі", "Доброго ранку", "Добрий день", "Добрий вечір"],
-                                                        de: ["Hallo", "Guten Morgen", "Guten Tag", "Guten Abend"] })[lang] || ["Good night", "Good morning", "Good afternoon", "Good evening"]
-            readonly property string who: kscreenlocker_userName.charAt(0).toUpperCase() + kscreenlocker_userName.slice(1)
-            anchors.horizontalCenter: parent.horizontalCenter
-            anchors.top: clock.bottom
-            anchors.topMargin: Kirigami.Units.largeSpacing
-            visible: clock.visible
-            color: "white"
-            font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.8
-            text: greetings[hour < 5 ? 0 : hour < 12 ? 1 : hour < 18 ? 2 : 3] + ", " + who
-        }
-'''
-s = s[:m.end()] + greeting + s[m.end():]
-open(p + ".fennek-new", "w").write(s); os.replace(p + ".fennek-new", p)
-EOF
+# Lock screen: the installed one (password, fingerprint, user switching stay KDE's own) with the look of the sign-in
+# screen (src/lockscreen), on the Fennek wallpaper. It is read from the shell package, not from the global theme.
+python3 "$files/../src/lockscreen/patch.py" /usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen
 kwriteconfig6 --file /etc/xdg/kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General \
     --key Image "file:///usr/share/wallpapers/Fennek/"
 # Locks by itself after 30 minutes without use (KDE: 5), and on waking from sleep.

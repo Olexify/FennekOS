@@ -304,7 +304,7 @@ grep -q 'function resizeTile' /usr/share/plasma/plasmoids/com.github.zren.tiledm
 grep -q 'url = String(url)' /usr/share/plasma/plasmoids/com.github.zren.tiledmenu/contents/ui/Utils.js || fail "Start tiles: a dropped app's address is read as text (Qt 6 hands over an object)"
 { rpm -q plasma-print-manager || rpm -q print-manager; } >/dev/null && rpm -q cups sane-backends >/dev/null || fail "printing (Printers page, print queue) and scanning"
 grep -q "^DefaultProfile=Fennek.profile" /etc/xdg/konsolerc && grep -q "^ColorScheme=Fennek" /usr/share/konsole/Fennek.profile && [ -s /usr/share/konsole/Fennek.colorscheme ] || fail "Fennek terminal profile"
-grep -q "Fennek OS: a personal greeting" /usr/share/plasma/look-and-feel/org.fennek.desktop/contents/lockscreen/LockScreenUi.qml && grep -q "Fennek" /etc/xdg/kscreenlockerrc || fail "lock screen greeting + wallpaper"
+grep -q "Fennek OS: a personal greeting" /usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen/LockScreenUi.qml && [ -s /usr/share/plasma/shells/org.kde.plasma.desktop/contents/lockscreen/FennekClock.qml ] && grep -q "Fennek" /etc/xdg/kscreenlockerrc || fail "lock screen greeting + wallpaper"
 grep -q "^LastSeenVersion=99" /etc/xdg/plasma-welcomerc || fail "only one welcome window"
 [ -s /usr/share/fennek/apps/welcome/main.qml ] && grep -q "^Exec=fennek-app welcome" /usr/share/applications/fennek-welcome.desktop && grep -q "app=welcome" /usr/libexec/fennek-first-login && grep -q "app=live" /usr/libexec/fennek-first-login || fail "welcome app"
 grep -q "Fennek OS splash" /usr/share/plasma/look-and-feel/org.fennek.desktop/contents/splash/Splash.qml && grep -q "Fennek OS splash" /usr/share/plasma/look-and-feel/org.fennek.dark.desktop/contents/splash/Splash.qml || fail "Fennek splash"
@@ -570,6 +570,12 @@ for i in suspend reboot shutdown; do grep -q 'color:#fcfcfc' /usr/share/icons/Fe
 out=$(QT_QPA_PLATFORM=offscreen timeout 15 "$greeter" --test-mode --theme /usr/share/sddm/themes/fennek 2>&1 || true)
 ! grep -iE "qml.*(error|is not a type|not installed|unavailable|ReferenceError|TypeError)|file:///usr/share/sddm/themes/fennek/.*:[0-9]+" <<<"$out" \
                                                               || { echo "$out" | grep -iE "qml|fennek" | head; fail "SDDM theme has QML errors"; }
+# The lock screen too (src/lockscreen): with a QML error KDE falls back to its bare emergency screen.
+mkdir -p -m 700 /tmp/lockhome
+HOME=/tmp/lockhome XDG_RUNTIME_DIR=/tmp/lockhome QT_FORCE_STDERR_LOGGING=1 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software LANG=C.UTF-8 \
+    timeout -k 3 15 dbus-run-session /usr/libexec/kscreenlocker_greet --testing >/tmp/lock.log 2>&1 </dev/null || true
+grep -q "Authenticator changed" /tmp/lock.log || { tail -5 /tmp/lock.log; fail "the lock screen didn't start"; }
+! grep -E "contents/lockscreen/.*(is not a type|not installed|unavailable|Error|Cannot|Invalid|Unexpected)" /tmp/lock.log || fail "lock screen has QML errors"
 # Start menu default tiles: every tile must point to an installed app (no blank tiles).
 python3 - <<'PY' || fail "Start menu tile points to a missing app"
 import base64, json, os, re
