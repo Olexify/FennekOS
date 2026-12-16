@@ -950,6 +950,8 @@ from_source ark "$files/../src/ark-fennek/patch.py" "$(ls /usr/lib64/libkerfuffl
 from_source plasma-desktop "$files/../src/taskmanager-fennek/patch.py" /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.taskmanager.so:org.kde.plasma.taskmanager
 # Opening an .exe: always through fennek-run-exe, whichever way it's opened and wherever it lies (src/kio-fennek).
 from_source kf6-kio "$files/../src/kio-fennek/patch.py" "$(ls /usr/lib64/libKF6KIOGui.so.*.* 2>/dev/null | head -1):KF6KIOGui"
+# Files' sidebar, src/solid-fennek/patch.py: the system's read-only layer isn't a drive (it had no name and was "full").
+from_source kf6-solid "$files/../src/solid-fennek/patch.py" "$(ls /usr/lib64/libKF6Solid.so.*.* 2>/dev/null | head -1):KF6Solid"
 # Sign-in screen, src/sddm-fennek/patch.py: no more sign-ins that hang for 30 seconds and end a minute later.
 from_source sddm "$files/../src/sddm-fennek/patch.py" /usr/bin/sddm-greeter-qt6:sddm-greeter-qt6
 # Settings in Start search (fennek-search's /settings runner): Settings' catalog as a plain list, only pages that

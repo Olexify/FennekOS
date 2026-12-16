@@ -331,6 +331,9 @@ python3 -c 'import sys; sys.exit("Files".encode("utf-16-le") not in open("/usr/b
 t=/usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.taskmanager.so
 { rpm -Vf "$t" || true; } | grep -q "^..5.* $t$" && grep -q '^MimeType=x-scheme-handler/fennek-permissions;' /usr/share/applications/fennek-permissions-link.desktop \
   && grep -q 'arguments\[3\]' /usr/share/fennek/apps/permissions/Page.qml || fail "taskbar right-click: App permissions"
+s=$(ls /usr/lib64/libKF6Solid.so.*.* | head -1)
+{ rpm -Vf "$s" || true; } | grep -q "^..5.* $s$" || fail "Files' sidebar: the system layer isn't a drive (patched Solid)"
+for i in media-optical drive-removable-media-usb-pendrive media-flash-sd-mmc; do [ -s "/usr/share/icons/Fennek/scalable/devices/$i.svg" ] && [ -e "/usr/share/icons/Fennek-Dark/scalable/devices/$i.svg" ] || fail "drive icon $i"; done
 grep -q '^ShowToolTips=true' /etc/xdg/dolphinrc && grep -aq fennekHovered "$(ls /usr/lib64/libdolphinprivate.so.*.* | head -1)" && grep -q '^rating=false' /etc/xdg/baloofileinformationrc && grep -q '^version=13' /etc/xdg/baloofileinformationrc && /usr/libexec/fennek-files-info-panel --selftest >/dev/null || fail "Files: Information panel instead of hover pop-ups"
 ! grep -q '^HomeUrl=' /etc/xdg/dolphinrc && grep -aq 'fennekWatch' "$(ls /usr/lib64/libdolphinprivate.so.*.* | head -1)" && grep -q 'GroupedSorting=true' "/etc/skel/.local/share/dolphin/view_properties/remote/$(python3 -c 'import hashlib,base64;print(base64.b64encode(hashlib.sha1(b"thispc:/").digest()).decode().replace("/","-"))')/.directory" \
     && grep -q 'inode/x-fennek-drive' /usr/share/mime/types || fail "Home page (folders, frequent folders, drives) in Files"
