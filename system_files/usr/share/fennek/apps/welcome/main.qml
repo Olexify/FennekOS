@@ -33,6 +33,15 @@ QQC2.ApplicationWindow {
         onNewData: (source, data) => { root.encrypted = data.stdout.trim() !== ""; disconnectSource(source) }
     }
 
+    // Looked up when the apps page opens: the old system's drive can open a little after sign-in.
+    property var oldAccounts: []
+    onPageChanged: if (page === 3) oldFiles.connectSource("/usr/libexec/fennek-bring-files --found")
+    P5Support.DataSource {
+        id: oldFiles
+        engine: "executable"
+        onNewData: (source, data) => { root.oldAccounts = data.stdout.trim().split("\n").filter(n => n); disconnectSource(source) }
+    }
+
     QQC2.Page {
         anchors.fill: parent
 
@@ -189,7 +198,30 @@ QQC2.ApplicationWindow {
                 ColumnLayout {
                     spacing: Kirigami.Units.largeSpacing
                     Kirigami.Heading { text: root.t("Get your apps", "Ваші застосунки"); level: 2 }
+                    RowLayout {
+                        visible: root.oldAccounts.length > 0
+                        spacing: Kirigami.Units.gridUnit
+                        Layout.fillWidth: true
+                        Kirigami.Icon { source: "fennek-set-bringfiles"; Layout.preferredWidth: 40; Layout.preferredHeight: 40 }
+                        ColumnLayout {
+                            spacing: 0
+                            Layout.fillWidth: true
+                            QQC2.Label { text: root.t("Bring your files from your old system", "Перенесіть файли зі старої системи"); font.weight: Font.DemiBold }
+                            QQC2.Label {
+                                text: root.t("Found: %1. Copies folders and bookmarks; the old system keeps everything.",
+                                             "Знайдено: %1. Копіює теки й закладки; у старій системі все залишиться.").arg(root.oldAccounts.join(", "))
+                                textFormat: Text.PlainText
+                                opacity: 0.75; wrapMode: Text.Wrap; Layout.fillWidth: true
+                            }
+                        }
+                        QQC2.Button {
+                            highlighted: true
+                            text: root.t("Choose", "Вибрати")
+                            onClicked: run.connectSource("setsid -f /usr/libexec/fennek-bring-files >/dev/null 2>&1")
+                        }
+                    }
                     QQC2.Label {
+                        visible: root.oldAccounts.length === 0
                         text: root.t("Coming from another system? Sign in to your browser and your bookmarks and passwords come along. If you kept that system, its files are on the Home page in Files.",
                                      "Переходите з іншої системи? Увійдіть у свій браузер, і закладки та паролі з'являться самі. Якщо ви залишили ту систему, її файли є на головній сторінці Файлів.")
                         wrapMode: Text.WordWrap

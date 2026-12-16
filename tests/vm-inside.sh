@@ -143,6 +143,20 @@ pkill -u "$user" -x dolphin
 as_user udisksctl unmount --no-user-interaction -b "$disc"
 as_user udisksctl loop-delete --no-user-interaction -b "$disc"
 rm -f /var/tmp/fennek-disc.img
+# The old system's files and bookmarks, from its drive to the home folder.
+check "the old system's people are found" test "$(as_user /usr/libexec/fennek-bring-files --found)" = Oma
+old=$(findmnt -rno TARGET,FSTYPE | awk '$2 ~ /fuseblk|ntfs/ { print $1 }' | while read -r m; do m=$(printf '%b' "$m"); [ -d "$m/Users/Oma" ] && echo "$m/Users/Oma"; done | head -1)
+brought="/var/home/$user/Files from Oma"
+check "they can be brought over" as_user /usr/libexec/fennek-bring-files --copy "$old" "$brought"
+check "the files arrive, not runnable" bash -c '[ "$(cat "$1/Documents/Work/letter.txt")" = letter ] && [ ! -x "$1/Documents/Work/letter.txt" ]' - "$brought"
+check "the bookmarks arrive" grep -q 'HREF="https://fox.example/"' "$brought/Bookmarks from Chrome.html"
+rm -rf "$brought"
+as_user systemd-run --user --quiet --collect /usr/libexec/fennek-bring-files   # a picture of what it asks
+sleep 6
+check "it asks what to bring" pgrep -u "$user" -x kdialog
+touch "$out/bring-open"
+wait_file bring-shot 30
+pkill -u "$user" -x kdialog
 # A file called .iso that holds a drive's filesystem isn't mounted.
 truncate -s 32M /var/tmp/fennek-notdisc.iso
 mkfs.ext4 -q /var/tmp/fennek-notdisc.iso

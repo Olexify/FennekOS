@@ -68,7 +68,11 @@ sgdisk -n 1:0:+180M -t 1:0700 -n 2:0:+180M -t 2:0700 "$work/ntfs.raw" >/dev/null
 loop=$(sudo losetup -Pf --show "$work/ntfs.raw") && sudo mkntfs -Q -L OS "${loop}p1" >/dev/null && sudo mkntfs -Q -L Data "${loop}p2" >/dev/null \
     || die "couldn't make the test disk"
 mkdir -p "$work/m"
-sudo mount -t ntfs-3g "${loop}p1" "$work/m" && sudo mkdir -p "$work/m/Windows/System32" && sudo umount "$work/m" || die "test disk: Windows folder"
+sudo mount -t ntfs-3g "${loop}p1" "$work/m" && sudo mkdir -p "$work/m/Windows/System32" "$work/m/Users/Oma/Documents/Work" \
+    "$work/m/Users/Oma/AppData/Local/Google/Chrome/User Data/Default" \
+    && echo letter | sudo tee "$work/m/Users/Oma/Documents/Work/letter.txt" >/dev/null \
+    && echo '{"roots": {"bookmark_bar": {"name": "Bar", "children": [{"name": "Fox", "url": "https://fox.example/"}]}}}' \
+    | sudo tee "$work/m/Users/Oma/AppData/Local/Google/Chrome/User Data/Default/Bookmarks" >/dev/null && sudo umount "$work/m" || die "test disk: Windows folder"
 sudo losetup -d "$loop"
 other_disk() {   # FILE LABEL [more for sgdisk]
     truncate -s 64M "$1"
@@ -168,6 +172,8 @@ end
 stage "Report"
 wait_for files-open 120 && shot 3-files
 touch "$share/out/files-shot"
+wait_for bring-open 60 && shot 4-bring-files
+touch "$share/out/bring-shot"
 wait_for report-done 330 || die "no report from the VM"   # includes a minute and a half of idle measuring
 cp -a "$share/out/." "$out/"
 cat "$out/report.txt"

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Bring files from your old system
+Comment=Copies your folders and bookmarks from its drive
+Icon=fennek-set-bringfiles
+Exec=/usr/libexec/fennek-bring-files
+Keywords=migrate;transfer;import;old computer;bookmarks;
+Categories=Utility;

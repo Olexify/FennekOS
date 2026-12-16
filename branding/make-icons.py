@@ -217,6 +217,7 @@ setting_icons = {
     "defaultapps": ("#ffd45c", "#e8a512", '<path d="M32 17l4.4 9 9.6 1.4-7 6.8 1.7 9.6L32 39.3l-8.7 4.5 1.7-9.6-7-6.8 9.6-1.4z"/>'),
     "filetypes": ("#5aa9f8", "#1f6fd6", '<path d="M24 16h11l7 7v22a3 3 0 0 1-3 3H24a3 3 0 0 1-3-3V19a3 3 0 0 1 3-3z"/><path d="M35 16v7h7M26 36l4 4 8-8"/>'),
     "startup": ("#4ad07f", "#15985a", '<circle cx="32" cy="32" r="13"/><path d="M29 26l9 6-9 6z" fill="#fff"/>'),
+    "bringfiles": ("#4ad07f", "#15985a", '<path d="M17 24a3 3 0 0 1 3-3h7l4 4h13a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H20a3 3 0 0 1-3-3z"/><path d="M32 29v10M27.5 35l4.5 4.5 4.5-4.5"/>'),
     "windowrules": ("#9aa3b0", "#5d6674", '<rect x="17" y="20" width="30" height="24" rx="3"/><path d="M17 27h30M23 33h18M23 38h12"/>'),
     "spellcheck": ("#4ad07f", "#15985a", '<path d="M18 36l6-16 6 16M20 31h8"/><path d="M33 38l5 5 9-12"/>'),
     "search": ("#46c6d3", "#1d8a9c", '<circle cx="29" cy="29" r="9"/><path d="M36 36l9 9"/>'),

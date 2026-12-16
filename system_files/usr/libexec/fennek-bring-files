@@ -1,0 +1,332 @@
+#!/usr/bin/python3 -I
+"""Brings your files and browser bookmarks over from the classic system on another drive (inside this computer, or its old
+disk plugged in over USB). Copies only: the old drive isn't changed, nothing here is overwritten, and starting it again
+goes on where it stopped. Saved passwords can't be read from outside the old system, so it never looks at them.
+
+  fennek-bring-files                        ask what to bring, then copy it to "Files from NAME" in your home folder
+  fennek-bring-files --found                the names of the people whose files are there, one per line
+  fennek-bring-files --copy ACCOUNT TARGET  no questions: everything from one account folder (the VM test)
+  fennek-bring-files --selftest
+"""
+import fcntl, fnmatch, html, json, os, re, shutil, sqlite3, subprocess, sys, tempfile
+from pathlib import Path
+
+NOT_PEOPLE = {"public", "default", "default user", "all users", "defaultuser0", "wdagutilityaccount"}
+FOLDERS = ("Desktop", "Documents", "Pictures", "Music", "Videos", "Downloads")
+JUNK = ("desktop.ini", "Thumbs.db", "~$*", "$RECYCLE.BIN")
+OWN_LINKS = {"My Music", "My Pictures", "My Videos"}   # the old system's own, in every Documents folder
+KEEP_FREE = 2 * 1024 ** 3
+CHROMIUM = {"Chrome": "Local/Google/Chrome/User Data", "Edge": "Local/Microsoft/Edge/User Data", "Vivaldi": "Local/Vivaldi/User Data",
+            "Brave": "Local/BraveSoftware/Brave-Browser/User Data", "Opera": "Roaming/Opera Software/Opera Stable"}
+
+
+def tr(msg, *args):
+    import gettext
+    s = gettext.translation("fennek", fallback=True).gettext(msg)
+    for i, a in enumerate(args, 1):
+        s = s.replace(f"%{i}", str(a))
+    return s
+
+
+def real_dir(p):
+    try:
+        return p.is_dir() and not p.is_symlink()
+    except OSError:
+        return False
+
+
+def listing(p):
+    try:
+        return sorted(p.iterdir())
+    except OSError:
+        return []
+
+
+def roots():
+    """Where the open drives with a classic system on them are."""
+    out = subprocess.run(["findmnt", "-J", "-l", "-o", "TARGET,FSTYPE"], capture_output=True, text=True).stdout
+    mounts = json.loads(out or "{}").get("filesystems", [])
+    return [Path(m["target"]) for m in mounts if m["fstype"] in ("ntfs", "ntfs3", "fuseblk")
+            and real_dir(Path(m["target"], "Windows")) and real_dir(Path(m["target"], "Users"))]
+
+
+def folders(account):
+    """The folders worth bringing. Cloud folders too: the classic system often moves Desktop and Documents into one."""
+    return [p for p in [account / f for f in FOLDERS] + [p for p in listing(account) if p.name.startswith("OneDrive")]
+            if real_dir(p) and any(not junk(c.name) and not c.is_symlink() for c in listing(p))]
+
+
+def accounts(root):
+    return [p for p in listing(root / "Users") if p.name.lower() not in NOT_PEOPLE and real_dir(p) and folders(p)]
+
+
+def junk(name):
+    return any(fnmatch.fnmatchcase(name, j) for j in JUNK)
+
+
+def count(src, dst):
+    """Bytes still to copy, and how many files can't be: what's kept only in the cloud shows up here as a broken link."""
+    size = skipped = 0
+    for top, dirs, files in os.walk(src):
+        dirs[:] = [d for d in dirs if not junk(d)]
+        for f in files:
+            p = os.path.join(top, f)
+            if junk(f):
+                continue
+            if os.path.islink(p):
+                skipped += f not in OWN_LINKS
+            elif not os.path.lexists(os.path.join(dst, os.path.relpath(p, src))):
+                try:
+                    size += os.lstat(p).st_size
+                except OSError:
+                    pass   # rsync says so too, and is counted there
+    return size, skipped
+
+
+def copy(src, dst, progress=lambda done: True):
+    """-> files that couldn't be read, or None when it stopped (Cancel, a full disk). progress(bytes so far) says whether to go on."""
+    dst.mkdir(parents=True, exist_ok=True)
+    # No links (they'd point at this computer's own files) and nothing arrives runnable, whatever the old drive says.
+    cmd = ["rsync", "-rt", "--no-links", "--ignore-existing", "--chmod=D755,F644", "--info=progress2"]
+    cmd += [f"--exclude={j}" for j in JUNK] + ["--", f"{src}/", f"{dst}/"]
+    with tempfile.TemporaryFile("w+", errors="replace") as err:
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=err, text=True, errors="replace",
+                             env={**os.environ, "LC_ALL": "C.UTF-8"})
+        for line in p.stdout:
+            m = re.match(r"\s*([\d,]+)\s+\d+%", line)
+            if m and not progress(int(m[1].replace(",", ""))):
+                p.terminate()
+                p.wait()
+                return None
+        rc = p.wait()
+        err.seek(0)
+        failed = sum(line.startswith("rsync: [sender]") for line in err)
+    if rc not in (0, 23, 24):   # 23 and 24: some files couldn't be read, the rest is there
+        return None
+    return failed or (1 if rc else 0)
+
+
+# Bookmarks -> the one file every browser can import. A tree is [(title, address or a list of the same)].
+def web_page(tree):
+    def part(nodes):
+        for title, what in nodes:
+            if isinstance(what, list):
+                yield f"<DT><H3>{html.escape(title)}</H3>\n<DL><p>\n"
+                yield from part(what)
+                yield "</DL><p>\n"
+            elif re.match(r"https?://", what, re.I):
+                yield f'<DT><A HREF="{html.escape(what)}">{html.escape(title or what)}</A>\n'
+    return ('<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n'
+            "<TITLE>Bookmarks</TITLE>\n<H1>Bookmarks</H1>\n<DL><p>\n" + "".join(part(tree)) + "</DL><p>\n")
+
+
+def chromium(file):
+    def node(n):
+        return str(n.get("name", "")), [node(c) for c in n["children"]] if "children" in n else str(n.get("url", ""))
+    top = json.loads(file.read_text(encoding="utf-8"))["roots"].values()
+    return [node(n) for n in top if isinstance(n, dict) and n.get("children")]
+
+
+def firefox(file):
+    with tempfile.TemporaryDirectory() as t:   # a copy: opening it could write to the old drive
+        for end in ("", "-wal"):
+            if os.path.isfile(f"{file}{end}"):
+                shutil.copyfile(f"{file}{end}", f"{t}/places.sqlite{end}")
+        db = sqlite3.connect(f"{t}/places.sqlite")
+        try:
+            rows = db.execute("SELECT b.id, b.parent, b.type, b.title, p.url, b.guid FROM moz_bookmarks b "
+                              "LEFT JOIN moz_places p ON p.id = b.fk ORDER BY b.parent, b.position").fetchall()
+        finally:
+            db.close()
+    below = {}
+    for r in rows:
+        below.setdefault(r[1], []).append(r)
+
+    def part(parent):
+        return [(r[3] or "", part(r[0]) if r[2] == 2 else r[4] or "") for r in below.get(parent, []) if r[2] in (1, 2)]
+    root = next(r[0] for r in rows if r[5] == "root________")
+    return [(title, what) for (title, what), r in zip(part(root), below[root]) if what and r[5] != "tags________"]
+
+
+def bookmarks(account, target):
+    """Writes one file per browser profile that has any -> their names."""
+    found = []
+    for browser, where in CHROMIUM.items():
+        base = account / "AppData" / where
+        found += [(browser, chromium, p / "Bookmarks") for p in [base, base / "Default", *sorted(base.glob("Profile *"))]]
+    found += [("Firefox", firefox, p) for p in sorted((account / "AppData/Roaming/Mozilla/Firefox/Profiles").glob("*/places.sqlite"))]
+    made = []
+    for browser, read, file in found:
+        try:
+            page = web_page(read(file)) if file.is_file() else ""
+        except Exception as e:   # a damaged or strange file from another disk costs only its own bookmarks
+            print(f"{file}: {e}", file=sys.stderr)
+            continue
+        if "<A HREF" not in page:
+            continue
+        n = sum(m.startswith(f"Bookmarks from {browser}") for m in made)
+        made.append(f"Bookmarks from {browser}{f' {n + 1}' if n else ''}.html")
+        target.mkdir(parents=True, exist_ok=True)
+        (target / made[-1]).write_text(page, encoding="utf-8")
+    return made
+
+
+def kdialog(*args):
+    r = subprocess.run(["kdialog", "--title", tr("Bring files from your old system"), *args], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
+    return r.returncode, r.stdout.strip()
+
+
+class Bar:
+    """A progress window with Cancel."""
+    def __init__(self, text):
+        self.ref = kdialog("--progressbar", text, "100")[1].split()
+        self.last = None
+        self.call("showCancelButton", "b", "true")
+
+    def call(self, method, *args):
+        return subprocess.run(["busctl", "--user", "call", *self.ref, "org.kde.kdialog.ProgressDialog", method, *args],
+                              capture_output=True, text=True)
+
+    def show(self, percent):
+        """-> go on? A closed window is a Cancel too."""
+        if percent != self.last:
+            self.last = percent
+            subprocess.run(["busctl", "--user", "set-property", *self.ref, "org.kde.kdialog.ProgressDialog", "value", "i", str(percent)],
+                           capture_output=True)
+        r = self.call("wasCancelled")
+        return r.returncode == 0 and "true" not in r.stdout
+
+
+def gib(n):
+    return f"{n / 1024 ** 3:.1f}"
+
+
+def main():
+    lock = open(os.path.join(os.environ["XDG_RUNTIME_DIR"], "fennek-bring-files.lock"), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        return 0   # already open
+    people = [a for r in roots() for a in accounts(r)]
+    if not people:
+        kdialog("--msgbox", tr("No files from another system were found.\n\nIf they are on a drive you can plug in, plug it in and open it "
+                               "in Files first. A locked drive opens from its tile on the Home page in Files."))
+        return 1
+    items = [(a, f) for a in people for f in folders(a)]
+    rows = [x for i, (a, f) in enumerate(items)
+            for x in (str(i), f"{a.name}: {f.name}" if len(people) > 1 else f.name, "off" if f.name == "Downloads" else "on")]
+    rc, picked = kdialog("--separate-output", "--checklist", tr("What should come along? It's copied: your old system keeps everything. "
+                                                                "Browser bookmarks come too."), *rows)
+    items = [items[int(i)] for i in picked.split() if i.isdigit()]
+    if rc or not items:
+        return 1
+    home = Path.home()
+
+    def target(account):
+        return home / tr("Files from %1", account.name)
+    bar = Bar(tr("Looking at how much there is..."))
+    todo, skipped = [], 0
+    for a, f in items:
+        size, links = count(f, target(a) / f.name)
+        todo.append((a, f, size))
+        skipped += links
+        if not bar.show(0):
+            return 1
+    total = sum(size for _, _, size in todo)
+    free = shutil.disk_usage(home).free - KEEP_FREE
+    if total > free:
+        bar.call("close")
+        kdialog("--sorry", tr("These folders need %1 GB, and %2 GB is free here. Choose fewer of them.", gib(total), gib(max(free, 0))))
+        return 1
+    # A long copy shouldn't end with the computer asleep. Ends with this program.
+    subprocess.Popen(["systemd-inhibit", "--what=idle", "--who=Fennek OS", "--why=Copying files", "tail", f"--pid={os.getpid()}", "-f", "/dev/null"],
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    before = 0
+    for a, f, size in todo:
+        bar.call("setLabelText", "s", tr("Copying %1... You can keep working.", f.name))
+        failed = copy(f, target(a) / f.name, lambda done: bar.show(min(99, (before + done) * 100 // max(total, 1))))
+        if failed is None:
+            bar.call("close")
+            kdialog("--msgbox", tr("Stopped. What's already copied stays; start this again to go on."))
+            return 1
+        skipped += failed
+        before += size
+    chosen = list(dict.fromkeys(a for a, _ in items))
+    marks = [m for a in chosen for m in bookmarks(a, target(a))]
+    bar.call("close")
+    text = tr("Done. Your files are in \"%1\" in your home folder.", target(chosen[0]).name)
+    if marks:
+        text += "\n\n" + tr("Your bookmarks are there as a web page. To add them to Firefox, press Ctrl+Shift+O in it, then choose "
+                            "Import and Backup, Import Bookmarks from HTML.")
+    if skipped:
+        text += "\n\n" + tr("Not copied: %1 files that can't be read from here. Most often they are kept only in the cloud: get them from "
+                            "its website.", skipped)
+    for p in [p for a in chosen for p in listing(a) if p.name.startswith("OneDrive") and p.is_symlink()]:
+        text += "\n\n" + tr("The cloud folder \"%1\" can't be opened from here: get its files from its website. Desktop and Documents may be "
+                            "in it.", p.name)
+    kdialog("--msgbox", text)
+    subprocess.Popen(["dolphin", "--new-window", str(target(chosen[0]))], start_new_session=True)
+    return 0
+
+
+def selftest():
+    with tempfile.TemporaryDirectory() as t:
+        root, out = Path(t, "c"), Path(t, "out")
+        anna = root / "Users/Anna"
+        docs = anna / "Documents"
+        for d in (docs / "Work", anna / "Music", anna / "OneDrive - Home/Desktop", root / "Users/Public/Documents"):
+            d.mkdir(parents=True)
+        (docs / "Work/letter.txt").write_text("hello")
+        (docs / "Work/letter.txt").chmod(0o777)
+        (docs / "desktop.ini").write_text("x")
+        (docs / "cloud.docx").symlink_to("unsupported reparse tag")
+        (docs / "My Music").symlink_to(anna / "Music")
+        (anna / "Music/desktop.ini").write_text("x")
+        (anna / "OneDrive - Home/Desktop/a.txt").write_text("a")
+        (root / "Users/Public/Documents/p.txt").write_text("p")
+        (root / "Users/All Users").symlink_to("/etc")
+        assert accounts(root) == [anna]
+        assert [f.name for f in folders(anna)] == ["Documents", "OneDrive - Home"]
+        assert count(docs, out / "Documents") == (5, 1), count(docs, out / "Documents")
+        assert copy(docs, out / "Documents") == 0
+        letter = out / "Documents/Work/letter.txt"
+        assert sorted(p.name for p in out.rglob("*")) == ["Documents", "Work", "letter.txt"] and letter.stat().st_mode & 0o777 == 0o644
+        letter.write_text("changed here")
+        assert copy(docs, out / "Documents") == 0 and letter.read_text() == "changed here" and count(docs, out / "Documents")[0] == 0
+        c = anna / "AppData/Local/Google/Chrome/User Data/Default"
+        c.mkdir(parents=True)
+        url = {"type": "url", "name": "A <b> & c", "url": 'https://e.org/?a="1"'}
+        (c / "Bookmarks").write_text(json.dumps({"roots": {"bookmark_bar": {"name": "Bar", "children": [
+            url, {"name": "Deep", "children": [{**url, "url": "javascript:alert(1)"}]}]}, "sync_transaction_version": "1"}}))
+        e = anna / "AppData/Local/Microsoft/Edge/User Data/Default"
+        e.mkdir(parents=True)
+        (e / "Bookmarks").write_text("not json")
+        f = anna / "AppData/Roaming/Mozilla/Firefox/Profiles/x.default"
+        f.mkdir(parents=True)
+        db = sqlite3.connect(f / "places.sqlite")
+        db.executescript("""CREATE TABLE moz_places(id, url); CREATE TABLE moz_bookmarks(id, type, fk, parent, position, title, guid);
+            INSERT INTO moz_places VALUES(7, 'https://fox.example/');
+            INSERT INTO moz_bookmarks VALUES(1,2,NULL,0,0,'','root________'),(2,2,NULL,1,0,'menu','menu________'),
+            (3,2,NULL,1,1,'tags','tags________'),(4,1,7,2,0,'Fox','aaaaaaaaaaaa'),(5,1,7,3,0,'tagged','bbbbbbbbbbbb');""")
+        db.close()
+        sys.stderr = open(os.devnull, "w")   # the damaged one is said there
+        assert bookmarks(anna, out) == ["Bookmarks from Chrome.html", "Bookmarks from Firefox.html"]
+        page = (out / "Bookmarks from Chrome.html").read_text()
+        assert '<A HREF="https://e.org/?a=&quot;1&quot;">A &lt;b&gt; &amp; c</A>' in page and "javascript" not in page and "Deep" in page
+        page = (out / "Bookmarks from Firefox.html").read_text()
+        assert ">Fox</A>" in page and "tagged" not in page
+    print("selftest ok")
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--selftest"]:
+        selftest()
+    elif sys.argv[1:] == ["--found"]:
+        print("\n".join(dict.fromkeys(a.name for r in roots() for a in accounts(r))))
+    elif len(sys.argv) == 4 and sys.argv[1] == "--copy":
+        account, to = Path(sys.argv[2]), Path(sys.argv[3])
+        bad = [f.name for f in folders(account) if copy(f, to / f.name) != 0]
+        print("\n".join(bookmarks(account, to)))
+        sys.exit(1 if bad else 0)
+    else:
+        sys.exit(main())

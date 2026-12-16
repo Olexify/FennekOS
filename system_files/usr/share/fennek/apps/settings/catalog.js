@@ -113,6 +113,7 @@ var categories = [
    {"name": "Go back", "cmd": "fennek-go-back", "icon": "fennek-set-goback", "desc": "Undo the last update, keep your files"},
    {"name": "Reset desktop settings", "cmd": "/usr/libexec/fennek-reset-settings", "icon": "fennek-set-restore", "desc": "Back to how Fennek OS starts, keep your files and apps", "keys": "reset this pc factory defaults fresh start keep my files"},
    {"name": "Backup", "icon": "fennek-set-backup", "desc": "Copy your folders to a USB drive", "page": "backup"},
+   {"name": "Bring files from your old system", "cmd": "/usr/libexec/fennek-bring-files", "icon": "fennek-set-bringfiles", "desc": "Copies your folders and bookmarks from its drive", "keys": "migrate transfer import old computer pc bookmarks documents pictures"},
    {"name": "Support Fennek OS", "icon": "fennek-set-support", "desc": "Free and made by one person: how to help", "page": "support", "keys": "support donate patreon monobank crypto"}
   ]}
 ]
