@@ -415,6 +415,28 @@ grep -qx 'Name\[uk\]=Налаштування' /usr/share/applications/fennek-se
 [ -s /usr/share/locale/uk/LC_MESSAGES/fennek.mo ] && grep -q 'translationDomain: "fennek"' /usr/share/fennek/apps/run/main.qml && grep -q 'translationDomain: "fennek"' /usr/share/fennek/apps/updates/Page.qml && grep -q 'translationDomain: "fennek"' /usr/share/fennek/apps/settings/main.qml && grep -q 'translationDomain: "fennek"' /usr/share/fennek/apps/taskmanager/main.qml && grep -q 'translationDomain: "fennek"' /usr/share/fennek/apps/quarantine/Page.qml && grep -q 'translationDomain: "fennek"' /usr/share/fennek/apps/backup/Page.qml && grep -q 'translationDomain: "fennek"' /usr/share/fennek/apps/permissions/Page.qml && grep -q 'translationDomain: "fennek"' /usr/share/fennek/apps/personalize/Page.qml && grep -q 'translationDomain: "fennek"' /usr/share/fennek/apps/welcome/main.qml && grep -q 'translationDomain: "fennek"' /usr/share/fennek/apps/live/main.qml && [ -z "$(grep -L 'translationDomain: "fennek"' /usr/share/fennek/apps/*/*.qml)" ] && grep -q 'Guten Morgen' /usr/share/sddm/themes/fennek/Main.qml && grep -aq 'Fennek OS installieren' /usr/share/locale/de/LC_MESSAGES/fennek.mo || fail "Fennek's own windows in Ukrainian (Launch)"
 [ "$(LC_ALL=de_DE.UTF-8 gettext -d fennek -- "Backed up.")" = "Gesichert." ] && [ "$(LC_ALL=de_DE.UTF-8 gettext -d fennek -- "Local Disk")" = "Lokaler Datenträger" ] && [ "$(LC_ALL=de_DE.UTF-8 ngettext -d fennek -- "%1 file" "%1 files" 2)" = "%1 Dateien" ] || fail "Fennek's own windows in German: $(LC_ALL=de_DE.UTF-8 gettext -d fennek -- "Backed up." 2>&1)"
 for w in actioncenter searchbox clock keyboard; do [ -s "/usr/share/locale/uk/LC_MESSAGES/plasma_applet_org.fennek.$w.mo" ] || fail "$w widget in Ukrainian"; done
+python3 - <<'PY' || fail "a text in Fennek's own windows or panels has no Ukrainian or German translation"
+import ast, gettext, glob, re
+lit = r'"(?:[^"\\]|\\.)*"'
+joined = lit + r'(?:\s*\+\s*' + lit + ')*'
+def texts(src, call):
+    for m in re.finditer(call + r'\(\s*(?:"fennek",\s*)?(' + joined + r')\s*[,)]', src):
+        yield "".join(ast.literal_eval(x) for x in re.findall(lit, m.group(1)))
+bad, n = [], 0
+for lang in ("uk", "de"):
+    def catalog(domain): return gettext.translation(domain, "/usr/share/locale", [lang])._catalog
+    main = catalog("fennek")
+    for f in glob.glob("/usr/share/fennek/apps/**/*.qml", recursive=True) + glob.glob("/usr/share/plasma/*/org.fennek.*/contents/**/*.qml", recursive=True):
+        src = open(f).read()
+        widget = re.search(r"/plasmoids/(org\.fennek\.\w+)/", f)
+        checks = [(main, r'\btr\.i18np?'), (main, r'\bi18ndp?(?=\(\s*"fennek")')]
+        if widget and re.search(r'(?<![\w.])i18np?\(', src): checks.append((catalog("plasma_applet_" + widget.group(1)), r'(?<![\w.])i18np?'))
+        for cat, call in checks:
+            for t in texts(src, call):
+                n += 1
+                if t not in cat and (t, 0) not in cat: bad.append(f"{lang} {f}: {t}")
+assert n > 500 and not bad, (n, bad)
+PY
 [ -s /usr/share/locale/uk/LC_MESSAGES/plasma_applet_org.fennek.actioncenter.mo ] && grep -q 'i18n("Clipboard")' /usr/share/plasma/plasmoids/org.fennek.actioncenter/contents/ui/main.qml || fail "action center in Ukrainian"
 [ "$(ls /usr/share/fennek/timezone-tiles | wc -l)" = 341 ] && d=$(echo /usr/lib*/qt6/qml/org/kde/plasma/workspace/timezoneselector) && grep -q '"/usr/share/fennek/timezone-tiles"' "$d/TimezoneSelector.qml" && ! grep -q '^prefer ' "$d/qmldir" || fail "time zone map: Crimea is Ukraine"
 matchpathcon -n /var/home/anna | grep -q user_home_dir_t || fail "a new account's home folder gets its proper label (else creating an account is refused)"

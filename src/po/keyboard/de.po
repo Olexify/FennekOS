@@ -1,0 +1,13 @@
+# Fennek OS keyboard widget, German.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Click to choose a language"
+msgstr "Klicken, um eine Sprache zu wählen"
+
+msgid "Configure keyboard layouts…"
+msgstr "Tastaturbelegungen einrichten…"
+
+msgid "Language preferences"
+msgstr "Spracheinstellungen"

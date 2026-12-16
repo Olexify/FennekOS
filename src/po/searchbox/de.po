@@ -1,0 +1,82 @@
+# Fennek OS searchbox widget, German.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Search"
+msgstr "Suche"
+
+msgid "Apps, files and settings"
+msgstr "Apps, Dateien und Einstellungen"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "Apps"
+msgstr "Apps"
+
+msgid "Documents"
+msgstr "Dokumente"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Folders"
+msgstr "Ordner"
+
+msgid "Calculator"
+msgstr "Rechner"
+
+msgid "Web"
+msgstr "Web"
+
+msgid "Commands"
+msgstr "Befehle"
+
+msgid "Any time"
+msgstr "Beliebige Zeit"
+
+msgid "Today"
+msgstr "Heute"
+
+msgid "This week"
+msgstr "Diese Woche"
+
+msgid "This month"
+msgstr "Diesen Monat"
+
+msgid "Files"
+msgstr "Dateien"
+
+msgid "Store"
+msgstr "Store"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Text Editor"
+msgstr "Texteditor"
+
+msgid "Type here to search"
+msgstr "Zum Suchen hier tippen"
+
+msgid "Large files"
+msgstr "Große Dateien"
+
+msgid "Top apps"
+msgstr "Top-Apps"
+
+msgid "Recent"
+msgstr "Zuletzt"
+
+msgid "Show in folder"
+msgstr "Im Ordner anzeigen"
+
+msgid "More"
+msgstr "Mehr"
+
+msgid "No results for “%1”"
+msgstr "Keine Ergebnisse für „%1“"
+
+msgid "Nothing opened recently"
+msgstr "Zuletzt nichts geöffnet"

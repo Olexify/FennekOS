@@ -1,0 +1,10 @@
+# Fennek OS clock widget, German.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Date and time settings"
+msgstr "Datums- und Uhrzeiteinstellungen"
+
+msgid "Open calendar"
+msgstr "Kalender öffnen"

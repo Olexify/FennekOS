@@ -1,0 +1,58 @@
+# Fennek OS action center, German.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Action center"
+msgstr "Info-Center"
+
+msgid "No new notifications"
+msgstr "Keine neuen Benachrichtigungen"
+
+msgid "Notifications"
+msgstr "Benachrichtigungen"
+
+msgid "Clipboard"
+msgstr "Zwischenablage"
+
+msgid "Clear all"
+msgstr "Alle löschen"
+
+msgid "Nothing copied yet"
+msgstr "Noch nichts kopiert"
+
+msgid "Text and pictures you copy, and your snips, show up here"
+msgstr "Kopierte Texte, Bilder und Bildschirmausschnitte erscheinen hier"
+
+msgid "Wi-Fi"
+msgstr "WLAN"
+
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+msgid "Airplane mode"
+msgstr "Flugmodus"
+
+msgid "Do not disturb"
+msgstr "Nicht stören"
+
+msgid "Battery saver"
+msgstr "Stromsparmodus"
+
+msgid "Night light"
+msgstr "Nachtlicht"
+
+msgid "Dark mode"
+msgstr "Dunkelmodus"
+
+msgid "Screenshot"
+msgstr "Bildschirmfoto"
+
+msgid "All settings"
+msgstr "Alle Einstellungen"
+
+msgid "%1 new"
+msgid_plural "%1 new"
+msgstr[0] "%1 neu"
+msgstr[1] "%1 neu"
