@@ -1,4 +1,4 @@
-// Fennek OS widget style ("Fennek"): Breeze, with Fennek's own buttons, drop-downs, text boxes, tick boxes and sliders (button() and below; Qt Quick windows
+// Fennek OS widget style ("Fennek"): Breeze, with Fennek's own buttons, drop-downs, text boxes, tick boxes, sliders, progress bars and menus (button() and below; Qt Quick windows
 // paint theirs through this style too, so every window matches), plus classic-desktop habits. The mouse wheel over a
 // drop-down, number box or slider scrolls the page around it, unless you clicked into that control first.
 // (Breeze's own behaviour changes the value of whatever happens to be under the pointer while scrolling.)
@@ -19,6 +19,7 @@
 #include <QStylePlugin>
 #include <QKeyEvent>
 #include <QPainter>
+#include <QPainterPath>
 #include <cmath>
 #include <QStyleOption>
 
@@ -124,6 +125,45 @@ public:
                 }
             }
             QProxyStyle::drawControl(ce, &o, p, w);
+            return;
+        }
+        // Menus: a soft patch under the pointer, the words keep their colour; tick boxes like everywhere else.
+        if (const auto *m = ce == CE_MenuItem || ce == CE_MenuBarItem ? qstyleoption_cast<const QStyleOptionMenuItem *>(opt) : nullptr;
+            m && m->menuItemType != QStyleOptionMenuItem::Separator) {
+            QStyleOptionMenuItem o(*m);
+            if ((m->state & State_Enabled) && (m->state & (State_Selected | State_Sunken))) {
+                QColor patch = m->palette.color(QPalette::Active, QPalette::Highlight);
+                patch.setAlphaF(m->state & State_Sunken ? 0.42 : isDark(m->palette) ? 0.32 : 0.20);
+                p->save();
+                p->setRenderHint(QPainter::Antialiasing);
+                p->setPen(Qt::NoPen);
+                p->setBrush(patch);
+                p->drawRoundedRect(m->rect, 6, 6);
+                p->restore();
+                o.state &= ~(State_Selected | State_Sunken);
+            }
+            if (ce == CE_MenuItem && m->checkType != QStyleOptionMenuItem::NotCheckable) {
+                QStyleOption box(*m);   // where Breeze puts it
+                box.rect = visualRect(m->direction, m->rect, QRect(m->rect.left() + 4, m->rect.center().y() - 9, 20, 20));
+                box.state = (m->state & State_Enabled) | (m->checked ? State_On : State_Off);
+                mark(p, &box, m->checkType == QStyleOptionMenuItem::Exclusive);
+                o.checkType = QStyleOptionMenuItem::NotCheckable;
+            }
+            QProxyStyle::drawControl(ce, &o, p, w);
+            return;
+        }
+        if (const auto *b = ce == CE_ProgressBar ? qstyleoption_cast<const QStyleOptionProgressBar *>(opt) : nullptr;
+            b && !(b->minimum == 0 && b->maximum == 0)) {   // "busy" stays Breeze's: it moves
+            p->save();
+            p->setClipRect(QRect());   // nothing to see, but Breeze stops the movement of a bar that was busy before
+            QProxyStyle::drawControl(ce, opt, p, w);
+            p->restore();
+            progress(p, b, subElementRect(SE_ProgressBarGroove, b, w), subElementRect(SE_ProgressBarContents, b, w));
+            if (b->textVisible) {
+                QStyleOptionProgressBar o(*b);
+                o.rect = subElementRect(SE_ProgressBarLabel, b, w);
+                QProxyStyle::drawControl(CE_ProgressBarLabel, &o, p, w);
+            }
             return;
         }
         QProxyStyle::drawControl(ce, opt, p, w);
@@ -413,6 +453,29 @@ private:
                 p->setBrush(Qt::NoBrush);
                 p->drawEllipse(c, r, r);
             }
+        }
+        p->restore();
+    }
+
+    // A progress bar: the slider's track, rounded at both ends however little is done.
+    static void progress(QPainter *p, const QStyleOptionProgressBar *b, const QRect &groove, const QRect &done)
+    {
+        QPalette pal = b->palette;
+        pal.setCurrentColorGroup(QPalette::Active);
+        const bool chosen = b->state & State_Selected;   // in a selected row
+        const QColor ink = pal.color(chosen ? QPalette::HighlightedText : QPalette::WindowText);
+        const qreal r = qMin(groove.width(), groove.height()) / 2.0;
+        QPainterPath track;
+        track.addRoundedRect(groove, r, r);
+        p->save();
+        p->setRenderHint(QPainter::Antialiasing);
+        if (!(b->state & State_Enabled))
+            p->setOpacity(p->opacity() * 0.5);
+        p->fillPath(track, QColor(ink.red(), ink.green(), ink.blue(), 56));
+        if (!done.isEmpty()) {
+            QPainterPath fill;
+            fill.addRoundedRect(done, r, r);
+            p->fillPath(fill & track, chosen ? ink : pal.color(QPalette::Highlight));
         }
         p->restore();
     }
