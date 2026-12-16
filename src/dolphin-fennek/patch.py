@@ -361,4 +361,6 @@ patch("../statusbar/dolphinstatusbar.cpp",
         }
         m_label->setText(text);
     }""")
+# First window: room for four columns of big tiles beside the Information panel. Still fits a 1280x720 screen with the taskbar.
+patch("../dolphinmainwindow.cpp", "expandedTo(QSize(760, 550))", "expandedTo(QSize(1060, 640)) /* Fennek OS */")
 print("dolphin: Fennek changes applied")
