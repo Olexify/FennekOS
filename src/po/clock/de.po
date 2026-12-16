@@ -8,3 +8,9 @@ msgstr "Datums- und Uhrzeiteinstellungen"
 
 msgid "Open calendar"
 msgstr "Kalender öffnen"
+
+msgid "Previous month"
+msgstr "Vorheriger Monat"
+
+msgid "Next month"
+msgstr "Nächster Monat"

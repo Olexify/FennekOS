@@ -651,6 +651,7 @@ grep -q '^X-KDE-Shortcuts=Meta+I' /usr/share/applications/fennek-settings.deskto
 [ "$(kreadconfig6 --file /etc/xdg/powerdevilrc --group AC --group SuspendAndShutdown --key PowerButtonAction)" = 1 ] && grep -q 'PowerButtonAction 8' /usr/libexec/fennek-shortcuts-update || fail "power button: a laptop sleeps, a desktop shuts down"
 grep -q 'invokeDefaultAction' /usr/share/plasma/plasmoids/org.fennek.actioncenter/contents/ui/main.qml && grep -q 'invokeAction' /usr/share/plasma/plasmoids/org.fennek.actioncenter/contents/ui/main.qml || fail "action center: a click on a notification and its buttons"
 ls /usr/lib64/qt6/qml/org/kde/plasma/clock/qmldir >/dev/null && grep -q 'import org.kde.plasma.clock' /usr/share/plasma/plasmoids/org.fennek.clock/contents/ui/main.qml || fail "taskbar clock: follows the real time after sleep"
+[ -f /usr/lib64/qt6/plugins/plasmacalendarplugins/holidaysevents.so ] && [ -f /usr/lib64/qt6/qml/org/kde/plasma/workspace/calendar/qmldir ] || fail "taskbar clock: the calendar's holidays"
 echo "--- privacy audit ---"
 echo "enabled timers: $(systemctl list-unit-files --type=timer --state=enabled --no-legend 2>/dev/null | awk '{print $1}' | tr '\n' ' ')"
 echo "user timers:    $(ls /etc/systemd/user/timers.target.wants/ 2>/dev/null | tr '\n' ' ')"
