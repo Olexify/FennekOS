@@ -50,12 +50,12 @@ Item {
             RowLayout {
                 Kirigami.Heading { text: tr.i18n("App history"); level: 1; type: Kirigami.Heading.Type.Primary; Layout.fillWidth: true }
                 Repeater {
-                    model: [[1, "1 hour"], [8, "8 hours"], [24, "24 hours"], [168, "7 days"]]
+                    model: [1, 8, 24, 168]
                     QQC2.Button {
-                        text: modelData[1]
+                        text: modelData < 168 ? tr.i18np("%1 hour", "%1 hours", modelData) : tr.i18np("%1 day", "%1 days", modelData / 24)
                         checkable: true
-                        checked: root.hours === modelData[0]
-                        onClicked: root.hours = modelData[0]
+                        checked: root.hours === modelData
+                        onClicked: root.hours = modelData
                     }
                 }
             }

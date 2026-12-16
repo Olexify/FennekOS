@@ -11,7 +11,7 @@ PlasmoidItem {
     id: root
     preferredRepresentation: fullRepresentation
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
-    toolTipMainText: "Show desktop"
+    toolTipMainText: i18nd("fennek", "Show desktop")
 
     P5Support.DataSource {
         id: run

@@ -2052,3 +2052,60 @@ msgid_plural "%1 parts"
 msgstr[0] "%1 частина"
 msgstr[1] "%1 частини"
 msgstr[2] "%1 частин"
+
+msgid "Show desktop"
+msgstr "Показати стільницю"
+
+msgid "Window overview"
+msgstr "Огляд вікон"
+
+msgid "See all open windows (Super+W)"
+msgstr "Показати всі відкриті вікна (Super+W)"
+
+msgid "Fennek desert"
+msgstr "Пустеля Fennek"
+
+msgid "Matches the picture"
+msgstr "Відповідає зображенню"
+
+msgid "Falling petals"
+msgstr "Падіння пелюсток"
+
+msgid "Drifting lights"
+msgstr "Плавні вогники"
+
+msgid "Still"
+msgstr "Без руху"
+
+msgid "Picture:"
+msgstr "Зображення:"
+
+msgid "Your own picture…"
+msgstr "Власне зображення…"
+
+msgid "Motion:"
+msgstr "Рух:"
+
+msgid "Keep moving on battery"
+msgstr "Продовжувати рух на батареї"
+
+msgid "Off: on battery the picture stands still, to save power."
+msgstr "Вимкнено: на батареї зображення не рухається, щоб заощадити заряд."
+
+msgid "Choose a picture"
+msgstr "Виберіть зображення"
+
+msgid "Downloading %1…"
+msgstr "Завантаження %1…"
+
+msgid "%1 hour"
+msgid_plural "%1 hours"
+msgstr[0] "%1 година"
+msgstr[1] "%1 години"
+msgstr[2] "%1 годин"
+
+msgid "%1 day"
+msgid_plural "%1 days"
+msgstr[0] "%1 день"
+msgstr[1] "%1 дні"
+msgstr[2] "%1 днів"

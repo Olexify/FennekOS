@@ -2044,3 +2044,58 @@ msgid "%1 part"
 msgid_plural "%1 parts"
 msgstr[0] "%1 Teil"
 msgstr[1] "%1 Teile"
+
+msgid "Show desktop"
+msgstr "Arbeitsfläche anzeigen"
+
+msgid "Window overview"
+msgstr "Fensterübersicht"
+
+msgid "See all open windows (Super+W)"
+msgstr "Alle offenen Fenster anzeigen (Super+W)"
+
+msgid "Fennek desert"
+msgstr "Fennek-Wüste"
+
+msgid "Matches the picture"
+msgstr "Passend zum Bild"
+
+msgid "Falling petals"
+msgstr "Fallende Blütenblätter"
+
+msgid "Drifting lights"
+msgstr "Schwebende Lichter"
+
+msgid "Still"
+msgstr "Ohne Bewegung"
+
+msgid "Picture:"
+msgstr "Bild:"
+
+msgid "Your own picture…"
+msgstr "Eigenes Bild…"
+
+msgid "Motion:"
+msgstr "Bewegung:"
+
+msgid "Keep moving on battery"
+msgstr "Bewegung im Akkubetrieb beibehalten"
+
+msgid "Off: on battery the picture stands still, to save power."
+msgstr "Aus: Im Akkubetrieb bleibt das Bild stehen, um Strom zu sparen."
+
+msgid "Choose a picture"
+msgstr "Bild auswählen"
+
+msgid "Downloading %1…"
+msgstr "%1 wird heruntergeladen…"
+
+msgid "%1 hour"
+msgid_plural "%1 hours"
+msgstr[0] "%1 Stunde"
+msgstr[1] "%1 Stunden"
+
+msgid "%1 day"
+msgid_plural "%1 days"
+msgstr[0] "%1 Tag"
+msgstr[1] "%1 Tage"

@@ -10,8 +10,8 @@ PlasmoidItem {
     id: root
     preferredRepresentation: fullRepresentation
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
-    toolTipMainText: "Window overview"
-    toolTipSubText: "See all open windows (Super+W)"
+    toolTipMainText: i18nd("fennek", "Window overview")
+    toolTipSubText: i18nd("fennek", "See all open windows (Super+W)")
 
     P5Support.DataSource {
         id: run
