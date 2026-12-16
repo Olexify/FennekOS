@@ -1,6 +1,6 @@
 {
  "repo": "Olexify/FennekWallpapers",
- "commit": "e5f7a8e797b8ba87a83e2c7761033816d6872105",
+ "commit": "8f5765cd5177f3561e1b208c5f61919cfea8e19e",
  "wallpapers": [
   {
    "id": "Amber",
@@ -39,6 +39,30 @@
    "preview_sha256": "c75d2478ab87f905c76051dc5a248af4a3867e35a5c4f9b51a7ec177491ccaf7"
   },
   {
+   "id": "First-Snow",
+   "name": "First Snow",
+   "file": "First-Snow.jpg",
+   "bytes": 2360683,
+   "width": 3840,
+   "height": 2160,
+   "sha256": "cbf61d4f963b1a1c26023d09ad4306a7e686f4af11ff4d26d2395892dd4f206c",
+   "preview": "previews/First-Snow.jpg",
+   "preview_bytes": 14566,
+   "preview_sha256": "40970ea57bbb2a5f55a295542c59c41a43eb4da080da69eeaadc04afc846aba0"
+  },
+  {
+   "id": "Harbour-Fox",
+   "name": "Harbour Fox",
+   "file": "Harbour-Fox.jpg",
+   "bytes": 2240033,
+   "width": 3840,
+   "height": 2160,
+   "sha256": "79868a327fc4f57d564fef9e747cd7cedca58fe98c07bb5dddb680cfd3f4e3d5",
+   "preview": "previews/Harbour-Fox.jpg",
+   "preview_bytes": 14674,
+   "preview_sha256": "e7f5f93add4d573dd60494b43dda1ca3fd8dfa541c7db9a508ec754db507c352"
+  },
+  {
    "id": "Leonote-Graph",
    "name": "Leonote Graph",
    "file": "Leonote-Graph.jpg",
@@ -73,6 +97,18 @@
    "preview": "previews/Leonote-Paper.jpg",
    "preview_bytes": 10733,
    "preview_sha256": "c225933642a5922b1f85251b86d69364b4d7d3312a3edd934cb0fca65eaf2e39"
+  },
+  {
+   "id": "Night-Dunes",
+   "name": "Night Dunes",
+   "file": "Night-Dunes.jpg",
+   "bytes": 1774121,
+   "width": 3840,
+   "height": 2160,
+   "sha256": "f1b9d988e00b77e28e3014ab0a00d41bbf200950a4fb9b720ed8daebe0f3411c",
+   "preview": "previews/Night-Dunes.jpg",
+   "preview_bytes": 6009,
+   "preview_sha256": "9711726f796a64de0dba8dda626e58b4ddeff7495107c986fd2ec2dee2eb5262"
   },
   {
    "id": "Royal",
