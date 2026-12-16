@@ -348,8 +348,17 @@ for old, new in [
     assert t.count(old) == 1, "popup.cpp: " + old[:60]
     t = t.replace(old, new)
 popup.write_text(t, encoding="utf-8")
-# A drive's name is two lines on the Home page ("Local Disk", then its free space); the status bar has one.
+# A drive's name is two lines on the Home page ("Local Disk", then its free space); the status bar has one,
+# and no room for the "(Points to /run/media/...)" KDE adds.
 patch("../statusbar/dolphinstatusbar.cpp",
       "m_label->setText(m_hoveredItemText.isEmpty() ? m_defaultText : m_hoveredItemText);",
-      "m_label->setText(QString(m_hoveredItemText.isEmpty() ? m_defaultText : m_hoveredItemText).replace(QChar(0x2028), QStringLiteral(\", \")));")
+      """{
+        QString text = m_hoveredItemText.isEmpty() ? m_defaultText : m_hoveredItemText;
+        if (const auto line = text.indexOf(QChar(0x2028)); line >= 0) {
+            if (const auto path = text.indexOf(QLatin1String(" ("), line); path >= 0)
+                text.truncate(path);
+            text.replace(line, 1, QStringLiteral(", "));
+        }
+        m_label->setText(text);
+    }""")
 print("dolphin: Fennek changes applied")
