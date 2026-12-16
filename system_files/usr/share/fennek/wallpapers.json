@@ -39,18 +39,6 @@
    "preview_sha256": "c75d2478ab87f905c76051dc5a248af4a3867e35a5c4f9b51a7ec177491ccaf7"
   },
   {
-   "id": "Kitsumi-Night",
-   "name": "Kitsumi Night",
-   "file": "Kitsumi-Night.jpg",
-   "bytes": 306180,
-   "width": 1672,
-   "height": 941,
-   "sha256": "445d17b413a9aabafc99d9b602f580c735432620481a7450cc87f8e184876049",
-   "preview": "previews/Kitsumi-Night.jpg",
-   "preview_bytes": 29128,
-   "preview_sha256": "a9916ad393271f6fcc911011bfa34ee252ce26bcb6866309f99c00f56b93a30a"
-  },
-  {
    "id": "Leonote-Graph",
    "name": "Leonote Graph",
    "file": "Leonote-Graph.jpg",

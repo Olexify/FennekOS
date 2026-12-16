@@ -177,7 +177,7 @@ for w in /usr/share/wallpapers/*; do
         *) if [ -L "$w" ]; then rm -f "$w"; else mv "$w" /usr/share/wallpapers/More/; fi ;;   # links: aliases of pictures now in More
     esac
 done
-# Extra wallpapers and theme backgrounds (Fennek Classic, Leonote, Amber, Sakura, Royal, Arcade, Kitsumi Night) are
+# Extra wallpapers and theme backgrounds (Fennek Classic, Leonote, Amber, Sakura, Royal, Arcade) are
 # not part of the system: github.com/Olexify/FennekWallpapers renders them from these same sources, and Personalize
 # fetches one when it is picked (fennek-wallpaper-get, pinned commit + SHA-256 in /usr/share/fennek/wallpapers.json).
 # Noto Serif stays: a typeface choice in Personalize.
