@@ -414,6 +414,10 @@ rm -f /tmp/theme-*.png
 # Icons for the dark theme: the same Fennek icons, with KDE's light-on-dark Breeze Dark behind them (plain
 # Breeze draws dark symbols, unreadable on dark windows and panels).
 fni=/usr/share/icons/Fennek; fdi=/usr/share/icons/Fennek-Dark
+# Folder icons Fennek doesn't draw itself (cloud, games, code...): without a link the lookup stops at Fennek's plain folder.
+for f in /usr/share/icons/breeze/places/64/folder-*.svg; do
+    n=${f##*/}; [ "${n%-symbolic.svg}" != "$n" ] || [ -e "$fni/scalable/places/$n" ] || ln -s "../../../breeze/places/64/$n" "$fni/scalable/places/$n"
+done
 mkdir -p "$fdi/scalable/places"
 for d in apps devices; do ln -s "../../Fennek/scalable/$d" "$fdi/scalable/$d"; done
 cp -r "$fni/scalable/actions" "$fdi/scalable/actions"

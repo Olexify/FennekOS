@@ -132,6 +132,15 @@ svg = lambda b: f'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"
 for n in ("folder", "inode-directory"):
     open(f"{base}/places/{n}.svg", "w", newline="\n").write(svg(BACK + FRONT))
 open(f"{base}/places/folder-open.svg", "w", newline="\n").write(svg(BACK + OPEN))
+# Folder colours to pick with "Change icon": the same folder, other paint (back top/bottom, front top/bottom).
+for n, (b1, b2, f1, f2) in {"red": ("#e0564f", "#b93a35", "#ff8f86", "#f0655c"), "orange": ("#ee8a35", "#cf6a18", "#ffb778", "#fb9440"),
+                            "yellow": ("#f2b43a", "#df9a1e", "#ffd76e", "#ffc23d"), "green": ("#3fae6a", "#278a4e", "#82dba0", "#52c27c"),
+                            "cyan": ("#2fa8b8", "#1d8494", "#7fdde6", "#45bfcd"), "blue": ("#3f86e0", "#2766ba", "#8cc0ff", "#5a9ff2"),
+                            "violet": ("#7d58d8", "#5f3cb6", "#b9a0ff", "#9272ee"), "magenta": ("#d35494", "#ad3873", "#ff9fca", "#ee70ab"),
+                            "brown": ("#936a4b", "#735036", "#c9a07e", "#ad8060"), "grey": ("#7d8796", "#626b79", "#b9c1cd", "#98a2b1"),
+                            "black": ("#3a404b", "#272c35", "#6a7280", "#4d545f"), "white": ("#c3cad4", "#a9b1bd", "#f4f6f9", "#dfe4ea")}.items():
+    c = svg(BACK + FRONT).replace("#f2b43a", b1).replace("#df9a1e", b2).replace("#ffd76e", f1).replace("#ffc23d", f2)
+    open(f"{base}/places/folder-{n}.svg", "w", newline="\n").write(c)
 # The main folders look the same everywhere (sidebar, file dialogs, the home folder) as on This PC.
 same = {"documents": "documents", "download": "downloads", "pictures": "pictures", "music": "music", "videos": "videos",
         "desktop": "desktop", "public": "public", "templates": "templates"}
