@@ -137,7 +137,7 @@ Rectangle {
             Image {
                 id: face
                 anchors.fill: parent
-                source: root.userIcon
+                source: /\/faces\/\.face\.icon$/.test(root.userIcon) ? "" : root.userIcon   // no picture chosen: the first letter
                 fillMode: Image.PreserveAspectCrop
                 visible: false
             }
@@ -268,15 +268,18 @@ Rectangle {
         spacing: 18
         Repeater {
             model: [
-                { label: root.tr("@action:button Suspend to RAM", "Sleep", "Sleep"), glyph: "☾", enabled: sddm.canSuspend, act: function() { sddm.suspend() } },
-                { label: root.tr("@action:button", "Restart", "Restart"), glyph: "↻", enabled: sddm.canReboot, act: function() { sddm.reboot() } },
-                { label: root.tr("@action:button", "Shut Down", "Shut down"), glyph: "⏻", enabled: sddm.canPowerOff, act: function() { sddm.powerOff() } }
+                { label: root.tr("@action:button Suspend to RAM", "Sleep", "Sleep"), icon: "system-suspend", enabled: sddm.canSuspend, act: function() { sddm.suspend() } },
+                { label: root.tr("@action:button", "Restart", "Restart"), icon: "system-reboot", enabled: sddm.canReboot, act: function() { sddm.reboot() } },
+                { label: root.tr("@action:button", "Shut Down", "Shut down"), icon: "system-shutdown", enabled: sddm.canPowerOff, act: function() { sddm.powerOff() } }
             ]
-            delegate: Text {
+            delegate: Image {
                 visible: modelData.enabled
-                text: modelData.glyph
-                color: "white"
-                font.pixelSize: 28
+                width: 28; height: 28
+                sourceSize: Qt.size(width * Screen.devicePixelRatio, height * Screen.devicePixelRatio)
+                source: "file:///usr/share/icons/Fennek-Dark/scalable/actions/" + modelData.icon + ".svg"   // the light copies
+                opacity: hover.containsMouse ? 1 : 0.85
+                Accessible.role: Accessible.Button
+                Accessible.name: modelData.label
                 ToolTip.visible: hover.containsMouse
                 ToolTip.text: modelData.label
                 MouseArea { id: hover; anchors.fill: parent; hoverEnabled: true; onClicked: modelData.act() }

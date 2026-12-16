@@ -565,6 +565,7 @@ grep -q 'exec.path">/usr/libexec/fennek-reboot-windows-helper' /usr/share/polkit
 grep -q '^Current=fennek' /etc/sddm.conf.d/10-fennek.conf                || fail "SDDM theme not selected"
 greeter=$(command -v sddm-greeter-qt6 || command -v sddm-greeter)
 grep -q setQuitOnLastWindowClosed "$greeter"                              || fail "sign-in screen quits by itself (src/sddm-fennek)"
+for i in suspend reboot shutdown; do grep -q 'color:#fcfcfc' /usr/share/icons/Fennek-Dark/scalable/actions/system-$i.svg || fail "sign-in screen: no light icon system-$i"; done
 # The test-mode greeter runs until stopped: timeout (exit 124) is expected; only QML errors count.
 out=$(QT_QPA_PLATFORM=offscreen timeout 15 "$greeter" --test-mode --theme /usr/share/sddm/themes/fennek 2>&1 || true)
 ! grep -iE "qml.*(error|is not a type|not installed|unavailable|ReferenceError|TypeError)|file:///usr/share/sddm/themes/fennek/.*:[0-9]+" <<<"$out" \
