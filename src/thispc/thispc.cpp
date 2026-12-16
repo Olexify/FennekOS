@@ -20,6 +20,7 @@
 #include <QMimeDatabase>
 #include <QProcess>
 #include <QRegularExpression>
+#include <QSettings>
 #include <QStandardPaths>
 #include <QStorageInfo>
 #include <QUrl>
@@ -115,6 +116,16 @@ QString fennekText(const char *text)
     return QString::fromUtf8(dgettext("fennek", text));
 }
 
+// The icon picked with "Change icon" (kept in the folder's own .directory file), else the usual one.
+QString folderIcon(const QString &path, const QString &usual)
+{
+    const QString file = path + QStringLiteral("/.directory");
+    if (!QFileInfo(file).isFile())
+        return usual;
+    const QString own = QSettings(file, QSettings::IniFormat).value(QStringLiteral("Desktop Entry/Icon")).toString();
+    return own.isEmpty() ? usual : own;
+}
+
 QList<Item> items()
 {
     QList<Item> out;
@@ -130,7 +141,9 @@ QList<Item> items()
                    {QStandardPaths::DownloadLocation, "fennek-folder-downloads", "Downloads", "Завантаження"},
                    {QStandardPaths::MusicLocation, "fennek-folder-music", "Music", "Музика"},
                    {QStandardPaths::PicturesLocation, "fennek-folder-pictures", "Pictures", "Зображення"},
-                   {QStandardPaths::MoviesLocation, "fennek-folder-videos", "Videos", "Відео"}};
+                   {QStandardPaths::MoviesLocation, "fennek-folder-videos", "Videos", "Відео"},
+                   {QStandardPaths::PublicShareLocation, "fennek-folder-public", "Public", "Загальнодоступні"},
+                   {QStandardPaths::TemplatesLocation, "fennek-folder-templates", "Templates", "Шаблони"}};
     QHash<QString, QPair<QString, QString>> main;   // path -> (label, icon)
     for (const auto &f : folders) {
         const QString path = QStandardPaths::writableLocation(f.where);
@@ -152,12 +165,9 @@ QList<Item> items()
         if (fi.isDir()) {
             i.mime = QStringLiteral("inode/x-fennek-folder");
             const auto m = main.value(path);
-            if (!m.first.isEmpty()) {
+            if (!m.first.isEmpty())
                 i.label = m.first;
-                i.icon = m.second;
-            } else {
-                i.icon = QStringLiteral("folder");
-            }
+            i.icon = folderIcon(path, m.second.isEmpty() ? QStringLiteral("folder") : m.second);
         } else {
             i.mime = mimes.mimeTypeForFile(fi).name();   // grouped by type; its own icon
         }
@@ -174,7 +184,7 @@ QList<Item> items()
     for (const QString &p : std::as_const(pinned)) {
         if (shown.contains(p) || p.startsWith(home + QLatin1Char('/')) || !QFileInfo(p).isDir())
             continue;
-        out.append({QStringLiteral("@pin-%1").arg(++n), QDir(p).dirName(), QStringLiteral("folder"), QStringLiteral("inode/x-fennek-folder"), p});
+        out.append({QStringLiteral("@pin-%1").arg(++n), QDir(p).dirName(), folderIcon(p, QStringLiteral("folder")), QStringLiteral("inode/x-fennek-folder"), p});
         shown << p;
     }
 
@@ -194,7 +204,7 @@ QList<Item> items()
     for (const auto &r : std::as_const(ranked)) {
         if (n == 6)
             break;
-        out.append({QStringLiteral("@frequent-%1").arg(++n), QDir(r.second).dirName(), QStringLiteral("folder"),
+        out.append({QStringLiteral("@frequent-%1").arg(++n), QDir(r.second).dirName(), folderIcon(r.second, QStringLiteral("folder")),
                     QStringLiteral("inode/x-fennek-frequent"), r.second});
     }
 

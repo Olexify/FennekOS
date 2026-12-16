@@ -107,6 +107,8 @@ special = {
     "music":     ("#ff7eae", "#df4483", '<path d="M29 42V22l13-3v18"/><circle cx="25.5" cy="42" r="3.5"/><circle cx="38.5" cy="37" r="3.5"/>'),
     "pictures":  ("#ad8cfb", "#6c45e3", '<rect x="17" y="20" width="30" height="24" rx="4"/><circle cx="26" cy="28" r="3"/><path d="M19 41l9-8 6 5 4-3 8 6"/>'),
     "videos":    ("#ff8f6a", "#e3523c", '<rect x="16" y="21" width="32" height="22" rx="4"/><path d="M29 27l8 5-8 5z" fill="#fff"/>'),
+    "public":    ("#ffc35a", "#e8901e", '<circle cx="26" cy="26" r="5"/><path d="M16.5 44c0-5.5 4-9 9.5-9s9.5 3.5 9.5 9"/><path d="M37 21.5a5 5 0 0 1 0 9M40.5 35.5c4.3 1 7 4.2 7 8.5"/>'),
+    "templates": ("#a9b4c4", "#68748a", '<rect x="25" y="17" width="20" height="23" rx="3"/><path d="M39 40v4a3 3 0 0 1-3 3H22a3 3 0 0 1-3-3V27a3 3 0 0 1 3-3h3"/><path d="M31 25h8M31 31h8" stroke-width="3"/>'),
 }
 for k, (top, bot, g) in special.items():
     open(f"{base}/places/fennek-folder-{k}.svg", "w", newline="\n").write(app(top, bot, g))
@@ -120,18 +122,6 @@ BACK = '<path d="M6 15a4 4 0 0 1 4-4h12.5l5 5H54a4 4 0 0 1 4 4v29a4 4 0 0 1-4 4H
 FRONT = ('<path d="M6 23a4 4 0 0 1 4-4h44a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="url(#f)" filter="url(#sh)"/>'
          '<path d="M10 20h44" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/>')
 OPEN = '<path d="M12 23a4 4 0 0 1 3.8-3h42a2.4 2.4 0 0 1 2.3 3l-5 27a4 4 0 0 1-4 3H9.8A2.4 2.4 0 0 1 7.5 50z" fill="url(#f)" filter="url(#sh)"/>'
-G = 'fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity=".95"'
-sym = {
-    "documents": '<path d="M26 31h12M26 36h12M26 41h8"/>',
-    "download": '<path d="M32 29v12M27 36l5 5 5-5"/>',
-    "pictures": '<path d="M24 42l6-6 4 4 3-3 4 4"/><circle cx="37" cy="31" r="1.6" fill="#fff" stroke="none"/>',
-    "music": '<path d="M30 42v-11l9-2v10"/><circle cx="27.5" cy="42" r="2.4"/><circle cx="36.5" cy="40" r="2.4"/>',
-    "videos": '<path d="M29 30v12l10-6z" fill="#fff" stroke="none"/>',
-    "desktop": '<rect x="24" y="29" width="16" height="10" rx="1.5"/><path d="M29 43h6"/>',
-    "home": '<path d="M24 36l8-7 8 7M27 34v8h10v-8"/>',
-    "public": '<circle cx="28" cy="33" r="2.4"/><circle cx="36" cy="33" r="2.4"/><path d="M23 42c0-3 2.4-5 5-5s5 2 5 5M31 42c0-3 2.4-5 5-5s5 2 5 5"/>',
-    "templates": '<rect x="25" y="29" width="14" height="13" rx="1.5" stroke-dasharray="3 2.5"/>',
-}
 fn = {"documents": ["folder-documents"], "download": ["folder-download", "folder-downloads"],
       "pictures": ["folder-pictures", "folder-image", "folder-images"], "music": ["folder-music", "folder-sound"],
       "videos": ["folder-videos", "folder-video"], "desktop": ["folder-desktop", "user-desktop"],
@@ -144,13 +134,12 @@ for n in ("folder", "inode-directory"):
 open(f"{base}/places/folder-open.svg", "w", newline="\n").write(svg(BACK + OPEN))
 # The main folders look the same everywhere (sidebar, file dialogs, the home folder) as on This PC.
 same = {"documents": "documents", "download": "downloads", "pictures": "pictures", "music": "music", "videos": "videos",
-        "desktop": "desktop"}
+        "desktop": "desktop", "public": "public", "templates": "templates"}
 for k, ns in fn.items():
     for n in ns:
         icon = (open(f"{base}/places/fennek-folder-{same[k]}.svg").read() if k in same
                 # Home: the violet house, the same as Settings' Home.
-                else app(*HOME) if k == "home"
-                else svg(BACK + FRONT + f"<g {G}>{sym[k]}</g>"))
+                else app(*HOME))
         open(f"{base}/places/{n}.svg", "w", newline="\n").write(icon)
 print("ok")
 
