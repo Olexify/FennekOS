@@ -157,6 +157,7 @@ for n in 16 22 24 32 48 64 96 128 256; do
     mkdir -p "/usr/share/icons/hicolor/${n}x$n/apps"
     magick -background none -density 384 /usr/share/fennek/fennek.svg -filter Lanczos -resize "${n}x$n" "/usr/share/icons/hicolor/${n}x$n/apps/fennek.png"
 done
+gtk-update-icon-cache -f -t /usr/share/icons/hicolor 2>/dev/null || true
 mkdir -p /usr/share/wallpapers/Fennek/contents/images
 # Wallpaper: the desert at dusk under a crescent moon (branding/wallpaper.py), rendered from its vector source to 4K.
 # All wallpapers ship as high-quality JPEG (a fraction of a PNG: a few MB each instead of 7-10).
@@ -504,11 +505,21 @@ p = d / "Slider.qml"; s = p.read_text()
 old = "onWheel: wheel => {\n"
 assert s.count(old) == 1, "Slider.qml changed upstream: revisit the Fennek wheel patch"
 replace_file(p, s.replace(old, old + "                wheel.accepted = false; return;  // Fennek OS: wheel scrolls the page\n"))
+# Switches: KDE's knob has the window's own colour, so in the dark look on and off were hard to tell apart. Here the
+# knob is light on a full accent-coloured track when on, and text-coloured on a plain track when off.
+p = d / "private/SwitchIndicator.qml"; s = p.read_text()
+for old, new in (
+    ("readonly property color handleColor: Kirigami.Theme.backgroundColor\n",
+     "readonly property color handleColor: indicator.control.checked ? Kirigami.Theme.highlightedTextColor : Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.65)  // Fennek OS: a knob you can see\n"),
+    ("color: Qt.alpha(Kirigami.Theme.highlightColor, 0.5)\n", "color: Kirigami.Theme.highlightColor\n"),
+):
+    assert s.count(old) == 1, "SwitchIndicator.qml changed upstream: revisit the Fennek switch colours"
+    s = s.replace(old, new)
+replace_file(p, s)
 # The style also carries compiled copies of these files, and its qmldir says to prefer them: then the patched files
 # above would never be used (dropdowns still changed on the wheel). Without "prefer", Qt loads the files on disk.
-q = d / "qmldir"
-t = q.read_text()
-replace_file(q, "".join(l for l in t.splitlines(True) if not l.startswith("prefer ")))
+for q in (d / "qmldir", d / "private/qmldir"):
+    replace_file(q, "".join(l for l in q.read_text().splitlines(True) if not l.startswith("prefer ")))
 EOF
 
 # familiar shortcuts, added to KDE's own: Ctrl+Shift+Esc = Task Manager (System Monitor, renamed), Super+R = Run,
