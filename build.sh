@@ -364,7 +364,6 @@ greeting = '''
             visible: clock.visible
             color: "white"
             font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.8
-            font.weight: Font.Light
             text: greetings[hour < 5 ? 0 : hour < 12 ? 1 : hour < 18 ? 2 : 3] + ", " + who
         }
 '''

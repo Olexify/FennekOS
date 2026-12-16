@@ -99,7 +99,6 @@ Rectangle {
             color: "white"
             opacity: 0.85
             font.family: root.font
-            font.weight: Font.Light
             font.pixelSize: Math.round(root.height * 0.028)
             topPadding: Math.round(root.height * 0.012)
         }
@@ -126,7 +125,6 @@ Rectangle {
             color: "white"
             opacity: 0.85
             font.family: root.font
-            font.weight: Font.Light
             font.pixelSize: 26
         }
         Rectangle {   // round picture

@@ -39,7 +39,6 @@ Rectangle {
             color: "white"
             font.family: "Inter"
             font.pixelSize: 28
-            font.weight: Font.Light
             text: root.greetings[root.hour < 5 ? 0 : root.hour < 12 ? 1 : root.hour < 18 ? 2 : 3]
         }
         Rectangle {   // progress: fills with the start-up stages
