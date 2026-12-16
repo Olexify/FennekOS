@@ -1753,6 +1753,9 @@ msgstr "Die markierten Ordner werden kopiert. Klicken Sie auf einen, um ihn hinz
 msgid "%1 bytes"
 msgstr "%1 Bytes"
 
+msgid "Nothing to free up"
+msgstr "Es gibt nichts freizugeben"
+
 msgid "%1 can be freed"
 msgstr "%1 können freigegeben werden"
 

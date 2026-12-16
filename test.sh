@@ -498,9 +498,9 @@ q=$(ls -d /usr/lib*/qt6/qml/org/kde/desktop | head -1)
 grep -q "wheelEnabled: false  // Fennek" "$q/ComboBox.qml" && grep -q "wheelEnabled: false  // Fennek" "$q/SpinBox.qml" \
     && grep -q "wheel.accepted = false; return;  // Fennek" "$q/Slider.qml" && ! grep -q "^prefer " "$q/qmldir" || fail "mouse-wheel comfort patch (and the patched files are the ones used)"
 grep -q 'controlRoot.highlighted || .*// Fennek OS' "$q/Button.qml" || fail "the main button in a window is filled"
-grep -q "Fennek OS: a knob you can see" "$q/private/SwitchIndicator.qml" && ! grep -q "^prefer " "$q/private/qmldir" || fail "switches: on and off easy to tell apart"
-grep -q "radius: 8  // Fennek OS" "$q/Menu.qml" && grep -q "border.width: 0  // Fennek OS" "$q/MenuItem.qml" || fail "drop-down lists and menus: the soft look"
-for i in overflow-menu search dialog-ok; do grep -q 232629 "/usr/share/icons/Fennek/scalable/actions/$i.svg" && grep -q fcfcfc "/usr/share/icons/Fennek-Dark/scalable/actions/$i.svg" || fail "line icon $i"; done
+grep -q "Fennek OS: the toggle" "$q/private/SwitchIndicator.qml" && grep -q "Fennek OS: a tick" "$q/ComboBox.qml" && ! grep -q "^prefer " "$q/private/qmldir" || fail "switches: on and off easy to tell apart"
+grep -q "radius: 9  // Fennek OS" "$q/Menu.qml" && grep -q "border.width: 0  // Fennek OS" "$q/MenuItem.qml" && grep -q "Math.min(Kirigami.Units.smallSpacing" "$q/private/DefaultListItemBackground.qml" || fail "drop-down lists and menus: the soft look"
+for i in overflow-menu search dialog-ok system-shutdown system-reboot-symbolic; do grep -q 232629 "/usr/share/icons/Fennek/scalable/actions/$i.svg" && grep -q fcfcfc "/usr/share/icons/Fennek-Dark/scalable/actions/$i.svg" || fail "line icon $i"; done
 for f in "$q/ComboBox.qml" "$q/SpinBox.qml" "$q/Slider.qml" "$q/private/SwitchIndicator.qml" /etc/zshrc $(x86 && ls /usr/lib/python3*/site-packages/umu/umu_runtime.py); do
     [ "$(tr -d '\000' < "$f" | wc -c)" = "$(wc -c < "$f")" ] || fail "$f has zero bytes (broken in-place edit)"
 done

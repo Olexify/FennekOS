@@ -286,12 +286,8 @@ if [ -f "$lt/colors" ]; then   # its own colours (else it follows the Fennek Lig
 fi
 kwriteconfig6 --file "$lnf/contents/defaults" --group plasmarc --group Theme --key name fennek-light
 kwriteconfig6 --file /etc/xdg/plasmarc --group Theme --key name fennek-light
-# Monochrome folder icons inside the Fennek set too: KDE's lookup shortens a missing "-symbolic" name within
-# Fennek first (giving the coloured folder) before it would look in Breeze.
-for n in folder folder-documents folder-download folder-pictures folder-videos folder-music user-home user-desktop; do
-    src=$(find /usr/share/icons/breeze -name "$n-symbolic.svg" -path '*places*' | sort | tail -1)
-    [ -n "$src" ] && cp "$src" "/usr/share/icons/Fennek/scalable/places/$n-symbolic.svg"
-done
+# The power icons (shut down, restart, sleep, lock...) under both names programs ask for.
+for f in /usr/share/icons/Fennek/scalable/actions/system-*.svg; do cp "$f" "${f%.svg}-symbolic.svg"; done
 gtk-update-icon-cache -f -t /usr/share/icons/Fennek 2>/dev/null || true
 # Colour schemes "Fennek Light" / "Fennek Dark": Breeze with Fennek violet where Breeze has its blue (selection,
 # focus, hover, links). Apps read colours, not the accent setting, so the violet has to be in the scheme itself.
@@ -451,8 +447,8 @@ for d in apps devices; do ln -s "../../Fennek/scalable/$d" "$fdi/scalable/$d"; d
 cp -r "$fni/scalable/actions" "$fdi/scalable/actions"
 sed -i 's/color:#232629/color:#fcfcfc/' "$fdi"/scalable/actions/*.svg   # for programs that don't recolour them
 for f in "$fni"/scalable/places/*.svg; do
-    n=${f##*/}; src=$(find /usr/share/icons/breeze-dark -name "$n" -path '*places*' | sort | tail -1)
-    if [ "${n%-symbolic.svg}" != "$n" ] && [ -n "$src" ]; then cp "$src" "$fdi/scalable/places/$n"
+    n=${f##*/}
+    if [ "${n%-symbolic.svg}" != "$n" ]; then sed 's/color:#232629/color:#fcfcfc/' "$f" > "$fdi/scalable/places/$n"
     else ln -s "../../../Fennek/scalable/places/$n" "$fdi/scalable/places/$n"; fi
 done
 sed -e 's/^Name=Fennek$/Name=Fennek Dark/' -e 's/^Inherits=breeze,hicolor$/Inherits=breeze-dark,hicolor/' "$fni/index.theme" > "$fdi/index.theme"
@@ -486,8 +482,8 @@ for t in "$lnf:FennekClassic" "$dark:FennekClassicDark" "$lf/org.fennek.amber.de
 done
 # Comfort: the mouse wheel scrolls the page; it never changes a dropdown, number box or slider you happen to
 # pass over (KDE's default). Values change by click, drag or keyboard only. Patches KDE's control style.
-python3 - <<'EOF'
-import glob, os, pathlib
+python3 - "$files/../src/fennek-style/SwitchIndicator.qml" <<'EOF'
+import glob, os, pathlib, sys
 def replace_file(p, text):
     """New file + atomic rename, never an in-place write: in-place edits of (hardlinked) base-image files can
     come out as old bytes padded with zeros on some overlay storage (seen with podman-in-docker)."""
@@ -507,29 +503,39 @@ p = d / "Slider.qml"; s = p.read_text()
 old = "onWheel: wheel => {\n"
 assert s.count(old) == 1, "Slider.qml changed upstream: revisit the Fennek wheel patch"
 replace_file(p, s.replace(old, old + "                wheel.accepted = false; return;  // Fennek OS: wheel scrolls the page\n"))
-# Switches: KDE's knob has the window's own colour, so in the dark look on and off were hard to tell apart. Here: a full
-# rounded track, accent-coloured when on, with a round knob inside it.
+# Switches: KDE's knob has the window's own colour, so in the dark look on and off were hard to tell apart. Fennek's own
+# (src/fennek-style/SwitchIndicator.qml): a track that fills with the accent colour and a pearl knob.
 p = d / "private/SwitchIndicator.qml"; s = p.read_text()
-for old, new, n in (
-    ("readonly property color handleColor: Kirigami.Theme.backgroundColor\n",
-     "readonly property color handleColor: indicator.control.checked ? Kirigami.Theme.highlightedTextColor : Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.65)  // Fennek OS: a knob you can see\n", 1),
-    ("color: Qt.alpha(Kirigami.Theme.highlightColor, 0.5)\n",
-     "color: indicator.control.enabled ? Kirigami.Theme.highlightColor : Qt.alpha(Kirigami.Theme.textColor, 0.3)\n        opacity: indicator.control.position ?? (indicator.control.checked ? 1 : 0)\n", 1),
-    ("            topMargin: Math.floor(parent.height / 6)\n            bottomMargin: Math.floor(parent.height / 6)\n", "", 1),
-    ("            right: handle.right\n", "            right: inactive.right\n", 1),
-    ("indicator.control.visualPosition * parent.width - (width / 2)))", "3 + indicator.control.visualPosition * (parent.width - width - 6)))", 1),
-    ("            top: parent.top\n            bottom: parent.bottom\n", "            top: parent.top\n            bottom: parent.bottom\n            margins: 3\n", 1),
-    ("        border.color: colorFactory.handleBorderColor\n", "        border.width: 0\n", 1),
-):
-    assert s.count(old) == n, "SwitchIndicator.qml changed upstream: revisit the Fennek switches: " + old
-    s = s.replace(old, new)
+for used in ("    property T.AbstractButton control\n", "    property alias handle: handle\n"):
+    assert s.count(used) == 1, "SwitchIndicator.qml changed upstream: revisit Fennek's switch"
+replace_file(p, pathlib.Path(sys.argv[1]).read_text())
+# List rows: with a tick box or radio button in front, the patch under the pointer ran out of the list on that side.
+p = d / "private/DefaultListItemBackground.qml"; s = p.read_text()
+for side in ("left", "right"):
+    old = f"background.control.{side}Padding - background.control.{side}Inset)"
+    assert s.count(f"-({old}") == 1, "DefaultListItemBackground.qml changed upstream: revisit the Fennek list rows"
+    s = s.replace(f"-({old}", f"-Math.min(Kirigami.Units.smallSpacing, {old}")
 replace_file(p, s)
 # Drop-down lists and menus: rounder, a softer shadow, more room per line, the line under the pointer as a soft patch.
 for name, changes in (
-    ("Menu.qml", (("radius: Kirigami.Units.cornerRadius\n", "radius: 8  // Fennek OS\n"), ("shadow.yOffset: 2\n", "shadow.yOffset: 4\n"),
+    ("Menu.qml", (("radius: Kirigami.Units.cornerRadius\n", "radius: 9  // Fennek OS\n"), ("shadow.yOffset: 2\n", "shadow.yOffset: 4\n"),
                   ("shadow.size: 8\n", "shadow.size: 18\n"))),
-    ("MenuItem.qml", (("hasTransientTouchInput ? 8 : 4 ", "hasTransientTouchInput ? 8 : 6 "), ("border.width: 1\n", "border.width: 0  // Fennek OS\n"))),
-    ("ComboBox.qml", (("        y: controlRoot.height\n", "        y: controlRoot.height + 4\n"),)),
+    ("MenuItem.qml", (("hasTransientTouchInput ? 8 : 4 ", "hasTransientTouchInput ? 8 : 7 "), ("border.width: 1\n", "border.width: 0  // Fennek OS\n"),
+                      ("    hoverEnabled: !Kirigami.Settings.isMobile\n", "    hoverEnabled: !Kirigami.Settings.isMobile\n    topInset: 1; bottomInset: 1  // Fennek OS: rows stay apart\n"),
+                      ("radius: Kirigami.Units.cornerRadius\n", "radius: 6\n"))),
+    ("ComboBox.qml", (("        y: controlRoot.height\n", "        y: controlRoot.height + 4\n        width: Math.max(implicitWidth, controlRoot.width)\n"),
+                      ("        highlighted: controlRoot.highlightedIndex === index\n", '''        highlighted: controlRoot.highlightedIndex === index
+        arrow: Kirigami.Icon {  // Fennek OS: a tick at the current choice
+            x: parent.mirrored ? 10 : parent.width - width - 10
+            y: (parent.height - height) / 2
+            width: Kirigami.Units.iconSizes.small
+            height: width
+            visible: controlRoot.currentIndex === parent.index
+            source: "dialog-ok-apply"
+            color: Kirigami.Theme.backgroundColor.hslLightness < 0.5 ? Qt.lighter(Kirigami.Theme.highlightColor, 1.35) : Kirigami.Theme.highlightColor
+            isMask: true
+        }
+'''))),
 ):
     p = d / name; s = p.read_text()
     for old, new in changes:

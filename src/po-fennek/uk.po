@@ -1759,6 +1759,9 @@ msgstr "Копіюються виділені теки. Клацніть тек�
 msgid "%1 bytes"
 msgstr "%1 байтів"
 
+msgid "Nothing to free up"
+msgstr "Звільняти нічого"
+
 msgid "%1 can be freed"
 msgstr "Можна звільнити %1"
 
