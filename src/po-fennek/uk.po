@@ -1377,3 +1377,42 @@ msgstr "запуск інших програм"
 
 msgid "your home folder"
 msgstr "ваша домашня тека"
+
+msgid "Bring files from your old system"
+msgstr "Перенести файли зі старої системи"
+
+msgid "No files from another system were found.\n\nIf they are on a drive you can plug in, plug it in and open it in Files first. A locked drive opens from its tile on the Home page in Files."
+msgstr "Файлів з іншої системи не знайдено.\n\nЯкщо вони на диску, який можна під'єднати, під'єднайте його й спершу відкрийте у «Файлах». Заблокований диск відкривається через його плитку на сторінці «Головна» у «Файлах»."
+
+msgid "What should come along? It's copied: your old system keeps everything. Browser bookmarks come too."
+msgstr "Що перенести? Усе копіюється: у старій системі все залишиться. Закладки браузера також перенесуться."
+
+msgid "Files from %1"
+msgstr "Файли: %1"
+
+msgid "Looking at how much there is..."
+msgstr "Підраховуємо обсяг..."
+
+msgid "These folders need %1 GB, and %2 GB is free here. Choose fewer of them."
+msgstr "Ці теки потребують %1 ГБ, а тут вільно %2 ГБ. Виберіть менше тек."
+
+msgid "Copying %1... You can keep working."
+msgstr "Копіювання %1... Ви можете продовжувати роботу."
+
+msgid "Stopped. What's already copied stays; start this again to go on."
+msgstr "Зупинено. Уже скопійоване залишиться; запустіть ще раз, щоб продовжити."
+
+msgid "Done. Your files are in \"%1\" in your home folder."
+msgstr "Готово. Ваші файли у теці «%1» в домашній теці."
+
+msgid "Your bookmarks are there as a web page. To add them to Firefox, press Ctrl+Shift+O in it, then choose Import and Backup, Import Bookmarks from HTML."
+msgstr "Ваші закладки збережено там як вебсторінку. Щоб додати їх у Firefox, натисніть у ньому Ctrl+Shift+O, а потім виберіть «Імпорт і резервні копії», «Імпорт закладок з HTML»."
+
+msgid "Not copied: %1 files that can't be read from here. Most often they are kept only in the cloud: get them from its website."
+msgstr "Не скопійовано файлів: %1 — їх не вдається прочитати звідси. Найчастіше вони зберігаються лише у хмарі: завантажте їх із сайту сервісу."
+
+msgid "The cloud folder \"%1\" can't be opened from here: get its files from its website. Desktop and Documents may be in it."
+msgstr "Хмарну теку «%1» не вдається відкрити звідси: завантажте файли з сайту сервісу. Там можуть бути «Стільниця» та «Документи»."
+
+msgid "Copies your folders and bookmarks from its drive"
+msgstr "Копіює ваші теки та закладки з його диска"

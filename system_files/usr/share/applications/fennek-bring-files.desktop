@@ -1,7 +1,11 @@
 [Desktop Entry]
 Type=Application
 Name=Bring files from your old system
+Name[uk]=Перенести файли зі старої системи
+Name[de]=Dateien vom alten System übernehmen
 Comment=Copies your folders and bookmarks from its drive
+Comment[uk]=Копіює ваші теки та закладки з його диска
+Comment[de]=Kopiert Ihre Ordner und Lesezeichen vom Laufwerk des alten Systems
 Icon=fennek-set-bringfiles
 Exec=/usr/libexec/fennek-bring-files
 Keywords=migrate;transfer;import;old computer;bookmarks;

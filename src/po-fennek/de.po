@@ -1371,3 +1371,42 @@ msgstr "Starten anderer Programme"
 
 msgid "your home folder"
 msgstr "Ihren persönlichen Ordner"
+
+msgid "Bring files from your old system"
+msgstr "Dateien vom alten System übernehmen"
+
+msgid "No files from another system were found.\n\nIf they are on a drive you can plug in, plug it in and open it in Files first. A locked drive opens from its tile on the Home page in Files."
+msgstr "Es wurden keine Dateien von einem anderen System gefunden.\n\nFalls sie sich auf einem Laufwerk befinden, das Sie anschließen können, schließen Sie es an und öffnen Sie es zuerst in Dateien. Ein gesperrtes Laufwerk öffnen Sie über seine Kachel auf der Startseite in Dateien."
+
+msgid "What should come along? It's copied: your old system keeps everything. Browser bookmarks come too."
+msgstr "Was möchten Sie übernehmen? Es wird kopiert: Auf Ihrem alten System bleibt alles erhalten. Browser-Lesezeichen werden ebenfalls übernommen."
+
+msgid "Files from %1"
+msgstr "Dateien von %1"
+
+msgid "Looking at how much there is..."
+msgstr "Größe wird ermittelt..."
+
+msgid "These folders need %1 GB, and %2 GB is free here. Choose fewer of them."
+msgstr "Diese Ordner benötigen %1 GB, hier sind aber nur %2 GB frei. Wählen Sie weniger Ordner aus."
+
+msgid "Copying %1... You can keep working."
+msgstr "%1 wird kopiert... Sie können weiterarbeiten."
+
+msgid "Stopped. What's already copied stays; start this again to go on."
+msgstr "Angehalten. Bereits Kopiertes bleibt erhalten; starten Sie den Vorgang erneut, um fortzufahren."
+
+msgid "Done. Your files are in \"%1\" in your home folder."
+msgstr "Fertig. Ihre Dateien liegen in „%1“ in Ihrem persönlichen Ordner."
+
+msgid "Your bookmarks are there as a web page. To add them to Firefox, press Ctrl+Shift+O in it, then choose Import and Backup, Import Bookmarks from HTML."
+msgstr "Ihre Lesezeichen liegen dort als Webseite. Um sie in Firefox hinzuzufügen, drücken Sie dort Strg+Umschalt+O und wählen Sie „Importieren und Sichern“, „Lesezeichen von HTML importieren“."
+
+msgid "Not copied: %1 files that can't be read from here. Most often they are kept only in the cloud: get them from its website."
+msgstr "Nicht kopiert (von hier nicht lesbar): %1. Meistens liegen diese Dateien nur in der Cloud: Laden Sie sie von deren Website herunter."
+
+msgid "The cloud folder \"%1\" can't be opened from here: get its files from its website. Desktop and Documents may be in it."
+msgstr "Der Cloud-Ordner „%1“ kann von hier aus nicht geöffnet werden: Laden Sie seine Dateien von der Website herunter. Desktop und Dokumente könnten sich darin befinden."
+
+msgid "Copies your folders and bookmarks from its drive"
+msgstr "Kopiert Ihre Ordner und Lesezeichen vom Laufwerk des alten Systems"
