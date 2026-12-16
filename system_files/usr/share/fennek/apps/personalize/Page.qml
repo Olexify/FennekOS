@@ -102,7 +102,7 @@ Item {
                 Layout.margins: Kirigami.Units.largeSpacing * 2
                 Layout.bottomMargin: 0
                 spacing: Kirigami.Units.largeSpacing
-                Kirigami.Heading { text: tr.i18n("Theme"); level: 2 }
+                Kirigami.Heading { text: tr.i18n("Theme"); level: 2; type: Kirigami.Heading.Type.Primary }
                 QQC2.Label { text: tr.i18n("Wallpaper, colours and taskbar together."); opacity: 0.7 }
                 Flow {
                     Layout.fillWidth: true
@@ -184,7 +184,7 @@ Item {
                 Layout.rightMargin: Kirigami.Units.largeSpacing * 2
                 visible: root.walls.length > 0
                 spacing: Kirigami.Units.largeSpacing
-                Kirigami.Heading { text: tr.i18n("More wallpapers"); level: 2 }
+                Kirigami.Heading { text: tr.i18n("More wallpapers"); level: 2; type: Kirigami.Heading.Type.Primary }
                 QQC2.Label { text: tr.i18n("Downloaded the first time you pick one."); opacity: 0.7 }
                 Flow {
                     Layout.fillWidth: true
@@ -254,7 +254,7 @@ Item {
                 Layout.leftMargin: Kirigami.Units.largeSpacing * 2
                 Layout.rightMargin: Kirigami.Units.largeSpacing * 2
                 spacing: Kirigami.Units.largeSpacing
-                Kirigami.Heading { text: tr.i18n("Text size"); level: 2 }
+                Kirigami.Heading { text: tr.i18n("Text size"); level: 2; type: Kirigami.Heading.Type.Primary }
                 Rectangle {   // live sample
                     Layout.fillWidth: true
                     Layout.preferredHeight: sample.implicitHeight + Kirigami.Units.largeSpacing * 3
@@ -298,7 +298,7 @@ Item {
                 Layout.leftMargin: Kirigami.Units.largeSpacing * 2
                 Layout.rightMargin: Kirigami.Units.largeSpacing * 2
                 spacing: Kirigami.Units.largeSpacing
-                Kirigami.Heading { text: tr.i18n("Typeface"); level: 2 }
+                Kirigami.Heading { text: tr.i18n("Typeface"); level: 2; type: Kirigami.Heading.Type.Primary }
                 Flow {
                     Layout.fillWidth: true
                     spacing: Kirigami.Units.largeSpacing
@@ -335,7 +335,7 @@ Item {
                 Layout.margins: Kirigami.Units.largeSpacing * 2
                 Layout.topMargin: 0
                 spacing: 0
-                Kirigami.Heading { text: tr.i18n("More"); level: 2; Layout.bottomMargin: Kirigami.Units.smallSpacing }
+                Kirigami.Heading { text: tr.i18n("More"); level: 2; type: Kirigami.Heading.Type.Primary; Layout.bottomMargin: Kirigami.Units.smallSpacing }
                 Repeater {
                     model: [[tr.i18n("Background picture"), "fennek-set-background", "kcm_wallpaper"],
                             [tr.i18n("Colors and accent"), "fennek-set-colors", "kcm_colors"],

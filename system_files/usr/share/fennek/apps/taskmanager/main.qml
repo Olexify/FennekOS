@@ -517,7 +517,7 @@ QQC2.ApplicationWindow {
                 Layout.margins: Kirigami.Units.largeSpacing * 2
                 spacing: Kirigami.Units.largeSpacing
                 RowLayout {
-                    Kirigami.Heading { level: 1; text: [tr.i18n("Processor"), tr.i18n("Memory"), tr.i18n("Disk"), tr.i18n("Network")][root.perfView] }
+                    Kirigami.Heading { level: 1; type: Kirigami.Heading.Type.Primary; text: [tr.i18n("Processor"), tr.i18n("Memory"), tr.i18n("Disk"), tr.i18n("Network")][root.perfView] }
                     Item { Layout.fillWidth: true }
                     QQC2.Label {
                         opacity: 0.7

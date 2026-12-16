@@ -63,8 +63,7 @@ QQC2.ApplicationWindow {
                     Kirigami.Heading {
                         Layout.alignment: Qt.AlignHCenter
                         text: tr.i18n("Welcome to Fennek OS") + (root.name ? ", " + root.name : "")
-                        level: 1
-                        font.weight: Font.Light
+                        level: 1; type: Kirigami.Heading.Type.Primary
                     }
                     QQC2.Label {
                         Layout.alignment: Qt.AlignHCenter
@@ -80,7 +79,7 @@ QQC2.ApplicationWindow {
                 // 2. Look
                 ColumnLayout {
                     spacing: Kirigami.Units.gridUnit
-                    Kirigami.Heading { text: tr.i18n("Pick your look"); level: 2 }
+                    Kirigami.Heading { text: tr.i18n("Pick your look"); level: 2; type: Kirigami.Heading.Type.Primary }
                     QQC2.Label { text: tr.i18n("You can change it later in Settings."); opacity: 0.7 }
                     RowLayout {
                         spacing: Kirigami.Units.gridUnit * 2
@@ -133,7 +132,7 @@ QQC2.ApplicationWindow {
                 // 3. Safety
                 ColumnLayout {
                     spacing: Kirigami.Units.largeSpacing
-                    Kirigami.Heading { text: tr.i18n("What keeps you safe"); level: 2 }
+                    Kirigami.Heading { text: tr.i18n("What keeps you safe"); level: 2; type: Kirigami.Heading.Type.Primary }
                     // Encrypted: nothing else opens the files if that password is forgotten, and the installer doesn't make a key.
                     RowLayout {
                         visible: root.encrypted
@@ -190,7 +189,7 @@ QQC2.ApplicationWindow {
                 // 4. Your apps: the ones people bring with them, one click to their Store page (Install is there).
                 ColumnLayout {
                     spacing: Kirigami.Units.largeSpacing
-                    Kirigami.Heading { text: tr.i18n("Get your apps"); level: 2 }
+                    Kirigami.Heading { text: tr.i18n("Get your apps"); level: 2; type: Kirigami.Heading.Type.Primary }
                     RowLayout {
                         visible: root.oldAccounts.length > 0
                         spacing: Kirigami.Units.gridUnit
@@ -275,7 +274,7 @@ QQC2.ApplicationWindow {
                 // 5. Tips
                 ColumnLayout {
                     spacing: Kirigami.Units.largeSpacing
-                    Kirigami.Heading { text: tr.i18n("You're all set"); level: 2 }
+                    Kirigami.Heading { text: tr.i18n("You're all set"); level: 2; type: Kirigami.Heading.Type.Primary }
                     Repeater {
                         model: [
                             ["Super + E", tr.i18n("Files")],

@@ -87,7 +87,7 @@ Item {
                 Kirigami.Icon { source: "fennek-quarantine"; Layout.preferredWidth: 48; Layout.preferredHeight: 48 }
                 ColumnLayout {
                     spacing: 2
-                    Kirigami.Heading { text: tr.i18n("Quarantine"); level: 1 }
+                    Kirigami.Heading { text: tr.i18n("Quarantine"); level: 1; type: Kirigami.Heading.Type.Primary }
                     QQC2.Label { Layout.fillWidth: true; wrapMode: Text.Wrap; text: tr.i18n("Downloads that were blocked as harmful, kept where they can't do anything."); opacity: 0.75 }
                 }
             }
@@ -132,7 +132,7 @@ Item {
                 Layout.leftMargin: Kirigami.Units.gridUnit * 2
                 Layout.rightMargin: Kirigami.Units.gridUnit * 2
                 spacing: Kirigami.Units.smallSpacing
-                Kirigami.Heading { text: tr.i18n("Blocked files"); level: 2 }
+                Kirigami.Heading { text: tr.i18n("Blocked files"); level: 2; type: Kirigami.Heading.Type.Primary }
                 Kirigami.PlaceholderMessage {
                     Layout.fillWidth: true
                     visible: root.items.length === 0
@@ -192,7 +192,7 @@ Item {
                 Layout.leftMargin: Kirigami.Units.gridUnit * 2
                 Layout.rightMargin: Kirigami.Units.gridUnit * 2
                 spacing: Kirigami.Units.smallSpacing
-                Kirigami.Heading { text: tr.i18n("Check something now"); level: 2 }
+                Kirigami.Heading { text: tr.i18n("Check something now"); level: 2; type: Kirigami.Heading.Type.Primary }
                 RowLayout {
                     QQC2.Button {
                         icon.name: "folder-open"

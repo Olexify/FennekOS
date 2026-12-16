@@ -206,8 +206,8 @@ kwriteconfig6 --file /etc/xdg/kdeglobals --group WM --key activeFont "Inter,11,-
 kwriteconfig6 --file /etc/xdg/kdeglobals --group KDE --key AnimationDurationFactor 0.5
 # Dragging files: moves on the same drive without a question, the classic way (Settings > Appearance > Animation speed has "Always ask").
 kwriteconfig6 --file /etc/xdg/kdeglobals --group KDE --key DndBehavior MoveIfSameDevice
-# Widget style "Fennek" (src/fennek-style): Breeze as it is, but the wheel scrolls the page instead of changing a
-# drop-down or slider under the pointer. Both themes use it.
+# Widget style "Fennek" (src/fennek-style): Breeze with Fennek's own buttons and drop-downs; the wheel scrolls the page
+# instead of changing a drop-down or slider under the pointer. Both themes use it.
 kwriteconfig6 --file /etc/xdg/kdeglobals --group KDE --key widgetStyle Fennek
 # Splash after signing in: Fennek's (contents/splash), not KDE's Plasma one (its default without this).
 kwriteconfig6 --file /etc/xdg/ksplashrc --group KSplash --key Engine KSplashQML
@@ -516,6 +516,12 @@ for old, new in (
     assert s.count(old) == 1, "SwitchIndicator.qml changed upstream: revisit the Fennek switch colours"
     s = s.replace(old, new)
 replace_file(p, s)
+# The button a window wants you to press (highlighted: true) is filled with the accent colour: the Fennek style paints it
+# like a dialog's default button.
+p = d / "Button.qml"; s = p.read_text()
+old = 'activeControl: controlRoot.Accessible.defaultButton ? "default" : ""\n'
+assert s.count(old) == 1, "Button.qml changed upstream: revisit the filled button"
+replace_file(p, s.replace(old, 'activeControl: controlRoot.highlighted || controlRoot.Accessible.defaultButton ? "default" : ""  // Fennek OS\n'))
 # The style also carries compiled copies of these files, and its qmldir says to prefer them: then the patched files
 # above would never be used (dropdowns still changed on the wheel). Without "prefer", Qt loads the files on disk.
 for q in (d / "qmldir", d / "private/qmldir"):

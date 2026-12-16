@@ -139,7 +139,7 @@ QQC2.ApplicationWindow {
                 }
                 ColumnLayout {
                     spacing: 0
-                    Kirigami.Heading { text: tr.i18n("Launch"); level: 2 }
+                    Kirigami.Heading { text: tr.i18n("Launch"); level: 2; type: Kirigami.Heading.Type.Primary }
                     QQC2.Label { text: tr.i18n("A program, a file or folder on this PC, or a web address."); opacity: 0.7 }
                 }
                 Item { Layout.fillWidth: true }

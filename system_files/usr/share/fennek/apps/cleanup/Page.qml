@@ -54,7 +54,7 @@ Item {
                 Layout.margins: Kirigami.Units.largeSpacing * 2
                 Layout.bottomMargin: 0
                 spacing: Kirigami.Units.smallSpacing
-                Kirigami.Heading { text: root.loaded ? tr.i18n("%1 can be freed", root.size(root.total)) : tr.i18n("Looking…"); level: 1 }
+                Kirigami.Heading { text: root.loaded ? tr.i18n("%1 can be freed", root.size(root.total)) : tr.i18n("Looking…"); level: 1; type: Kirigami.Heading.Type.Primary }
                 QQC2.Label { text: tr.i18n("Only things that are safe to remove. Your own files are never touched here."); opacity: 0.7 }
             }
 

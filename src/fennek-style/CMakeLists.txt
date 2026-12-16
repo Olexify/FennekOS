@@ -1,4 +1,4 @@
-# Fennek OS widget style: KDE's Breeze, unchanged in looks; the mouse wheel scrolls the page instead of changing a
+# Fennek OS widget style: KDE's Breeze with Fennek's own buttons and drop-downs; the mouse wheel scrolls the page instead of changing a
 # drop-down, number box or slider the pointer happens to pass over. Built during the image build.
 cmake_minimum_required(VERSION 3.16)
 project(fennek-style LANGUAGES CXX)

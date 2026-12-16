@@ -152,7 +152,7 @@ Item {
                 Kirigami.Icon { source: "fennek-set-updates"; Layout.preferredWidth: 48; Layout.preferredHeight: 48 }
                 ColumnLayout {
                     spacing: 2
-                    Kirigami.Heading { text: root.release.PRETTY_NAME || "Fennek OS"; level: 1 }
+                    Kirigami.Heading { text: root.release.PRETTY_NAME || "Fennek OS"; level: 1; type: Kirigami.Heading.Type.Primary }
                     QQC2.Label {
                         opacity: 0.75
                         text: (root.release.IMAGE_VERSION ? tr.i18n("Version %1", root.release.IMAGE_VERSION) : "")
@@ -184,7 +184,7 @@ Item {
                         Layout.fillWidth: true
                         spacing: 2
                         Kirigami.Heading {
-                            level: 3
+                            level: 3; type: Kirigami.Heading.Type.Primary
                             text: root.staged ? tr.i18n("An update is ready")
                                 : root.state === "checking" ? tr.i18n("Checking for updates…")
                                 : root.state === "installing" ? (root.autoRun ? tr.i18n("Updating in the background…")
@@ -315,7 +315,7 @@ Item {
                 Layout.leftMargin: Kirigami.Units.gridUnit * 2
                 Layout.rightMargin: Kirigami.Units.gridUnit * 2
 
-                Kirigami.Heading { text: tr.i18n("Automatic updates"); level: 2; Layout.columnSpan: 2 }
+                Kirigami.Heading { text: tr.i18n("Automatic updates"); level: 2; type: Kirigami.Heading.Type.Primary; Layout.columnSpan: 2 }
                 QQC2.Label { text: tr.i18n("Fennek OS:"); Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter }
                 QQC2.Switch {
                     Layout.fillWidth: true   // long translations wrap instead of pushing the page wider
@@ -386,7 +386,7 @@ Item {
                     text: tr.i18n("Updates download quietly and are installed when you restart; nothing restarts on its own.")
                 }
 
-                Kirigami.Heading { text: tr.i18n("Recovery"); level: 2; Layout.columnSpan: 2; Layout.topMargin: Kirigami.Units.largeSpacing }
+                Kirigami.Heading { text: tr.i18n("Recovery"); level: 2; type: Kirigami.Heading.Type.Primary; Layout.columnSpan: 2; Layout.topMargin: Kirigami.Units.largeSpacing }
                 QQC2.Label { text: tr.i18n("Something broke after an update:"); Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter }
                 QQC2.Button {
                     icon.name: "edit-undo"
@@ -418,7 +418,7 @@ Item {
                 Layout.leftMargin: Kirigami.Units.gridUnit * 2
                 Layout.rightMargin: Kirigami.Units.gridUnit * 2
                 spacing: Kirigami.Units.largeSpacing
-                Kirigami.Heading { text: tr.i18n("Your Fennek trail"); level: 2 }
+                Kirigami.Heading { text: tr.i18n("Your Fennek trail"); level: 2; type: Kirigami.Heading.Type.Primary }
                 QQC2.Label { Layout.fillWidth: true; wrapMode: Text.Wrap; text: tr.i18n("The milestones of Fennek OS, and what each one brought."); opacity: 0.7 }
                 Repeater {
                     model: root.milestones
@@ -443,7 +443,7 @@ Item {
                                 font: Kirigami.Theme.smallFont
                                 opacity: 0.6
                             }
-                            Kirigami.Heading { level: 3; text: stone.modelData.version + " · " + stone.modelData.name }
+                            Kirigami.Heading { level: 3; type: Kirigami.Heading.Type.Primary; text: stone.modelData.version + " · " + stone.modelData.name }
                             QQC2.Label { text: stone.modelData.tagline; Layout.fillWidth: true; wrapMode: Text.Wrap }
                             QQC2.Label {
                                 visible: (stone.modelData.legacy || "") !== ""
@@ -475,7 +475,7 @@ Item {
                 Layout.leftMargin: Kirigami.Units.gridUnit * 2
                 Layout.rightMargin: Kirigami.Units.gridUnit * 2
                 spacing: Kirigami.Units.largeSpacing
-                Kirigami.Heading { text: tr.i18n("Graphics"); level: 2 }
+                Kirigami.Heading { text: tr.i18n("Graphics"); level: 2; type: Kirigami.Heading.Type.Primary }
                 QQC2.Label {
                     Layout.fillWidth: true
                     wrapMode: Text.Wrap
@@ -507,7 +507,7 @@ Item {
                 Layout.leftMargin: Kirigami.Units.gridUnit * 2
                 Layout.rightMargin: Kirigami.Units.gridUnit * 2
                 spacing: Kirigami.Units.largeSpacing
-                Kirigami.Heading { text: tr.i18n("Advanced: install an earlier version"); level: 2 }
+                Kirigami.Heading { text: tr.i18n("Advanced: install an earlier version"); level: 2; type: Kirigami.Heading.Type.Primary }
                 QQC2.Label {
                     Layout.fillWidth: true
                     wrapMode: Text.Wrap

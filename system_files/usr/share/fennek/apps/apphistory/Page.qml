@@ -48,7 +48,7 @@ Item {
             spacing: Kirigami.Units.largeSpacing
 
             RowLayout {
-                Kirigami.Heading { text: tr.i18n("App history"); level: 1; Layout.fillWidth: true }
+                Kirigami.Heading { text: tr.i18n("App history"); level: 1; type: Kirigami.Heading.Type.Primary; Layout.fillWidth: true }
                 Repeater {
                     model: [[1, "1 hour"], [8, "8 hours"], [24, "24 hours"], [168, "7 days"]]
                     QQC2.Button {

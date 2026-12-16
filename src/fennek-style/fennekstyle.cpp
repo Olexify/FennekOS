@@ -1,4 +1,5 @@
-// Fennek OS widget style ("Fennek"): Breeze as it is, plus one classic-desktop habit. The mouse wheel over a
+// Fennek OS widget style ("Fennek"): Breeze, with Fennek's own buttons and drop-downs (button() below; Qt Quick windows
+// paint theirs through this style too, so every window matches), plus classic-desktop habits. The mouse wheel over a
 // drop-down, number box or slider scrolls the page around it, unless you clicked into that control first.
 // (Breeze's own behaviour changes the value of whatever happens to be under the pointer while scrolling.)
 // And: an Apply button with changes waiting is filled with the accent colour and pulses twice when it becomes
@@ -17,6 +18,8 @@
 #include <QStyleFactory>
 #include <QStylePlugin>
 #include <QKeyEvent>
+#include <QPainter>
+#include <cmath>
 #include <QStyleOption>
 
 // Whether the last thing you did was moving with the keyboard (arrows, Tab...) or a click.
@@ -24,8 +27,18 @@ class KeyNavWatcher : public QObject
 {
 public:
     static bool keyboard;
-    bool eventFilter(QObject *, QEvent *e) override
+    // Button labels a little heavier than the text around them. Again whenever the desktop's font changes.
+    static void buttonFont()
     {
+        QFont f = QApplication::font();
+        f.setWeight(QFont::Medium);
+        if (QApplication::font("QPushButton") != f)
+            QApplication::setFont(f, "QPushButton");
+    }
+    bool eventFilter(QObject *o, QEvent *e) override
+    {
+        if (e->type() == QEvent::ApplicationFontChange && o == qApp)
+            buttonFont();
         if (e->type() == QEvent::KeyPress) {
             switch (static_cast<QKeyEvent *>(e)->key()) {
             case Qt::Key_Left: case Qt::Key_Right: case Qt::Key_Up: case Qt::Key_Down: case Qt::Key_Tab: case Qt::Key_Backtab:
@@ -68,7 +81,52 @@ public:
         if (!watcher) {
             watcher = new KeyNavWatcher;
             app->installEventFilter(watcher);
+            KeyNavWatcher::buttonFont();
         }
+    }
+    void drawControl(ControlElement ce, const QStyleOption *opt, QPainter *p, const QWidget *w) const override
+    {
+        const auto *b = qstyleoption_cast<const QStyleOptionButton *>(opt);
+        if (b && ce == CE_PushButton && ownButton(b, w)) {   // without Breeze's focus line: button() draws the ring
+            drawControl(CE_PushButtonBevel, b, p, w);
+            QStyleOptionButton o(*b);
+            o.rect = subElementRect(SE_PushButtonContents, b, w);
+            drawControl(CE_PushButtonLabel, &o, p, w);
+            return;
+        }
+        if (const auto *c = ce == CE_ComboBoxLabel ? qstyleoption_cast<const QStyleOptionComboBox *>(opt) : nullptr) {
+            QStyleOptionComboBox o(*c);
+            if (!c->editable)
+                o.rect.adjust(c->direction == Qt::RightToLeft ? 0 : 5, 0, c->direction == Qt::RightToLeft ? -5 : 0, 0);
+            QProxyStyle::drawControl(ce, &o, p, w);
+            return;
+        }
+        if (b && ce == CE_PushButtonBevel && ownButton(b, w)) {
+            button(p, b->rect, b->palette, b->state, isPrimary(b, w), b->features & QStyleOptionButton::Flat, b->styleObject);
+            return;
+        }
+        if (b && ce == CE_PushButtonLabel) {
+            QStyleOptionButton o(*b);
+            if (inButtonBox(w) && !o.text.isEmpty())
+                o.icon = QIcon();   // Yes / No / Cancel: the word says it
+            if ((isPrimary(b, w) || o.palette.color(QPalette::Button) == o.palette.color(QPalette::Highlight))
+                && (o.state & State_Enabled) && ownButton(b, w)) {
+                const QColor on = onAccent(o.palette);
+                for (auto role : {QPalette::ButtonText, QPalette::WindowText, QPalette::Text})
+                    o.palette.setColor(role, on);
+                if (!o.icon.isNull()) {   // its line icon in the label's colour
+                    QPixmap pm = o.icon.pixmap(o.iconSize, p->device()->devicePixelRatioF());
+                    QPainter t(&pm);
+                    t.setCompositionMode(QPainter::CompositionMode_SourceIn);
+                    t.fillRect(QRect(QPoint(), o.iconSize), on);
+                    t.end();
+                    o.icon = QIcon(pm);
+                }
+            }
+            QProxyStyle::drawControl(ce, &o, p, w);
+            return;
+        }
+        QProxyStyle::drawControl(ce, opt, p, w);
     }
     void drawPrimitive(PrimitiveElement pe, const QStyleOption *opt, QPainter *p, const QWidget *w) const override
     {
@@ -96,6 +154,15 @@ public:
                 return;
             }
         }
+        if (const auto *c = cc == CC_ComboBox ? qstyleoption_cast<const QStyleOptionComboBox *>(opt) : nullptr) {
+            if (!c->editable && c->frame && (c->subControls & SC_ComboBoxFrame)) {
+                button(p, c->rect, c->palette, c->state, false, false, c->styleObject);
+                QStyleOptionComboBox o(*c);
+                o.subControls &= ~SC_ComboBoxFrame;
+                QProxyStyle::drawComplexControl(cc, &o, p, w);
+                return;
+            }
+        }
         QProxyStyle::drawComplexControl(cc, opt, p, w);
     }
     QSize sizeFromContents(ContentsType ct, const QStyleOption *opt, const QSize &size, const QWidget *w) const override
@@ -107,6 +174,15 @@ public:
                 return QProxyStyle::sizeFromContents(ct, &o, size, w);
             }
         }
+        if (const auto *b = ct == CT_PushButton ? qstyleoption_cast<const QStyleOptionButton *>(opt) : nullptr) {
+            QStyleOptionButton o(*b);
+            if (inButtonBox(w) && !o.text.isEmpty())
+                o.icon = QIcon();
+            const QSize s = QProxyStyle::sizeFromContents(ct, &o, size, w);
+            return o.text.isEmpty() || (o.features & QStyleOptionButton::Flat) ? s : s + QSize(12, 0);   // room around the label
+        }
+        if (const auto *c = ct == CT_ComboBox ? qstyleoption_cast<const QStyleOptionComboBox *>(opt) : nullptr; c && !c->editable)
+            return QProxyStyle::sizeFromContents(ct, opt, size, w) + QSize(8, 0);
         return QProxyStyle::sizeFromContents(ct, opt, size, w);
     }
     void unpolish(QWidget *w) override
@@ -130,6 +206,99 @@ public:
     }
 
 private:
+    static QColor mix(const QColor &a, const QColor &b, qreal t)
+    {
+        return QColor::fromRgbF(a.redF() + (b.redF() - a.redF()) * t, a.greenF() + (b.greenF() - a.greenF()) * t,
+                                a.blueF() + (b.blueF() - a.blueF()) * t);
+    }
+    // Text on the accent colour: the theme's own, or near-black where that would be hard to read (amber, pink).
+    static QColor onAccent(const QPalette &pal)
+    {
+        const auto lum = [](const QColor &c) {
+            const auto f = [](qreal v) { return v <= 0.04045 ? v / 12.92 : std::pow((v + 0.055) / 1.055, 2.4); };
+            return 0.2126 * f(c.redF()) + 0.7152 * f(c.greenF()) + 0.0722 * f(c.blueF()) + 0.05;
+        };
+        const QColor text = pal.color(QPalette::HighlightedText);
+        const qreal a = lum(pal.color(QPalette::Highlight)), t = lum(text);
+        return qMax(a, t) / qMin(a, t) < 3.0 ? QColor(28, 22, 12) : text;
+    }
+    static bool inButtonBox(const QWidget *w)
+    {
+        return w && qobject_cast<const QDialogButtonBox *>(w->parentWidget());
+    }
+    // Round buttons stay Breeze's.
+    static bool ownButton(const QStyleOptionButton *b, const QWidget *w)
+    {
+        const QObject *o = w ? static_cast<const QObject *>(w) : b->styleObject;
+        return !(o && o->property("_kde_round_button").toBool());
+    }
+    // The one button a window wants you to press: filled. Where Apply is filled (below), OK stays plain.
+    static bool isPrimary(const QStyleOptionButton *b, const QWidget *w)
+    {
+        if (!(b->features & QStyleOptionButton::DefaultButton) || (b->features & QStyleOptionButton::Flat))
+            return false;
+        const auto *box = w ? qobject_cast<const QDialogButtonBox *>(w->parentWidget()) : nullptr;
+        return !(box && box->button(QDialogButtonBox::Apply));
+    }
+    // A button or a closed drop-down: a soft fill, lit from above, inside a hairline.
+    static void button(QPainter *p, const QRect &rect, const QPalette &pal, State st, bool primary, bool flat, const QObject *o)
+    {
+        const bool on = st & State_Enabled, down = on && (st & (State_Sunken)), hover = on && (st & State_MouseOver) && !down;
+        const bool checked = st & State_On;
+        if (flat && !hover && !down && !checked && !(st & State_KeyboardFocusChange && st & State_HasFocus))
+            return;
+        const QColor accent = pal.color(QPalette::Highlight), ink = pal.color(QPalette::ButtonText);
+        QColor base = pal.color(QPalette::Button);
+        const bool dark = pal.color(QPalette::Window).lightnessF() < 0.5;
+        const bool filled = on && (primary || base == accent);   // base == accent: an Apply button with changes waiting
+        QColor top, bottom, edge;
+        if (filled) {
+            base = primary ? accent : base;
+            // close to the accent itself: white text has to stay readable on it
+            top = down ? mix(base, Qt::black, 0.12) : mix(base, Qt::white, hover ? 0.10 : 0.03);
+            bottom = mix(base, Qt::black, down ? 0.16 : hover ? 0.02 : 0.10);
+            edge = mix(base, dark ? Qt::white : Qt::black, dark ? 0.16 : 0.14);
+        } else {
+            if (checked)
+                base = mix(base, accent, dark ? 0.42 : 0.18);
+            const qreal lift = !on ? 0.02 : down ? 0.02 : hover ? 0.13 : 0.075;
+            top = dark ? mix(base, Qt::white, lift) : hover ? mix(base, accent, 0.07) : down ? mix(base, accent, 0.14) : base;
+            bottom = dark ? mix(base, Qt::white, lift * 0.62) : mix(top, Qt::black, 0.022);
+            edge = checked ? mix(base, accent, 0.6) : mix(base, ink, !on ? 0.09 : hover ? 0.30 : 0.18);
+        }
+        if (o && o->property("_kde_highlight_neutral").toBool())
+            edge = QColor(246, 116, 0);   // Settings: "highlight what I changed"
+
+        p->save();
+        p->setRenderHint(QPainter::Antialiasing);
+        const qreal r = 6;
+        const QRectF box = QRectF(rect).adjusted(0.5, 0.5, -0.5, -1.5);
+        if (on && !down && !flat) {   // rests on the window: one soft line of shadow below
+            p->setPen(Qt::NoPen);
+            p->setBrush(QColor(0, 0, 0, dark ? 70 : 28));
+            p->drawRoundedRect(box.translated(0, 1), r, r);
+        }
+        QLinearGradient fill(box.topLeft(), box.bottomLeft());
+        fill.setColorAt(0, top);
+        fill.setColorAt(1, bottom);
+        p->setPen(QPen(edge, 1));
+        p->setBrush(fill);
+        p->drawRoundedRect(box, r, r);
+        if (on && !down && (dark || filled)) {   // the light catching the top edge
+            QLinearGradient light(box.topLeft(), box.topLeft() + QPointF(0, r));
+            light.setColorAt(0, QColor(255, 255, 255, filled ? 70 : 26));
+            light.setColorAt(1, QColor(255, 255, 255, 0));
+            p->setPen(QPen(light, 1));
+            p->setBrush(Qt::NoBrush);
+            p->drawRoundedRect(box.adjusted(1, 1, -1, -1), r - 1, r - 1);
+        }
+        if (on && (st & State_HasFocus) && (st & State_KeyboardFocusChange)) {   // reached with the keyboard
+            p->setPen(QPen(filled ? onAccent(pal) : pal.color(QPalette::Link), 2));
+            p->setBrush(Qt::NoBrush);
+            p->drawRoundedRect(filled ? box.adjusted(2.5, 2.5, -2.5, -2.5) : box.adjusted(0.5, 0.5, -0.5, -0.5), filled ? r - 2 : r, filled ? r - 2 : r);
+        }
+        p->restore();
+    }
     // Files' file view (its items are painted on a graphics view inside KItemListContainer).
     static bool inFileView(const QWidget *w)
     {

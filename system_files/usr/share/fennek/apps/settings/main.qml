@@ -238,7 +238,7 @@ QQC2.ApplicationWindow {
                         Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
                         Layout.preferredHeight: Layout.preferredWidth
                     }
-                    Kirigami.Heading { text: root.page ? (root.itemName(root.page) || pageView.title) : ""; level: 2; Layout.fillWidth: true; elide: Text.ElideRight }
+                    Kirigami.Heading { text: root.page ? (root.itemName(root.page) || pageView.title) : ""; level: 2; type: Kirigami.Heading.Type.Primary; Layout.fillWidth: true; elide: Text.ElideRight }
                 }
                 Kirigami.Separator { Layout.fillWidth: true }
                 // Fennek's own pages (Updates...): the same page its own window shows.
@@ -276,7 +276,7 @@ QQC2.ApplicationWindow {
                         Layout.topMargin: Kirigami.Units.gridUnit * 1.5
                         Layout.leftMargin: Kirigami.Units.gridUnit * 2
                         text: root.query !== "" ? tr.i18n("Results") : root.category ? tr.i18n(root.category.name) : tr.i18n(tr.i18n("Home"))
-                        level: 1
+                        level: 1; type: Kirigami.Heading.Type.Primary
                     }
 
                     // Home: your account and this PC's state, then the categories as large cards.
@@ -301,7 +301,7 @@ QQC2.ApplicationWindow {
                             ColumnLayout {
                                 spacing: 2
                                 Layout.fillWidth: true
-                                Kirigami.Heading { text: kuser.fullName || kuser.loginName; level: 2; Layout.fillWidth: true; elide: Text.ElideRight }
+                                Kirigami.Heading { text: kuser.fullName || kuser.loginName; level: 2; type: Kirigami.Heading.Type.Primary; Layout.fillWidth: true; elide: Text.ElideRight }
                                 QQC2.Label { text: tr.i18n("Local account · Fennek OS"); opacity: 0.7 }
                             }
                             // Status chips: click to open the matching place.

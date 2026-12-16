@@ -31,8 +31,7 @@ QQC2.ApplicationWindow {
             Kirigami.Heading {
                 Layout.alignment: Qt.AlignHCenter
                 text: tr.i18n("Welcome to Fennek OS")
-                level: 1
-                font.weight: Font.Light
+                level: 1; type: Kirigami.Heading.Type.Primary
             }
             QQC2.Label {
                 Layout.alignment: Qt.AlignHCenter
@@ -52,7 +51,6 @@ QQC2.ApplicationWindow {
                 }
                 QQC2.Button {
                     highlighted: true
-                    icon.name: "fennek"
                     text: tr.i18n("Install Fennek OS")
                     onClicked: { run.connectSource("setsid -f /usr/libexec/fennek-before-install"); root.hide(); bye.start() }
                 }

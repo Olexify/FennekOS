@@ -58,7 +58,7 @@ Item {
                 Kirigami.Icon { source: "drive-removable-media"; Layout.preferredWidth: 48; Layout.preferredHeight: 48 }
                 ColumnLayout {
                     spacing: 2
-                    Kirigami.Heading { text: tr.i18n("Backup"); level: 1 }
+                    Kirigami.Heading { text: tr.i18n("Backup"); level: 1; type: Kirigami.Heading.Type.Primary }
                     QQC2.Label {
                         text: root.status.on ? (root.status.label + (root.status.connected ? tr.i18n(" · connected") : tr.i18n(" · not connected")))
                                              : tr.i18n("Off")
@@ -111,7 +111,7 @@ Item {
             }
 
             // Pick a drive (also to switch drives).
-            Kirigami.Heading { text: root.status.on ? tr.i18n("Back up to another drive") : tr.i18n("Choose a drive"); level: 3 }
+            Kirigami.Heading { text: root.status.on ? tr.i18n("Back up to another drive") : tr.i18n("Choose a drive"); level: 3; type: Kirigami.Heading.Type.Primary }
             ListView {
                 Layout.fillWidth: true
                 Layout.fillHeight: true

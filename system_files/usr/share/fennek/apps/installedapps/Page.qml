@@ -90,7 +90,7 @@ Item {
             spacing: Kirigami.Units.smallSpacing
             Kirigami.Heading {
                 text: !root.loaded ? tr.i18n("Looking…") : tr.i18np("%1 app", "%1 apps", root.apps.length)
-                level: 1
+                level: 1; type: Kirigami.Heading.Type.Primary
             }
             QQC2.Label { text: tr.i18n("Apps you added. What Fennek OS itself needs doesn't show here and can't be removed by accident."); opacity: 0.7; wrapMode: Text.Wrap; Layout.fillWidth: true }
             QQC2.Label { visible: root.error !== ""; text: root.error; color: Kirigami.Theme.negativeTextColor; wrapMode: Text.Wrap; Layout.fillWidth: true }

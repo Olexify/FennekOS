@@ -86,7 +86,7 @@ Item {
             }
 
             // ---- Store apps ----
-            Kirigami.Heading { text: tr.i18n("Apps"); level: 2; Layout.leftMargin: Kirigami.Units.largeSpacing * 2 }
+            Kirigami.Heading { text: tr.i18n("Apps"); level: 2; type: Kirigami.Heading.Type.Primary; Layout.leftMargin: Kirigami.Units.largeSpacing * 2 }
             QQC2.Label {
                 visible: root.loaded && root.apps.length === 0
                 text: tr.i18n("No apps from the Store yet.")
@@ -187,7 +187,7 @@ Item {
             // ---- Classic programs ----
             Kirigami.Heading {
                 text: tr.i18n("Classic programs")
-                level: 2
+                level: 2; type: Kirigami.Heading.Type.Primary
                 Layout.topMargin: Kirigami.Units.largeSpacing
                 Layout.leftMargin: Kirigami.Units.largeSpacing * 2
             }

@@ -89,7 +89,7 @@ Item {
                 ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 2
-                    Kirigami.Heading { text: tr.i18n("Firewall"); level: 1 }
+                    Kirigami.Heading { text: tr.i18n("Firewall"); level: 1; type: Kirigami.Heading.Type.Primary }
                     QQC2.Label {
                         Layout.fillWidth: true
                         wrapMode: Text.Wrap
@@ -139,7 +139,7 @@ Item {
                 Layout.leftMargin: Kirigami.Units.gridUnit * 2
                 Layout.rightMargin: Kirigami.Units.gridUnit * 2
                 spacing: Kirigami.Units.smallSpacing
-                Kirigami.Heading { text: tr.i18n("This network"); level: 2 }
+                Kirigami.Heading { text: tr.i18n("This network"); level: 2; type: Kirigami.Heading.Type.Primary }
                 Choice {
                     text: tr.i18n("Home or work: other devices can find printers and pair your phone")
                     checked: root.profile === "home"
@@ -166,7 +166,7 @@ Item {
                 Layout.leftMargin: Kirigami.Units.gridUnit * 2
                 Layout.rightMargin: Kirigami.Units.gridUnit * 2
                 spacing: Kirigami.Units.smallSpacing
-                Kirigami.Heading { text: tr.i18n("Using the internet now"); level: 2 }
+                Kirigami.Heading { text: tr.i18n("Using the internet now"); level: 2; type: Kirigami.Heading.Type.Primary }
                 QQC2.Label { Layout.fillWidth: true; wrapMode: Text.Wrap; text: tr.i18n("Click an app to see where it lives, its processes and each connection."); opacity: 0.7; font: Kirigami.Theme.smallFont }
                 Kirigami.PlaceholderMessage {
                     Layout.fillWidth: true
@@ -247,7 +247,7 @@ Item {
                 Layout.leftMargin: Kirigami.Units.gridUnit * 2
                 Layout.rightMargin: Kirigami.Units.gridUnit * 2
                 spacing: Kirigami.Units.smallSpacing
-                Kirigami.Heading { text: tr.i18n("Apps without internet"); level: 2 }
+                Kirigami.Heading { text: tr.i18n("Apps without internet"); level: 2; type: Kirigami.Heading.Type.Primary }
                 Kirigami.PlaceholderMessage {
                     Layout.fillWidth: true
                     visible: root.blocked.length === 0

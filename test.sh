@@ -475,6 +475,7 @@ grep -q '^ViewMode=1' /etc/skel/.local/share/dolphin/view_properties/global/.dir
 q=$(ls -d /usr/lib*/qt6/qml/org/kde/desktop | head -1)
 grep -q "wheelEnabled: false  // Fennek" "$q/ComboBox.qml" && grep -q "wheelEnabled: false  // Fennek" "$q/SpinBox.qml" \
     && grep -q "wheel.accepted = false; return;  // Fennek" "$q/Slider.qml" && ! grep -q "^prefer " "$q/qmldir" || fail "mouse-wheel comfort patch (and the patched files are the ones used)"
+grep -q 'controlRoot.highlighted || .*// Fennek OS' "$q/Button.qml" || fail "the main button in a window is filled"
 grep -q "Fennek OS: a knob you can see" "$q/private/SwitchIndicator.qml" && ! grep -q "^prefer " "$q/private/qmldir" || fail "switches: on and off easy to tell apart"
 for f in "$q/ComboBox.qml" "$q/SpinBox.qml" "$q/Slider.qml" "$q/private/SwitchIndicator.qml" /etc/zshrc $(x86 && ls /usr/lib/python3*/site-packages/umu/umu_runtime.py); do
     [ "$(tr -d '\000' < "$f" | wc -c)" = "$(wc -c < "$f")" ] || fail "$f has zero bytes (broken in-place edit)"
