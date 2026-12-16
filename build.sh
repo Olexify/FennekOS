@@ -447,7 +447,9 @@ rm -f /tmp/theme-*.png
 # Breeze draws dark symbols, unreadable on dark windows and panels).
 fni=/usr/share/icons/Fennek; fdi=/usr/share/icons/Fennek-Dark
 mkdir -p "$fdi/scalable/places"
-for d in apps devices actions; do ln -s "../../Fennek/scalable/$d" "$fdi/scalable/$d"; done
+for d in apps devices; do ln -s "../../Fennek/scalable/$d" "$fdi/scalable/$d"; done
+cp -r "$fni/scalable/actions" "$fdi/scalable/actions"
+sed -i 's/color:#232629/color:#fcfcfc/' "$fdi"/scalable/actions/*.svg   # for programs that don't recolour them
 for f in "$fni"/scalable/places/*.svg; do
     n=${f##*/}; src=$(find /usr/share/icons/breeze-dark -name "$n" -path '*places*' | sort | tail -1)
     if [ "${n%-symbolic.svg}" != "$n" ] && [ -n "$src" ]; then cp "$src" "$fdi/scalable/places/$n"
@@ -505,17 +507,35 @@ p = d / "Slider.qml"; s = p.read_text()
 old = "onWheel: wheel => {\n"
 assert s.count(old) == 1, "Slider.qml changed upstream: revisit the Fennek wheel patch"
 replace_file(p, s.replace(old, old + "                wheel.accepted = false; return;  // Fennek OS: wheel scrolls the page\n"))
-# Switches: KDE's knob has the window's own colour, so in the dark look on and off were hard to tell apart. Here the
-# knob is light on a full accent-coloured track when on, and text-coloured on a plain track when off.
+# Switches: KDE's knob has the window's own colour, so in the dark look on and off were hard to tell apart. Here: a full
+# rounded track, accent-coloured when on, with a round knob inside it.
 p = d / "private/SwitchIndicator.qml"; s = p.read_text()
-for old, new in (
+for old, new, n in (
     ("readonly property color handleColor: Kirigami.Theme.backgroundColor\n",
-     "readonly property color handleColor: indicator.control.checked ? Kirigami.Theme.highlightedTextColor : Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.65)  // Fennek OS: a knob you can see\n"),
-    ("color: Qt.alpha(Kirigami.Theme.highlightColor, 0.5)\n", "color: Kirigami.Theme.highlightColor\n"),
+     "readonly property color handleColor: indicator.control.checked ? Kirigami.Theme.highlightedTextColor : Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.65)  // Fennek OS: a knob you can see\n", 1),
+    ("color: Qt.alpha(Kirigami.Theme.highlightColor, 0.5)\n",
+     "color: indicator.control.enabled ? Kirigami.Theme.highlightColor : Qt.alpha(Kirigami.Theme.textColor, 0.3)\n        opacity: indicator.control.position ?? (indicator.control.checked ? 1 : 0)\n", 1),
+    ("            topMargin: Math.floor(parent.height / 6)\n            bottomMargin: Math.floor(parent.height / 6)\n", "", 1),
+    ("            right: handle.right\n", "            right: inactive.right\n", 1),
+    ("indicator.control.visualPosition * parent.width - (width / 2)))", "3 + indicator.control.visualPosition * (parent.width - width - 6)))", 1),
+    ("            top: parent.top\n            bottom: parent.bottom\n", "            top: parent.top\n            bottom: parent.bottom\n            margins: 3\n", 1),
+    ("        border.color: colorFactory.handleBorderColor\n", "        border.width: 0\n", 1),
 ):
-    assert s.count(old) == 1, "SwitchIndicator.qml changed upstream: revisit the Fennek switch colours"
+    assert s.count(old) == n, "SwitchIndicator.qml changed upstream: revisit the Fennek switches: " + old
     s = s.replace(old, new)
 replace_file(p, s)
+# Drop-down lists and menus: rounder, a softer shadow, more room per line, the line under the pointer as a soft patch.
+for name, changes in (
+    ("Menu.qml", (("radius: Kirigami.Units.cornerRadius\n", "radius: 8  // Fennek OS\n"), ("shadow.yOffset: 2\n", "shadow.yOffset: 4\n"),
+                  ("shadow.size: 8\n", "shadow.size: 18\n"))),
+    ("MenuItem.qml", (("hasTransientTouchInput ? 8 : 4 ", "hasTransientTouchInput ? 8 : 6 "), ("border.width: 1\n", "border.width: 0  // Fennek OS\n"))),
+    ("ComboBox.qml", (("        y: controlRoot.height\n", "        y: controlRoot.height + 4\n"),)),
+):
+    p = d / name; s = p.read_text()
+    for old, new in changes:
+        assert s.count(old) == 1, f"{name} changed upstream: revisit the Fennek menus: " + old
+        s = s.replace(old, new)
+    replace_file(p, s)
 # The button a window wants you to press (highlighted: true) is filled with the accent colour: the Fennek style paints it
 # like a dialog's default button.
 p = d / "Button.qml"; s = p.read_text()

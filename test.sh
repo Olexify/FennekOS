@@ -429,9 +429,8 @@ for n in 16 22 24 32 48 64 96 128 256; do grep -q "^\[${n}x$n/apps\]" /usr/share
 [ ! -e /usr/share/icons/hicolor/scalable/apps/fennek.svg ] && [ -s /usr/share/fennek/fennek.svg ] || fail "the fox: small sizes from their own pictures"
 w=/usr/share/plasma/packages/org.kde.plasmasetup
 { rpm -V plasma-setup || true; } | grep -q ' /usr/libexec/plasma-setup$' && [ -s /usr/share/wallpapers/Fennek/contents/images_dark/3840x2160.jpg ] && grep -q 'apps/fennek.png' "$w.finished/contents/ui/main.qml" && [ ! -e "$w.prepare" ] && [ -d "$w.account" ] && grep -q 'plasma-setup \]; then' /usr/libexec/fennek-first-login || fail "first-run wizard: Fennek's name, fox and wallpaper, no Welcome on top"
-c() { kreadconfig6 --file "$1" --group Colors:Window --key BackgroundNormal; }; k() { kreadconfig6 --file "$1" --group General --key Name; }
-h=$(mktemp -d); (USER=plasma-setup HOME=$h XDG_CONFIG_HOME=$h; . /etc/xdg/plasma-workspace/env/fennek-wizard-colours.sh); d=/usr/share/color-schemes/FennekDark.colors
-[ -n "$(c $d)" ] && [ "$(c "$h/kdeglobals")" = "$(c $d)" ] && [ -n "$(k $d)" ] && ! grep -q '^\[General\]\|^Name=' "$h/kdeglobals" || fail "first-run wizard opens in the dark colours"
+h=$(mktemp -d); (USER=plasma-setup HOME=$h XDG_CONFIG_HOME=$h; . /etc/xdg/plasma-workspace/env/fennek-wizard-colours.sh)
+[ -s /usr/share/color-schemes/FennekDark.colors ] && grep -qx ColorScheme=FennekDark "$h/kdeglobals" || fail "first-run wizard opens in the dark colours"
 rm -rf "$h"
 /usr/libexec/fennek-pin-quick-access --selftest >/dev/null && /usr/libexec/fennek-pin-start --selftest >/dev/null && grep -q "^Exec=/usr/libexec/fennek-pin-start" /usr/share/kio/servicemenus/fennek-pin-quick-access.desktop && grep -q "^X-KDE-Submenu=Pin to" /usr/share/kio/servicemenus/fennek-pin-quick-access.desktop || fail "Pin to: Start and Quick access"
 h=$(mktemp -d); touch "$h/a b" "$h/c"
@@ -477,6 +476,8 @@ grep -q "wheelEnabled: false  // Fennek" "$q/ComboBox.qml" && grep -q "wheelEnab
     && grep -q "wheel.accepted = false; return;  // Fennek" "$q/Slider.qml" && ! grep -q "^prefer " "$q/qmldir" || fail "mouse-wheel comfort patch (and the patched files are the ones used)"
 grep -q 'controlRoot.highlighted || .*// Fennek OS' "$q/Button.qml" || fail "the main button in a window is filled"
 grep -q "Fennek OS: a knob you can see" "$q/private/SwitchIndicator.qml" && ! grep -q "^prefer " "$q/private/qmldir" || fail "switches: on and off easy to tell apart"
+grep -q "radius: 8  // Fennek OS" "$q/Menu.qml" && grep -q "border.width: 0  // Fennek OS" "$q/MenuItem.qml" || fail "drop-down lists and menus: the soft look"
+for i in overflow-menu search dialog-ok; do grep -q 232629 "/usr/share/icons/Fennek/scalable/actions/$i.svg" && grep -q fcfcfc "/usr/share/icons/Fennek-Dark/scalable/actions/$i.svg" || fail "line icon $i"; done
 for f in "$q/ComboBox.qml" "$q/SpinBox.qml" "$q/Slider.qml" "$q/private/SwitchIndicator.qml" /etc/zshrc $(x86 && ls /usr/lib/python3*/site-packages/umu/umu_runtime.py); do
     [ "$(tr -d '\000' < "$f" | wc -c)" = "$(wc -c < "$f")" ] || fail "$f has zero bytes (broken in-place edit)"
 done

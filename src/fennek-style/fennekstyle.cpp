@@ -1,4 +1,4 @@
-// Fennek OS widget style ("Fennek"): Breeze, with Fennek's own buttons and drop-downs (button() below; Qt Quick windows
+// Fennek OS widget style ("Fennek"): Breeze, with Fennek's own buttons, drop-downs, text boxes, tick boxes and sliders (button() and below; Qt Quick windows
 // paint theirs through this style too, so every window matches), plus classic-desktop habits. The mouse wheel over a
 // drop-down, number box or slider scrolls the page around it, unless you clicked into that control first.
 // (Breeze's own behaviour changes the value of whatever happens to be under the pointer while scrolling.)
@@ -107,8 +107,8 @@ public:
         }
         if (b && ce == CE_PushButtonLabel) {
             QStyleOptionButton o(*b);
-            if (inButtonBox(w) && !o.text.isEmpty())
-                o.icon = QIcon();   // Yes / No / Cancel: the word says it
+            if (plainWord(w) && !o.text.isEmpty())
+                o.icon = QIcon();
             if ((isPrimary(b, w) || o.palette.color(QPalette::Button) == o.palette.color(QPalette::Highlight))
                 && (o.state & State_Enabled) && ownButton(b, w)) {
                 const QColor on = onAccent(o.palette);
@@ -142,6 +142,33 @@ public:
                 }
             }
         }
+        const bool ownEdges = w && w->property("_breeze_borders_sides").isValid();   // joined to its neighbours: Breeze's
+        switch (pe) {
+        case PE_PanelLineEdit:   // without the square fill behind the rounded box
+            if (const auto *f = qstyleoption_cast<const QStyleOptionFrame *>(opt); f && f->lineWidth > 0 && !ownEdges) {
+                drawPrimitive(PE_FrameLineEdit, opt, p, w);
+                return;
+            }
+            break;
+        case PE_FrameLineEdit:
+            if (!ownEdges && field(p, opt))
+                return;
+            break;
+        case PE_IndicatorCheckBox:
+            mark(p, opt, false);
+            return;
+        case PE_IndicatorRadioButton:
+            mark(p, opt, true);
+            return;
+        case PE_PanelButtonTool:
+            if (!(w && qobject_cast<const QTabBar *>(w->parentWidget()))) {
+                button(p, opt->rect, opt->palette, opt->state, false, opt->state & State_AutoRaise, opt->styleObject);
+                return;
+            }
+            break;
+        default:
+            break;
+        }
         QProxyStyle::drawPrimitive(pe, opt, p, w);
     }
     void drawComplexControl(ComplexControl cc, const QStyleOptionComplex *opt, QPainter *p, const QWidget *w) const override
@@ -150,13 +177,42 @@ public:
             if (const auto *t = qstyleoption_cast<const QStyleOptionToolButton *>(opt)) {
                 QStyleOptionToolButton o(*t);
                 o.features &= ~QStyleOptionToolButton::PopupDelay;   // back / forward: no tiny arrow
+                if ((o.subControls & SC_ToolButton) && !(w && qobject_cast<const QTabBar *>(w->parentWidget()))) {
+                    QStyleOption panel(o);
+                    if (!(o.state & State_AutoRaise))
+                        panel.rect = subControlRect(cc, &o, SC_ToolButton, w);
+                    drawPrimitive(PE_PanelButtonTool, &panel, p, w);
+                    o.subControls &= ~SC_ToolButton;
+                }
                 QProxyStyle::drawComplexControl(cc, &o, p, w);
                 return;
             }
         }
+        if (const auto *s = cc == CC_SpinBox ? qstyleoption_cast<const QStyleOptionSpinBox *>(opt) : nullptr) {
+            QStyleOptionSpinBox o(*s);
+            if (s->frame && (s->subControls & SC_SpinBoxFrame) && field(p, s))
+                o.subControls &= ~SC_SpinBoxFrame;
+            QProxyStyle::drawComplexControl(cc, &o, p, w);
+            return;
+        }
+        if (const auto *s = cc == CC_Slider ? qstyleoption_cast<const QStyleOptionSlider *>(opt) : nullptr) {
+            if (s->subControls & SC_SliderTickmarks) {
+                QStyleOptionSlider o(*s);
+                o.subControls = SC_SliderTickmarks;
+                QProxyStyle::drawComplexControl(cc, &o, p, w);
+            }
+            slider(p, s, subControlRect(cc, s, SC_SliderGroove, w), subControlRect(cc, s, SC_SliderHandle, w));
+            return;
+        }
         if (const auto *c = cc == CC_ComboBox ? qstyleoption_cast<const QStyleOptionComboBox *>(opt) : nullptr) {
             if (!c->editable && c->frame && (c->subControls & SC_ComboBoxFrame)) {
                 button(p, c->rect, c->palette, c->state, false, false, c->styleObject);
+                QStyleOptionComboBox o(*c);
+                o.subControls &= ~SC_ComboBoxFrame;
+                QProxyStyle::drawComplexControl(cc, &o, p, w);
+                return;
+            }
+            if (c->editable && c->frame && (c->subControls & SC_ComboBoxFrame) && field(p, c)) {
                 QStyleOptionComboBox o(*c);
                 o.subControls &= ~SC_ComboBoxFrame;
                 QProxyStyle::drawComplexControl(cc, &o, p, w);
@@ -176,7 +232,7 @@ public:
         }
         if (const auto *b = ct == CT_PushButton ? qstyleoption_cast<const QStyleOptionButton *>(opt) : nullptr) {
             QStyleOptionButton o(*b);
-            if (inButtonBox(w) && !o.text.isEmpty())
+            if (plainWord(w) && !o.text.isEmpty())
                 o.icon = QIcon();
             const QSize s = QProxyStyle::sizeFromContents(ct, &o, size, w);
             return o.text.isEmpty() || (o.features & QStyleOptionButton::Flat) ? s : s + QSize(12, 0);   // room around the label
@@ -222,9 +278,13 @@ private:
         const qreal a = lum(pal.color(QPalette::Highlight)), t = lum(text);
         return qMax(a, t) / qMin(a, t) < 3.0 ? QColor(28, 22, 12) : text;
     }
-    static bool inButtonBox(const QWidget *w)
+    // No, Cancel and Close in a dialog: the word says it, no icon.
+    static bool plainWord(const QWidget *w)
     {
-        return w && qobject_cast<const QDialogButtonBox *>(w->parentWidget());
+        const auto *box = w ? qobject_cast<const QDialogButtonBox *>(w->parentWidget()) : nullptr;
+        const auto *b = box ? qobject_cast<const QAbstractButton *>(w) : nullptr;
+        const auto role = b ? box->buttonRole(const_cast<QAbstractButton *>(b)) : QDialogButtonBox::InvalidRole;
+        return role == QDialogButtonBox::RejectRole || role == QDialogButtonBox::NoRole;
     }
     // Round buttons stay Breeze's.
     static bool ownButton(const QStyleOptionButton *b, const QWidget *w)
@@ -240,6 +300,123 @@ private:
         const auto *box = w ? qobject_cast<const QDialogButtonBox *>(w->parentWidget()) : nullptr;
         return !(box && box->button(QDialogButtonBox::Apply));
     }
+    // Settings: "highlight what I changed".
+    static constexpr QColor changedColor = QColor(246, 116, 0);
+    static bool changed(const QObject *o) { return o && o->property("_kde_highlight_neutral").toBool(); }
+    static bool isDark(const QPalette &pal) { return pal.color(QPalette::Window).lightnessF() < 0.5; }
+
+    // A text, search or number box. False when there's no room for a frame (a cell being edited): Breeze then fills it.
+    static bool field(QPainter *p, const QStyleOption *opt)
+    {
+        if (opt->rect.height() < opt->fontMetrics.height() + 6)
+            return false;
+        const bool on = opt->state & State_Enabled, focus = on && (opt->state & State_HasFocus), hover = on && (opt->state & State_MouseOver);
+        const QColor base = opt->palette.color(QPalette::Base), ink = opt->palette.color(QPalette::Text);
+        p->save();
+        p->setRenderHint(QPainter::Antialiasing);
+        const QRectF box = QRectF(opt->rect).adjusted(0.5, 0.5, -0.5, -0.5);
+        const QColor edge = changed(opt->styleObject) ? changedColor : focus ? opt->palette.color(QPalette::Highlight)
+                                                                             : mix(base, ink, !on ? 0.10 : hover ? 0.36 : 0.22);
+        p->setPen(QPen(edge, focus ? 2 : 1));
+        p->setBrush(base);
+        p->drawRoundedRect(focus ? box.adjusted(0.5, 0.5, -0.5, -0.5) : box, 6, 6);
+        p->restore();
+        return true;
+    }
+    // A tick box or a radio button: empty like a text box, filled with the accent colour when chosen.
+    static void mark(QPainter *p, const QStyleOption *opt, bool round)
+    {
+        const State st = opt->state;
+        const bool on = st & State_Enabled, partial = st & State_NoChange, chosen = (st & State_On) || partial;
+        const bool hover = on && (st & State_MouseOver), down = on && (st & State_Sunken);
+        QPalette pal = opt->palette;
+        pal.setCurrentColorGroup(QPalette::Active);   // greyed out = the same picture, fainter: the greyed accent vanishes on dark
+        const qreal side = qMin(18, qMin(opt->rect.width(), opt->rect.height()));
+        QRectF box(0, 0, side, side);
+        box.moveCenter(QRectF(opt->rect).center());
+        box.adjust(0.5, 0.5, -0.5, -0.5);
+        const qreal r = round ? side / 2 : 4.5;
+        const QColor base = pal.color(QPalette::Base), ink = pal.color(QPalette::Text), accent = pal.color(QPalette::Highlight);
+        p->save();
+        p->setRenderHint(QPainter::Antialiasing);
+        if (!on)
+            p->setOpacity(p->opacity() * 0.45);
+        QColor edge = chosen ? mix(accent, isDark(pal) ? Qt::white : Qt::black, 0.15) : hover ? accent : mix(base, ink, 0.40);
+        if (changed(opt->styleObject))
+            edge = changedColor;
+        QLinearGradient fill(box.topLeft(), box.bottomLeft());
+        fill.setColorAt(0, chosen ? mix(accent, Qt::white, hover ? 0.12 : 0.04) : down ? mix(base, accent, 0.25) : base);
+        fill.setColorAt(1, chosen ? mix(accent, Qt::black, down ? 0.16 : 0.08) : down ? mix(base, accent, 0.25) : base);
+        p->setPen(QPen(edge, 1));
+        p->setBrush(fill);
+        p->drawRoundedRect(box, r, r);
+        const QColor sign = onAccent(pal);
+        const QPointF c = box.center();
+        const qreal u = side / 18;
+        if (chosen && round) {
+            p->setPen(Qt::NoPen);
+            p->setBrush(sign);
+            p->drawEllipse(c, 3.4 * u, 3.4 * u);
+        } else if (chosen) {
+            p->setPen(QPen(sign, 2 * u, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+            if (partial)
+                p->drawLine(c + QPointF(-3.5, 0) * u, c + QPointF(3.5, 0) * u);
+            else
+                p->drawPolyline(QPolygonF{c + QPointF(-4, 0.3) * u, c + QPointF(-1.3, 3) * u, c + QPointF(4, -2.8) * u});
+        }
+        p->restore();
+    }
+    // A slider: a slim rounded track, filled up to a white knob with an accent-coloured centre.
+    static void slider(QPainter *p, const QStyleOptionSlider *s, const QRect &groove, const QRect &handle)
+    {
+        const bool on = s->state & State_Enabled, flat = s->orientation == Qt::Horizontal;
+        const bool grabbed = on && (s->state & (State_Sunken | State_MouseOver));
+        QPalette pal = s->palette;
+        pal.setCurrentColorGroup(QPalette::Active);
+        const QColor accent = pal.color(QPalette::Highlight);
+        const QPointF c = QRectF(handle).center();
+        QRectF track(groove);
+        if (flat)
+            track = QRectF(groove.left(), c.y() - 2, groove.width(), 4);
+        else
+            track = QRectF(c.x() - 2, groove.top(), 4, groove.height());
+        p->save();
+        p->setRenderHint(QPainter::Antialiasing);
+        p->setPen(Qt::NoPen);
+        if (!on)
+            p->setOpacity(p->opacity() * 0.5);
+        if (s->subControls & SC_SliderGroove) {
+            p->setBrush(mix(pal.color(QPalette::Window), pal.color(QPalette::WindowText), 0.22));
+            p->drawRoundedRect(track, 2, 2);
+            QRectF done(track);
+            if (flat && s->upsideDown)   // also right-to-left
+                done.setLeft(c.x());
+            else if (flat)
+                done.setRight(c.x());
+            else if (s->upsideDown)
+                done.setTop(c.y());
+            else
+                done.setBottom(c.y());
+            p->setBrush(accent);
+            p->drawRoundedRect(done, 2, 2);
+        }
+        if (s->subControls & SC_SliderHandle) {
+            const qreal r = qMin(9.0, qMin(handle.width(), handle.height()) / 2.0 - 1);
+            p->setBrush(QColor(0, 0, 0, 50));
+            p->drawEllipse(c + QPointF(0, 1), r + 0.5, r + 0.5);
+            p->setBrush(QColor(252, 252, 252));
+            p->drawEllipse(c, r, r);
+            p->setBrush(accent);
+            p->drawEllipse(c, r * (grabbed ? 0.62 : 0.48), r * (grabbed ? 0.62 : 0.48));
+            if ((s->state & State_HasFocus) && (s->state & State_KeyboardFocusChange)) {
+                p->setPen(QPen(accent, 2));
+                p->setBrush(Qt::NoBrush);
+                p->drawEllipse(c, r, r);
+            }
+        }
+        p->restore();
+    }
+
     // A button or a closed drop-down: a soft fill, lit from above, inside a hairline.
     static void button(QPainter *p, const QRect &rect, const QPalette &pal, State st, bool primary, bool flat, const QObject *o)
     {
@@ -249,7 +426,7 @@ private:
             return;
         const QColor accent = pal.color(QPalette::Highlight), ink = pal.color(QPalette::ButtonText);
         QColor base = pal.color(QPalette::Button);
-        const bool dark = pal.color(QPalette::Window).lightnessF() < 0.5;
+        const bool dark = isDark(pal);
         const bool filled = on && (primary || base == accent);   // base == accent: an Apply button with changes waiting
         QColor top, bottom, edge;
         if (filled) {
@@ -266,8 +443,10 @@ private:
             bottom = dark ? mix(base, Qt::white, lift * 0.62) : mix(top, Qt::black, 0.022);
             edge = checked ? mix(base, accent, 0.6) : mix(base, ink, !on ? 0.09 : hover ? 0.30 : 0.18);
         }
-        if (o && o->property("_kde_highlight_neutral").toBool())
-            edge = QColor(246, 116, 0);   // Settings: "highlight what I changed"
+        if (flat && !checked)
+            edge = Qt::transparent;   // three dots, toolbar buttons: a soft patch
+        if (changed(o))
+            edge = changedColor;
 
         p->save();
         p->setRenderHint(QPainter::Antialiasing);
