@@ -1416,3 +1416,225 @@ msgstr "Хмарну теку «%1» не вдається відкрити зв
 
 msgid "Copies your folders and bookmarks from its drive"
 msgstr "Копіює ваші теки та закладки з його диска"
+
+msgid "About this computer"
+msgstr "Про цей комп'ютер"
+
+msgid "Version and hardware (Super+Pause)"
+msgstr "Версія та обладнання (Super+Pause)"
+
+msgid "Which apps used the processor and memory, and so the battery"
+msgstr "Які програми використовували процесор і пам'ять, а отже, і батарею"
+
+msgid "battery;usage;history;cpu;memory;power;"
+msgstr "батарея;акумулятор;використання;історія;процесор;пам'ять;живлення;заряд;"
+
+msgid "Copy your folders to a USB drive, every hour while it is connected"
+msgstr "Копіює ваші теки на USB-накопичувач щогодини, поки він під'єднаний"
+
+msgid "migrate;transfer;import;old computer;bookmarks;"
+msgstr "перенесення;імпорт;старий комп'ютер;закладки;міграція;файли;"
+
+msgid "Clipboard history"
+msgstr "Історія буфера обміну"
+
+msgid "Super+V: pick something you copied to paste it"
+msgstr "Super+V: оберіть скопійоване, щоб вставити"
+
+msgid "firewall;internet;block;network;security;"
+msgstr "брандмауер;інтернет;блокування;мережа;безпека;захист;"
+
+msgid "Instant replay and recording (get it)"
+msgstr "Миттєвий повтор і запис (завантажити)"
+
+msgid "Records the screen and keeps an instant replay of the last moments, on the graphics card's own video chip (barely any game performance). Not installed yet: one click installs it."
+msgstr "Записує екран і зберігає миттєвий повтор останніх моментів за допомогою відеочипа відеокарти (майже без впливу на ігри). Ще не встановлено: один клік — і готово."
+
+msgid "record;recording;replay;instant replay;shadowplay;clip;stream;capture;game;"
+msgstr "запис;відео;повтор;екран;кліп;стрім;захоплення;ігри;"
+
+msgid "Don't recommend this"
+msgstr "Не рекомендувати це"
+
+msgid "Epic and GOG games (get it)"
+msgstr "Ігри з Epic і GOG (завантажити)"
+
+msgid "Plays games from Epic and GOG. Not installed yet: one click installs it."
+msgstr "Запускає ігри з Epic і GOG. Ще не встановлено: один клік — і готово."
+
+msgid "epic;gog;amazon;games;launcher;"
+msgstr "ігри;запуск;бібліотека;крамниця;геймінг;"
+
+msgid "Popup notes (get it)"
+msgstr "Спливні нотатки (завантажити)"
+
+msgid "Quick popup notes that keep you focused. Not installed yet: opens its website."
+msgstr "Швидкі спливні нотатки, що допомагають зосередитися. Ще не встановлено: відкриє вебсайт."
+
+msgid "notes;sticky;memo;todo;"
+msgstr "нотатки;стікери;список справ;завдання;нагадування;"
+
+msgid "Office: documents, spreadsheets, presentations (get it)"
+msgstr "Офіс: документи, таблиці, презентації (завантажити)"
+
+msgid "Documents, spreadsheets and presentations, in the classic office formats too. Not installed yet: one click installs it."
+msgstr "Документи, електронні таблиці та презентації, зокрема у класичних офісних форматах. Ще не встановлено: один клік — і готово."
+
+msgid "office;word;excel;powerpoint;docx;xlsx;pptx;document;spreadsheet;presentation;"
+msgstr "офіс;документ;таблиця;презентація;текст;редактор;слайди;"
+
+msgid "Battle.net and other game launchers (get it)"
+msgstr "Battle.net та інші ігрові лаунчери (завантажити)"
+
+msgid "Installs Battle.net and other game launchers. Not installed yet: one click installs it."
+msgstr "Встановлює Battle.net та інші ігрові лаунчери. Ще не встановлено: один клік — і готово."
+
+msgid "battle.net;blizzard;games;launcher;"
+msgstr "ігри;запуск;бібліотека;встановлення;геймінг;"
+
+msgid "Video player (get it)"
+msgstr "Відеоплеєр (завантажити)"
+
+msgid "A fast, beautiful video player with modern controls, thumbnails and resume. Not installed yet: installs it and its setup."
+msgstr "Швидкий і зручний відеоплеєр із сучасним керуванням, мініатюрами та продовженням перегляду. Ще не встановлено: встановить програму й налаштує її."
+
+msgid "video;player;mpv;movie;"
+msgstr "відео;плеєр;програвач;фільми;кіно;перегляд;"
+
+msgid "Noise removal, background effects, virtual camera (get it)"
+msgstr "Шумозаглушення, ефекти фону, віртуальна камера (завантажити)"
+
+msgid "Microphone noise removal and voice, camera background blur and removal, a virtual camera and microphone for OBS, Discord, Zoom. Not installed yet: one click asks how and installs it."
+msgstr "Шумозаглушення мікрофона та голосу, розмиття й видалення фону камери, віртуальна камера та мікрофон для OBS, Discord, Zoom. Ще не встановлено: після кліку запитає параметри та встановить."
+
+msgid "broadcast;nvidia broadcast;noise;background;blur;camera;microphone;stream;obs;"
+msgstr "шумозаглушення;фон;розмиття;камера;мікрофон;стрім;відеодзвінок;голос;"
+
+msgid "Games store and library (get it)"
+msgstr "Крамниця та бібліотека ігор (завантажити)"
+
+msgid "Your games library. Not installed yet: one click installs it."
+msgstr "Ваша бібліотека ігор. Ще не встановлено: один клік — і готово."
+
+msgid "steam;games;valve;"
+msgstr "ігри;крамниця;бібліотека;магазин;геймінг;"
+
+msgid "Mail and calendar (get it)"
+msgstr "Пошта та календар (завантажити)"
+
+msgid "Email, calendar and contacts for any mail account. Not installed yet: one click installs it."
+msgstr "Електронна пошта, календар і контакти для будь-якої поштової скриньки. Ще не встановлено: один клік — і готово."
+
+msgid "mail;email;calendar;contacts;outlook;inbox;"
+msgstr "пошта;листи;календар;контакти;вхідні;скринька;"
+
+msgid "Open disc image"
+msgstr "Відкрити образ диска"
+
+msgid "Install a program"
+msgstr "Встановити програму"
+
+msgid "Says what to do with a Linux program downloaded from a website"
+msgstr "Підкаже, що робити з програмою для Linux, завантаженою із сайту"
+
+msgid "Paste from the clipboard history"
+msgstr "Вставити з історії буфера обміну"
+
+msgid "Pastes what you picked in the Clipboard tab into the window you were in"
+msgstr "Вставляє обране на вкладці буфера обміну у вікно, в якому ви працювали"
+
+msgid "Detailed graphs of processor, memory, disks and network"
+msgstr "Детальні графіки процесора, пам'яті, дисків і мережі"
+
+msgid "performance;graphs;cpu;memory;monitor;"
+msgstr "продуктивність;графіки;процесор;пам'ять;монітор;навантаження;система;"
+
+msgid "Print Screen"
+msgstr "Знімок екрана"
+
+msgid "PrtSc copies the screen, Alt+PrtSc the window, Super+PrtSc saves the screen"
+msgstr "PrtSc копіює екран, Alt+PrtSc — вікно, Super+PrtSc зберігає екран"
+
+msgid "Copy the active window"
+msgstr "Скопіювати активне вікно"
+
+msgid "Save the screen to Screenshots"
+msgstr "Зберегти екран у «Знімки екрана»"
+
+msgid "Blocked downloads"
+msgstr "Заблоковані завантаження"
+
+msgid "Files the download guard blocked: delete them or restore a false alarm"
+msgstr "Файли, які заблокував захист завантажень: видаліть їх або відновіть у разі хибного спрацювання"
+
+msgid "virus;antivirus;malware;threat;blocked;defender;"
+msgstr "вірус;антивірус;загроза;заблоковано;захист;карантин;безпека;"
+
+msgid "Restart to Windows"
+msgstr "Перезавантажити у Windows"
+
+msgid "Restart into Windows once; the next restart comes back to Fennek OS"
+msgstr "Одноразове перезавантаження у Windows; наступне поверне у Fennek OS"
+
+msgid "windows;dual boot;reboot;restart;"
+msgstr "перезавантаження;перезапуск;вибір системи;завантаження;"
+
+msgid "Run Windows program"
+msgstr "Запустити програму Windows"
+
+msgid "Runs .exe/.msi files with Proton; unknown programs run in a sandbox"
+msgstr "Запускає файли .exe/.msi через Proton; невідомі програми відкриваються в пісочниці"
+
+msgid "Open a program, a file or folder on this PC, or a web address (Super+R)"
+msgstr "Відкрити програму, файл або теку на цьому ПК чи вебадресу (Super+R)"
+
+msgid "run;launch;command;open;execute;find;file;"
+msgstr "запустити;виконати;команда;відкрити;знайти;файл;програма;"
+
+msgid "Search"
+msgstr "Пошук"
+
+msgid "Find files and folders"
+msgstr "Пошук файлів і тек"
+
+msgid "Every file and folder that matches, with folder, date and size (Super+S)"
+msgstr "Усі відповідні файли й теки із зазначенням теки, дати та розміру (Super+S)"
+
+msgid "search;find;files;everything;where is;"
+msgstr "пошук;знайти;файли;теки;де;документи;"
+
+msgid "Security options"
+msgstr "Параметри безпеки"
+
+msgid "Lock, switch user, sign out, change a password, Task Manager (Ctrl+Alt+Del)"
+msgstr "Блокування, зміна користувача, вихід, зміна пароля, Менеджер завдань (Ctrl+Alt+Del)"
+
+msgid "Find a setting, or browse System, Devices, Network, Appearance and more"
+msgstr "Знайдіть потрібне налаштування або перегляньте «Система», «Пристрої», «Мережа», «Вигляд» тощо"
+
+msgid "settings;preferences;control panel;configure;"
+msgstr "налаштування;параметри;панель керування;конфігурація;система;"
+
+msgid "Apps, background services and system services, with what each one uses"
+msgstr "Програми, фонові й системні служби та ресурси, які вони споживають"
+
+msgid "Update Fennek OS: status, automatic updates, schedule, pause, going back"
+msgstr "Оновлення Fennek OS: стан, автооновлення, розклад, пауза, повернення"
+
+msgid "update;upgrade;security;schedule;pause;rollback;"
+msgstr "оновлення;безпека;розклад;пауза;повернення;версія;система;"
+
+msgid "Welcome"
+msgstr "Вітаємо"
+
+msgid "Pick your look and see what keeps you safe"
+msgstr "Оберіть оформлення та дізнайтеся, що дбає про вашу безпеку"
+
+msgid "welcome;start;tour;tips;"
+msgstr "вітаємо;початок;огляд;поради;знайомство;підказки;"
+
+msgid "Quick links"
+msgstr "Швидкі посилання"
+
+msgid "The quick-link menu (Super+X)"
+msgstr "Меню швидких посилань (Super+X)"

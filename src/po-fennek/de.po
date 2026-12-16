@@ -1410,3 +1410,225 @@ msgstr "Der Cloud-Ordner „%1“ kann von hier aus nicht geöffnet werden: Lade
 
 msgid "Copies your folders and bookmarks from its drive"
 msgstr "Kopiert Ihre Ordner und Lesezeichen vom Laufwerk des alten Systems"
+
+msgid "About this computer"
+msgstr "Über diesen Computer"
+
+msgid "Version and hardware (Super+Pause)"
+msgstr "Version und Hardware (Super+Pause)"
+
+msgid "Which apps used the processor and memory, and so the battery"
+msgstr "Welche Programme Prozessor und Speicher beansprucht haben – und damit den Akku"
+
+msgid "battery;usage;history;cpu;memory;power;"
+msgstr "akku;batterie;verbrauch;verlauf;prozessor;speicher;strom;energie;"
+
+msgid "Copy your folders to a USB drive, every hour while it is connected"
+msgstr "Kopiert Ihre Ordner stündlich auf ein USB-Laufwerk, solange es angeschlossen ist"
+
+msgid "migrate;transfer;import;old computer;bookmarks;"
+msgstr "übertragen;importieren;alter computer;lesezeichen;umziehen;daten;"
+
+msgid "Clipboard history"
+msgstr "Zwischenablage-Verlauf"
+
+msgid "Super+V: pick something you copied to paste it"
+msgstr "Super+V: Wählen Sie etwas Kopiertes zum Einfügen aus"
+
+msgid "firewall;internet;block;network;security;"
+msgstr "firewall;internet;netzwerk;blockieren;sicherheit;sperren;schutz;"
+
+msgid "Instant replay and recording (get it)"
+msgstr "Sofortwiedergabe und Aufnahme (herunterladen)"
+
+msgid "Records the screen and keeps an instant replay of the last moments, on the graphics card's own video chip (barely any game performance). Not installed yet: one click installs it."
+msgstr "Nimmt den Bildschirm auf und speichert die letzten Momente als Sofortwiedergabe über den Videochip der Grafikkarte (kaum Leistungsverlust in Spielen). Noch nicht installiert: Ein Klick installiert es."
+
+msgid "record;recording;replay;instant replay;shadowplay;clip;stream;capture;game;"
+msgstr "aufnehmen;aufnahme;wiedergabe;bildschirm;mitschnitt;spiele;video;"
+
+msgid "Don't recommend this"
+msgstr "Nicht empfehlen"
+
+msgid "Epic and GOG games (get it)"
+msgstr "Epic- und GOG-Spiele (herunterladen)"
+
+msgid "Plays games from Epic and GOG. Not installed yet: one click installs it."
+msgstr "Startet Spiele von Epic und GOG. Noch nicht installiert: Ein Klick installiert es."
+
+msgid "epic;gog;amazon;games;launcher;"
+msgstr "spiele;bibliothek;starten;plattform;sammlung;"
+
+msgid "Popup notes (get it)"
+msgstr "Schnellnotizen (herunterladen)"
+
+msgid "Quick popup notes that keep you focused. Not installed yet: opens its website."
+msgstr "Schnelle Notizen, mit denen Sie fokussiert bleiben. Noch nicht installiert: Öffnet die Website."
+
+msgid "notes;sticky;memo;todo;"
+msgstr "notizen;haftnotizen;zettel;aufgaben;merken;erinnerung;"
+
+msgid "Office: documents, spreadsheets, presentations (get it)"
+msgstr "Büro: Dokumente, Tabellen, Präsentationen (herunterladen)"
+
+msgid "Documents, spreadsheets and presentations, in the classic office formats too. Not installed yet: one click installs it."
+msgstr "Dokumente, Tabellen und Präsentationen, auch in klassischen Office-Formaten. Noch nicht installiert: Ein Klick installiert es."
+
+msgid "office;word;excel;powerpoint;docx;xlsx;pptx;document;spreadsheet;presentation;"
+msgstr "büro;dokument;tabelle;präsentation;textverarbeitung;kalkulation;schreiben;"
+
+msgid "Battle.net and other game launchers (get it)"
+msgstr "Battle.net und andere Spiele-Launcher (herunterladen)"
+
+msgid "Installs Battle.net and other game launchers. Not installed yet: one click installs it."
+msgstr "Installiert Battle.net und andere Spiele-Launcher. Noch nicht installiert: Ein Klick installiert es."
+
+msgid "battle.net;blizzard;games;launcher;"
+msgstr "spiele;starten;installieren;bibliothek;sammlung;"
+
+msgid "Video player (get it)"
+msgstr "Videoplayer (herunterladen)"
+
+msgid "A fast, beautiful video player with modern controls, thumbnails and resume. Not installed yet: installs it and its setup."
+msgstr "Ein schneller, moderner Videoplayer mit Vorschaubildern und Fortsetzen-Funktion. Noch nicht installiert: Installiert und richtet ihn ein."
+
+msgid "video;player;mpv;movie;"
+msgstr "video;film;abspielen;medien;wiedergabe;kino;"
+
+msgid "Noise removal, background effects, virtual camera (get it)"
+msgstr "Rauschunterdrückung, Hintergrundeffekte, virtuelle Kamera (herunterladen)"
+
+msgid "Microphone noise removal and voice, camera background blur and removal, a virtual camera and microphone for OBS, Discord, Zoom. Not installed yet: one click asks how and installs it."
+msgstr "Rauschunterdrückung für Mikrofon und Stimme, Hintergrundunschärfe und -entfernung sowie virtuelle Kamera und Mikrofon für OBS, Discord, Zoom. Noch nicht installiert: Ein Klick fragt nach und installiert es."
+
+msgid "broadcast;nvidia broadcast;noise;background;blur;camera;microphone;stream;obs;"
+msgstr "rauschunterdrückung;hintergrund;unschärfe;kamera;mikrofon;stimme;videokonferenz;"
+
+msgid "Games store and library (get it)"
+msgstr "Spiele-Shop und Bibliothek (herunterladen)"
+
+msgid "Your games library. Not installed yet: one click installs it."
+msgstr "Ihre Spielebibliothek. Noch nicht installiert: Ein Klick installiert es."
+
+msgid "steam;games;valve;"
+msgstr "spiele;bibliothek;laden;kaufen;sammlung;"
+
+msgid "Mail and calendar (get it)"
+msgstr "E-Mail und Kalender (herunterladen)"
+
+msgid "Email, calendar and contacts for any mail account. Not installed yet: one click installs it."
+msgstr "E-Mail, Kalender und Kontakte für jedes Postfach. Noch nicht installiert: Ein Klick installiert es."
+
+msgid "mail;email;calendar;contacts;outlook;inbox;"
+msgstr "postfach;nachrichten;kalender;kontakte;posteingang;briefe;"
+
+msgid "Open disc image"
+msgstr "Abbilddatei öffnen"
+
+msgid "Install a program"
+msgstr "Programm installieren"
+
+msgid "Says what to do with a Linux program downloaded from a website"
+msgstr "Erklärt, was Sie mit einem aus dem Internet heruntergeladenen Linux-Programm tun können"
+
+msgid "Paste from the clipboard history"
+msgstr "Aus dem Zwischenablage-Verlauf einfügen"
+
+msgid "Pastes what you picked in the Clipboard tab into the window you were in"
+msgstr "Fügt den gewählten Eintrag aus der Zwischenablage in Ihr vorheriges Fenster ein"
+
+msgid "Detailed graphs of processor, memory, disks and network"
+msgstr "Ausführliche Diagramme zu Prozessor, Speicher, Laufwerken und Netzwerk"
+
+msgid "performance;graphs;cpu;memory;monitor;"
+msgstr "leistung;diagramme;prozessor;speicher;auslastung;überwachung;system;"
+
+msgid "Print Screen"
+msgstr "Bildschirmfoto"
+
+msgid "PrtSc copies the screen, Alt+PrtSc the window, Super+PrtSc saves the screen"
+msgstr "Druck kopiert den Bildschirm, Alt+Druck das Fenster, Super+Druck speichert den Bildschirm"
+
+msgid "Copy the active window"
+msgstr "Aktives Fenster kopieren"
+
+msgid "Save the screen to Screenshots"
+msgstr "Bildschirm in Bildschirmfotos speichern"
+
+msgid "Blocked downloads"
+msgstr "Blockierte Downloads"
+
+msgid "Files the download guard blocked: delete them or restore a false alarm"
+msgstr "Vom Download-Schutz blockierte Dateien: löschen oder bei Fehlalarm wiederherstellen"
+
+msgid "virus;antivirus;malware;threat;blocked;defender;"
+msgstr "virus;antivirus;schadsoftware;bedrohung;blockiert;schutz;quarantäne;"
+
+msgid "Restart to Windows"
+msgstr "In Windows neu starten"
+
+msgid "Restart into Windows once; the next restart comes back to Fennek OS"
+msgstr "Startet einmalig in Windows neu; der nächste Neustart kehrt zu Fennek OS zurück"
+
+msgid "windows;dual boot;reboot;restart;"
+msgstr "neustart;neu starten;systemwechsel;zweitsystem;"
+
+msgid "Run Windows program"
+msgstr "Windows-Programm ausführen"
+
+msgid "Runs .exe/.msi files with Proton; unknown programs run in a sandbox"
+msgstr "Führt .exe-/.msi-Dateien mit Proton aus; unbekannte Programme laufen in einer Sandbox"
+
+msgid "Open a program, a file or folder on this PC, or a web address (Super+R)"
+msgstr "Programm, Datei, Ordner auf diesem PC oder eine Webadresse öffnen (Super+R)"
+
+msgid "run;launch;command;open;execute;find;file;"
+msgstr "ausführen;starten;befehl;öffnen;suchen;datei;programm;"
+
+msgid "Search"
+msgstr "Suche"
+
+msgid "Find files and folders"
+msgstr "Dateien und Ordner finden"
+
+msgid "Every file and folder that matches, with folder, date and size (Super+S)"
+msgstr "Alle passenden Dateien und Ordner mit Speicherort, Datum und Größe (Super+S)"
+
+msgid "search;find;files;everything;where is;"
+msgstr "suchen;finden;dateien;ordner;wo ist;alles;"
+
+msgid "Security options"
+msgstr "Sicherheitsoptionen"
+
+msgid "Lock, switch user, sign out, change a password, Task Manager (Ctrl+Alt+Del)"
+msgstr "Sperren, Benutzer wechseln, Abmelden, Passwort ändern, Task-Manager (Strg+Alt+Entf)"
+
+msgid "Find a setting, or browse System, Devices, Network, Appearance and more"
+msgstr "Suchen Sie eine Einstellung oder stöbern Sie in System, Geräte, Netzwerk, Erscheinungsbild und mehr"
+
+msgid "settings;preferences;control panel;configure;"
+msgstr "einstellungen;systemsteuerung;konfigurieren;anpassen;optionen;"
+
+msgid "Apps, background services and system services, with what each one uses"
+msgstr "Programme, Hintergrund- und Systemdienste mit ihrem jeweiligen Verbrauch"
+
+msgid "Update Fennek OS: status, automatic updates, schedule, pause, going back"
+msgstr "Fennek OS aktualisieren: Status, automatische Updates, Zeitplan, Pause, Zurücksetzen"
+
+msgid "update;upgrade;security;schedule;pause;rollback;"
+msgstr "aktualisierung;aktualisieren;sicherheit;zeitplan;pause;zurücksetzen;"
+
+msgid "Welcome"
+msgstr "Willkommen"
+
+msgid "Pick your look and see what keeps you safe"
+msgstr "Wählen Sie Ihr Design und erfahren Sie, was Sie schützt"
+
+msgid "welcome;start;tour;tips;"
+msgstr "willkommen;einstieg;rundgang;tipps;hilfe;anfang;"
+
+msgid "Quick links"
+msgstr "Schnellzugriff"
+
+msgid "The quick-link menu (Super+X)"
+msgstr "Das Schnellzugriff-Menü (Super+X)"

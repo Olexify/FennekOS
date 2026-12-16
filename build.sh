@@ -996,6 +996,20 @@ for po in "$files"/../src/po-fennek/*.po; do
     mkdir -p "/usr/share/locale/$lang/LC_MESSAGES"
     msgfmt --check -o "/usr/share/locale/$lang/LC_MESSAGES/fennek.mo" "$po"
 done
+# Fennek's entries in Start (names, descriptions, search words) come from the same catalog. The English search words stay.
+python3 - <<'EOF'
+import gettext, pathlib, re
+cats = {p.parts[4]: gettext.GNUTranslations(p.open("rb")) for p in sorted(pathlib.Path("/usr/share/locale").glob("*/LC_MESSAGES/fennek.mo"))}
+def line(m):
+    out = m.group(0)
+    for lang, c in cats.items():
+        s = c.gettext(m.group(2))
+        if s != m.group(2):
+            out += f"\n{m.group(1)}[{lang}]={s}" + (m.group(2) if m.group(1) == "Keywords" else "")
+    return out
+for p in pathlib.Path("/usr/share/applications").glob("fennek-*.desktop"):
+    p.write_text(re.sub(r"^(Name|GenericName|Comment|Keywords)=(.+)$", line, p.read_text(encoding="utf-8"), flags=re.M), encoding="utf-8")
+EOF
 [ -n "${added_gettext:-}" ] && dnf -y remove gettext
 # The gettext command stays: Fennek's alerts and update notices (shell and Rust) read the catalog through it.
 command -v gettext >/dev/null || dnf -y install gettext-runtime
