@@ -49,7 +49,7 @@ Rectangle {
 		},
 		State {
 			when: (modelData.w >= 2 && modelData.h == 2) || (modelData.w == 2 && modelData.h >= 2)
-			PropertyChanges { target: icon; size: mediumIconSize }
+			PropertyChanges { target: icon; size: mediumIconSize; anchors.verticalCenterOffset: label.visible ? -tilePadding : 0 }   // Fennek OS: room for the name
 		},
 		State {
 			when: modelData.w >= 3 && modelData.h >= 3
@@ -87,8 +87,9 @@ Rectangle {
 		text: appObj.isGroup ? (modelData.folded ? "▸  " : "▾  ") + appObj.labelText : appObj.labelText
 		anchors.top: parent.top
 		anchors.bottom: parent.bottom
-		anchors.leftMargin: tilePadding
+		anchors.leftMargin: appObj.isGroup ? tilePadding : tilePadding * 2   // Fennek OS: clear of the round corner
 		anchors.rightMargin: tilePadding
+		anchors.bottomMargin: !appObj.isGroup && modelData.h >= 2 ? tilePadding * 1.5 : 0
 		anchors.left: parent.left
 		anchors.right: parent.right
 		wrapMode: Text.Wrap

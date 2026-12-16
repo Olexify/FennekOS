@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Fennek OS: the status icons of the taskbar and the action center, drawn as one family of fine lines.
+Signal, volume and battery come in levels, so they are drawn here instead of kept as a hundred files.
+Usage: icons.py <folder>"""
+import math
+import pathlib
+import sys
+
+HEAD = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><defs>'
+        '<style type="text/css" id="current-color-scheme">.ColorScheme-Text{color:#232629;}'
+        '.ColorScheme-NegativeText{color:#da4453;}.ColorScheme-NeutralText{color:#f67400;}</style></defs>')
+
+
+def line(d, opacity=1, ink="Text"):
+    return (f'<path class="ColorScheme-{ink}" style="fill:none;stroke:currentColor;stroke-opacity:{opacity};stroke-width:1.1;'
+            f'stroke-linecap:round;stroke-linejoin:round" d="{d}"/>')
+
+
+def fill(d, opacity=0.16, ink="Text"):
+    return f'<path class="ColorScheme-{ink}" style="fill:currentColor;fill-opacity:{opacity};stroke:none" d="{d}"/>'
+
+
+def shape(d):
+    return fill(d) + line(d)
+
+
+def circle(x, y, r):
+    return f"M{x + r} {y}A{r} {r} 0 1 1 {x - r} {y} {r} {r} 0 0 1 {x + r} {y}Z"
+
+
+def box(x, y, w, h, r):
+    return (f"M{x + r} {y}H{x + w - r}A{r} {r} 0 0 1 {x + w} {y + r}V{y + h - r}A{r} {r} 0 0 1 {x + w - r} {y + h}"
+            f"H{x + r}A{r} {r} 0 0 1 {x} {y + h - r}V{y + r}A{r} {r} 0 0 1 {x + r} {y}Z")
+
+
+DIM = 0.32
+CROSS = line("M11.4 10.9 14.2 13.7M14.2 10.9 11.4 13.7")
+ALERT = line("M12.9 9.4V12M12.9 14V14.05", ink="NeutralText")
+LOCK = fill(box(11, 11.2, 3.8, 3, 0.7), 1) + line("M11.9 11.2V10.4A1 1 0 0 1 13.9 10.4V11.2")
+icons = {}
+
+
+def add(names, body):
+    for n in names.split():
+        icons[n] = body
+
+
+# Sound
+speaker = shape("M2 6.3H4.3L7.5 3.5V12.5L4.3 9.7H2Z")
+waves = ["M9.6 6.5A2.1 2.1 0 0 1 9.6 9.5", "M11.3 4.8A4.5 4.5 0 0 1 11.3 11.2", "M13 3.2A6.8 6.8 0 0 1 13 12.8"]
+for n, lit, ink in (("low", 1, "Text"), ("medium", 2, "Text"), ("high", 3, "Text"), ("high-warning", 3, "NeutralText"), ("high-danger", 3, "NegativeText")):
+    add(f"audio-volume-{n}", speaker + "".join(line(w, 1 if i < lit else DIM, ink if i < lit else "Text") for i, w in enumerate(waves)))
+add("audio-volume-muted", speaker + line("M10.2 6.3 13.6 9.7M13.6 6.3 10.2 9.7"))
+capsule, stand = box(5.8, 1.9, 4.4, 7.6, 2.2), line("M3.6 7.6A4.4 4.4 0 0 0 12.4 7.6M8 12V14.1M5.8 14.1H10.2")
+for n, o in (("low", 0.12), ("medium", 0.35), ("high", 0.7)):
+    add(f"microphone-sensitivity-{n}", fill(capsule, o) + line(capsule) + stand)
+add("microphone-sensitivity-muted", line(capsule) + stand + line("M2.6 2.6 13.4 13.4"))
+
+
+# Networks
+def fan(lit, dot=1):
+    s = fill(circle(8, 12.6, 1.1), dot)
+    for i, r in enumerate((3.4, 6.3, 9.2)):
+        a = r * math.sin(math.pi / 4)
+        s += line(f"M{8 - a:.2f} {12.6 - a:.2f}A{r} {r} 0 0 1 {8 + a:.2f} {12.6 - a:.2f}", 1 if i < lit else DIM)
+    return s
+
+
+def bars(lit):
+    return "".join(fill(box(2 + 3.2 * i, 10.6 - 2.6 * i, 2.2, 2.8 + 2.6 * i, 0.8), 1 if i < lit else DIM) for i in range(4))
+
+
+for level, arcs, n in ((0, 0, 0), (20, 1, 1), (40, 2, 2), (60, 2, 3), (80, 3, 4), (100, 3, 4)):
+    for name in (f"network-wireless-{level}", f"network-wireless-connected-{level:02d}"):
+        add(name, fan(arcs))
+        add(name + "-limited", fan(arcs) + ALERT)
+        add(name + "-locked", fan(arcs) + LOCK)
+    add(f"network-mobile-{level}", bars(n))
+add("network-wireless network-wireless-on network-wireless-signal-excellent network-wireless-connected-75", fan(3))
+add("network-wireless-signal-good network-wireless-signal-ok network-wireless-connected-50", fan(2))
+add("network-wireless-signal-weak network-wireless-connected-25 network-wireless-acquiring", fan(1))
+add("network-wireless-available network-wireless-signal-none", fan(0, DIM))
+add("network-wireless-disconnected network-wireless-off network-offline network-unavailable", fan(0, DIM) + CROSS)
+add("network-limited", fan(3) + ALERT)
+add("network-wireless-hotspot", fill(circle(8, 8, 1.2), 1) + line("M5.4 5.4A3.7 3.7 0 0 0 5.4 10.6M10.6 5.4A3.7 3.7 0 0 1 10.6 10.6M3.4 3.4A6.5 6.5 0 0 0 3.4 12.6M12.6 3.4A6.5 6.5 0 0 1 12.6 12.6"))
+add("network-mobile-on", bars(4))
+add("network-mobile-available", bars(0))
+add("network-mobile-off", bars(0) + line("M2.6 2.6 6.4 6.4M6.4 2.6 2.6 6.4"))
+top, left, right = box(5.8, 2, 4.4, 3.6, 0.9), box(1.9, 10.2, 4.4, 3.6, 0.9), box(9.7, 10.2, 4.4, 3.6, 0.9)
+tree = shape(top) + shape(left) + line("M8 5.6V7.9M4.1 10.2V8.7A.8 .8 0 0 1 4.9 7.9H11.1A.8 .8 0 0 1 11.9 8.7V9")
+add("network-wired network-wired-activated network-wired-available", tree + shape(right) + line("M11.9 9V10.2"))
+add("network-wired-activated-limited", shape(top) + shape(left) + line("M8 5.6V7.9M4.1 10.2V8.7A.8 .8 0 0 1 4.9 7.9H10") + ALERT)
+add("network-wired-activated-locked", tree + LOCK)
+add("network-wired-disconnected network-wired-unavailable", line(top, 0.5) + line(left, 0.5) + line("M8 5.6V7.9M4.1 10.2V8.7A.8 .8 0 0 1 4.9 7.9H10.6", 0.5) + CROSS)
+add("network-flightmode-on network-flightmode-off", shape("M8 1.7C8.8 1.7 9.2 2.6 9.2 3.6V6.2L14.2 9.2V10.7L9.2 9.3V12L10.9 13.2V14.2L8 13.4 5.1 14.2V13.2L6.8 12V9.3L1.8 10.7V9.2L6.8 6.2V3.6C6.8 2.6 7.2 1.7 8 1.7Z"))
+rune = "M4.6 5.1 11.2 10.9 8 13.8V2.2L11.2 5.1 4.6 10.9"
+add("network-bluetooth network-wireless-bluetooth network-bluetooth-symbolic preferences-system-bluetooth-symbolic", line(rune))
+add("network-bluetooth-activated preferences-system-bluetooth-activated-symbolic", line(rune) + fill(circle(2.6, 8, 0.9), 1) + fill(circle(13.2, 8, 0.9), 1))
+add("network-bluetooth-inactive-symbolic preferences-system-bluetooth-inactive-symbolic", line(rune, 0.5))
+
+# Battery
+bolt = "M8.6 2.6 4.9 8.6H7.5L6.6 13.4 10.6 7.2H7.9Z"
+for level in range(0, 101, 10):
+    frame = line(box(1.7, 4.4, 11.4, 7.2, 1.9)) + line("M14.7 7V9")
+    ink = "NegativeText" if level <= 10 else "Text"
+    charge = box(3, 5.7, max(1.6, 8.8 * level / 100), 4.6, 0.8) if level else ""
+    names = f"battery-{level:03d}" + (" battery-full" if level == 100 else "")
+    add(names, frame + (fill(charge, 1, ink) if charge else ""))
+    add(" ".join(n + "-charging" for n in names.split()), line(box(1.7, 4.4, 11.4, 7.2, 1.9), 0.6) + line("M14.7 7V9", 0.6) + (fill(charge, 0.4) if charge else "") + fill(bolt, 1))
+add("battery-profile-powersave power-profile-power-saver-symbolic", fill("M4 11.3C3.2 6.4 6.6 3 13.5 2.7 13.7 9.2 10.4 12.7 5.6 11.6Z") + line("M4 11.3C3.2 6.4 6.6 3 13.5 2.7 13.7 9.2 10.4 12.7 5.6 11.6M2.6 13.8C4 10.3 6.3 8 9.6 6.5"))
+add("battery-profile-performance power-profile-performance-symbolic", shape("M9.1 1.8 3.5 9.2H7.6L6.9 14.2 12.5 6.8H8.4Z"))
+gauge = "M3.6 12.6A6 6 0 1 1 12.4 12.6"
+add("battery-profile-balanced speedometer power-profile-balanced-symbolic", fill(gauge + "Z") + line(gauge + "M8 8.6 10.7 5.9"))
+
+# The action center and the clock
+dome = "M3 11.5C4.2 10.4 4.4 9.2 4.4 7.1A3.6 3.6 0 0 1 11.6 7.1C11.6 9.2 11.8 10.4 13 11.5Z"
+clapper = line("M6.6 13.5A1.6 1.6 0 0 0 9.4 13.5M8 3.4V2.3")
+add("notifications notification-inactive", shape(dome) + clapper)
+add("notification-active", fill(dome, 0.4) + line(dome) + clapper + fill(circle(12.6, 3.6, 2), 1, "NegativeText"))
+add("notifications-disabled notification-disabled", line(dome) + clapper + line("M2.4 2.6 13.6 13.8"))
+moon = "M11.9 10.4A5 5 0 1 1 5.9 4 4.1 4.1 0 0 0 11.9 10.4Z"
+add("redshift-status-on", shape(moon) + line("M11.4 2.2V5.4M9.8 3.8H13M13.6 6.6V8M12.9 7.3H14.3"))
+add("redshift-status-off", line(moon, 0.5) + line("M2.4 2.6 13.6 13.8"))
+
+
+def sun(r, rays):
+    s = shape(circle(8, 8, r))
+    return s + line("".join(f"M{8 + (r + 1.9) * math.cos(k * math.pi / 4):.2f} {8 + (r + 1.9) * math.sin(k * math.pi / 4):.2f}"
+                            f"L{8 + (r + 1.9 + rays) * math.cos(k * math.pi / 4):.2f} {8 + (r + 1.9 + rays) * math.sin(k * math.pi / 4):.2f}" for k in range(8)))
+
+
+add("brightness-high video-display-brightness redshift-status-day", sun(2.9, 1.5))
+add("brightness-low", sun(2.2, 0.05))
+add("camera-photo", shape("M5.3 4.4 6.3 2.9H9.7L10.7 4.4H12.4A1.7 1.7 0 0 1 14.1 6.1V11.5A1.7 1.7 0 0 1 12.4 13.2H3.6A1.7 1.7 0 0 1 1.9 11.5V6.1A1.7 1.7 0 0 1 3.6 4.4Z") + line(circle(8, 8.7, 2.4)))
+add("configure-symbolic", line("M2.2 5H8M12 5H13.8M2.2 11H4M8 11H13.8") + shape(circle(10, 5, 1.9)) + shape(circle(6, 11, 1.9)))
+add("klipper-symbolic", shape(box(3.2, 3.2, 9.6, 10.8, 1.7)) + line("M6 3.2V2.9A1 1 0 0 1 7 1.9H9A1 1 0 0 1 10 2.9V3.2A1 1 0 0 1 9 4.4H7A1 1 0 0 1 6 3.2ZM5.8 7.6H10.2M5.8 10.4H8.8"))
+add("view-calendar-symbolic", fill("M2.2 6.4H13.8V4.9A1.7 1.7 0 0 0 12.1 3.2H3.9A1.7 1.7 0 0 0 2.2 4.9Z", 0.3) + line(box(2.2, 3.2, 11.6, 10.6, 1.7) + "M2.2 6.6H13.8M5.2 1.9V4.2M10.8 1.9V4.2M5.2 9.2H5.25M8 9.2H8.05M10.8 9.2H10.85M5.2 11.4H5.25M8 11.4H8.05"))
+add("preferences-system-time-symbolic", shape(circle(8, 8, 6)) + line("M8 4.4V8L10.4 9.6"))
+add("device-notifier", shape("M4.6 6.5H11.4V12.3A1.7 1.7 0 0 1 9.7 14H6.3A1.7 1.7 0 0 1 4.6 12.3Z") + line("M5.9 6.5V2.1H10.1V6.5M7.2 4.3H7.25M8.8 4.3H8.85"))
+
+if __name__ == "__main__":
+    out = pathlib.Path(sys.argv[1])
+    for n, body in icons.items():
+        for name in {n, n.removesuffix("-symbolic") + "-symbolic"}:
+            (out / f"{name}.svg").write_text(HEAD + body + "</svg>\n", newline="\n")
+    print(len(icons), "status icons drawn")

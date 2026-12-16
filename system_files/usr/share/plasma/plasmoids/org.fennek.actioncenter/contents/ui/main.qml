@@ -253,7 +253,7 @@ PlasmoidItem {
                     }
                     PC3.ToolButton {
                         icon.color: Kirigami.Theme.textColor   // symbolic icons follow the panel's text colour
-                        icon.name: "window-close"
+                        icon.name: "dialog-close"
                         Layout.alignment: Qt.AlignTop
                         onClicked: history.close(history.index(index, 0))
                     }
@@ -322,7 +322,7 @@ PlasmoidItem {
                     }
                     PC3.ToolButton {
                         icon.color: Kirigami.Theme.textColor
-                        icon.name: "window-close"
+                        icon.name: "dialog-close"
                         Layout.alignment: Qt.AlignTop
                         onClicked: clipHistory.remove(clipCard.uuid)
                     }
@@ -332,7 +332,7 @@ PlasmoidItem {
                 anchors.centerIn: parent
                 width: parent.width - Kirigami.Units.gridUnit * 4
                 visible: clips.count === 0
-                iconName: "edit-paste"
+                iconName: "klipper-symbolic"
                 text: i18n("Nothing copied yet")
                 explanation: i18n("Text and pictures you copy, and your snips, show up here")
             }
@@ -363,7 +363,7 @@ PlasmoidItem {
                       on: () => root.darkMode, act: () => root.setDarkMode(!root.darkMode) },
                     { label: i18n("Screenshot"), icon: "camera-photo", show: true, checkable: false,
                       on: () => false, act: () => { root.expanded = false; run.connectSource("spectacle --region") } },
-                    { label: i18n("All settings"), icon: "configure", show: true, checkable: false,
+                    { label: i18n("All settings"), icon: "configure-symbolic", show: true, checkable: false,
                       on: () => false, act: () => { root.expanded = false; run.connectSource("fennek-app settings") } }
                 ]
                 // Quick tile: filled accent when on, soft grey when off; icon over the label.

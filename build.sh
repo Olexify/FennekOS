@@ -286,6 +286,7 @@ if [ -f "$lt/colors" ]; then   # its own colours (else it follows the Fennek Lig
 fi
 kwriteconfig6 --file "$lnf/contents/defaults" --group plasmarc --group Theme --key name fennek-light
 kwriteconfig6 --file /etc/xdg/plasmarc --group Theme --key name fennek-light
+python3 "$files/../src/icons.py" /usr/share/icons/Fennek/scalable/actions   # sound, network, battery...
 # The power icons (shut down, restart, sleep, lock...) under both names programs ask for.
 for f in /usr/share/icons/Fennek/scalable/actions/system-*.svg; do cp "$f" "${f%.svg}-symbolic.svg"; done
 gtk-update-icon-cache -f -t /usr/share/icons/Fennek 2>/dev/null || true

@@ -139,13 +139,13 @@ PlasmoidItem {
             PC3.ToolButton {
                 icon.color: Kirigami.Theme.textColor   // symbolic icons follow the panel's text colour
                 text: i18n("Date and time settings")
-                icon.name: "preferences-system-time"
+                icon.name: "preferences-system-time-symbolic"
                 onClicked: { run.connectSource("fennek-app settings kcm_clock"); root.expanded = false }
             }
             PC3.ToolButton {
                 icon.color: Kirigami.Theme.textColor
                 text: i18n("Open calendar")
-                icon.name: "view-calendar"
+                icon.name: "view-calendar-symbolic"
                 onClicked: { run.connectSource("/usr/libexec/fennek-get-app org.mozilla.Thunderbird Thunderbird fennek-get-thunderbird -calendar"); root.expanded = false }
             }
         }
