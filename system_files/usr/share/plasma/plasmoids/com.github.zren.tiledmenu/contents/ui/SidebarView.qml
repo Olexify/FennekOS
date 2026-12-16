@@ -102,6 +102,7 @@ Item {
 
 			SidebarItem {
 				id: userMenuButton
+				listOpen: userMenu.opened
 				icon.name: kuser.hasFaceIcon ? kuser.faceIconUrl : 'user-identity'
 				text: kuser.fullName
 				onClicked: {
@@ -111,15 +112,9 @@ Item {
 					id: userMenu
 					visualParent: userMenuButton
 					model: appsModel.sessionActionsModel
-
-					PlasmaExtras.MenuItem {
-						icon: 'system-users'
-						text: i18n("User Manager")
-						onClicked: KCM.KCMLauncher.openSystemSettings('kcm_users')
-						visible: KConfig.KAuthorized.authorizeControlModule('kcm_users')
-					}
-
-					// ... appsModel.sessionActionsModel
+					extraText: KConfig.KAuthorized.authorizeControlModule('kcm_users') ? i18n("User Manager") : ""
+					extraIcon: "user-identity-symbolic"
+					onExtraClicked: KCM.KCMLauncher.openSystemSettings('kcm_users')
 				}
 			}
 
@@ -130,6 +125,7 @@ Item {
 
 			SidebarItem {
 				id: powerMenuButton
+				listOpen: powerMenu.opened
 				icon.name: 'system-shutdown-symbolic'
 				text: i18n("Power")
 				onClicked: {
@@ -139,6 +135,8 @@ Item {
 					id: powerMenu
 					visualParent: powerMenuButton
 					model: appsModel.powerActionsModel
+					// Lock, sign out and switch user are behind the person's name above.
+					skip: ["system-lock-screen", "system-log-out", "system-save-session", "system-switch-user"]
 				}
 			}
 		}

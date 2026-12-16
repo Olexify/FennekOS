@@ -149,13 +149,31 @@ QQC2.ApplicationWindow {
         anchors { right: parent.right; bottom: parent.bottom; margins: Kirigami.Units.gridUnit * 2 }
         QQC2.ToolTip.text: text
         QQC2.ToolTip.visible: hovered
-        onClicked: powerMenu.popup(power, 0, -powerMenu.implicitHeight)
+        onClicked: powerMenu.opened ? powerMenu.close() : powerMenu.open()
+        component PowerItem: QQC2.MenuItem {
+            id: item
+            implicitWidth: Math.max(210, implicitContentWidth + leftPadding + rightPadding)
+            height: visible ? 44 : 0
+            leftPadding: 14
+            rightPadding: 18
+            background: Rectangle { radius: 8; color: item.pressed ? "#5a3a9c" : item.highlighted ? "#6d45b8" : "transparent" }
+            contentItem: RowLayout {
+                spacing: 14
+                Kirigami.Icon { source: item.icon.name; isMask: true; color: "white"; implicitWidth: 22; implicitHeight: 22 }
+                Line { text: item.text; font.pixelSize: 15; Layout.fillWidth: true }
+            }
+        }
         QQC2.Menu {
             id: powerMenu
-            QQC2.MenuItem { text: tr.i18n("Sleep"); icon.name: "system-suspend"; onTriggered: root.open("systemctl suspend") }
-            QQC2.MenuItem { text: tr.i18n("Shut down"); icon.name: "system-shutdown"; onTriggered: root.open(root.ksm + "logoutAndShutdown") }
-            QQC2.MenuItem { text: tr.i18n("Restart"); icon.name: "system-reboot"; onTriggered: root.open(root.ksm + "logoutAndReboot") }
-            QQC2.MenuItem { visible: root.hasWindows; height: visible ? implicitHeight : 0; text: tr.i18n("Restart to Windows"); icon.name: "system-reboot"; onTriggered: root.open("fennek-reboot-windows") }
+            x: power.width - width
+            y: -height - 10
+            padding: 6
+            closePolicy: QQC2.Popup.CloseOnEscape | QQC2.Popup.CloseOnPressOutsideParent
+            background: Rectangle { implicitWidth: 222; radius: 12; color: "#2b2733"; border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.14) }
+            PowerItem { text: tr.i18n("Sleep"); icon.name: "system-suspend"; onTriggered: root.open("systemctl suspend") }
+            PowerItem { text: tr.i18n("Shut down"); icon.name: "system-shutdown"; onTriggered: root.open(root.ksm + "logoutAndShutdown") }
+            PowerItem { text: tr.i18n("Restart"); icon.name: "system-reboot"; onTriggered: root.open(root.ksm + "logoutAndReboot") }
+            PowerItem { visible: root.hasWindows; text: tr.i18n("Restart to Windows"); icon.name: "system-reboot"; onTriggered: root.open("fennek-reboot-windows") }
         }
     }
 }

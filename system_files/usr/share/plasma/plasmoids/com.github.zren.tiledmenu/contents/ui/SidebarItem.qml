@@ -10,10 +10,11 @@ FlatButton {
 	expanded: sidebarMenu ? sidebarMenu.open : false
 	labelVisible: expanded
 	property bool closeOnClick: true
+	property bool listOpen: false // no name tag over an open list
 
 	QQC2.ToolTip {
 		id: control
-		visible: sidebarItem.hovered && !sidebarItem.expanded
+		visible: sidebarItem.hovered && !sidebarItem.expanded && !sidebarItem.listOpen
 		text: sidebarItem.text
 		delay: 0
 		x: parent.width + rightPadding
