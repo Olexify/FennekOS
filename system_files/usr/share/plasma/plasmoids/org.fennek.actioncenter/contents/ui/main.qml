@@ -151,7 +151,7 @@ PlasmoidItem {
                     Rectangle {
                         anchors.horizontalCenter: parent.horizontalCenter
                         anchors.bottom: parent.bottom
-                        width: parent.width * 0.5; height: 2; radius: 1
+                        width: parent.width - Kirigami.Units.smallSpacing * 2; height: 2; radius: 1   // as wide as the name
                         color: Kirigami.Theme.highlightColor
                         visible: parent.current
                     }
