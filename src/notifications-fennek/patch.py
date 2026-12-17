@@ -2,7 +2,8 @@
 """Fennek OS change to notification pop-ups, applied to Fedora's source during the image build (build.sh): a rounded
 card with its own frame and shadow (branding/make-notification-frame.py), laid out by DelegatePopup.qml next to
 this file, with even buttons and closer to the corner of the screen. The volume and brightness pop-up gets the same
-card (OsdItem.qml). The taskbar's ^ arrow opens a small grid of icons, as big as its icons need.
+card (OsdItem.qml). The taskbar's ^ arrow opens a small grid of icons, as big as its icons need. Removable devices:
+every drive on its own card (DriveCard.qml), and "Remove All" with more than one.
 
 If a new Plasma version changed a piece looked for, the build stops here with the piece named.
 
@@ -152,3 +153,58 @@ edit(tray + "BackgroundAppItem.qml",
      ("active: inVisibleLayout || text != mainText || subText.length > 0", "active: true"))
 edit(tray + "main.qml", ('            objectName: "popupWindow"\n            visualParent: root\n', '            objectName: "popupWindow"\n            visualParent: expandedRepresentation.iconsOnly ? expander : root\n'))
 edit(tray + "ExpanderArrow.qml", ("    property bool wasExpanded\n", "    active: !systemTrayState.expanded   // the hint would cover the icons\n    property bool wasExpanded\n"))
+
+# Removable devices: KDE's DeviceItem.qml keeps deciding what a drive says and offers, DriveCard.qml shows it.
+drives = "../devicenotifier/"
+(d / drives / "qml/DriveCard.qml").write_bytes((pathlib.Path(__file__).parent / "DriveCard.qml").read_bytes())
+edit(drives + "CMakeLists.txt", ("        qml/DeviceItem.qml\n", "        qml/DeviceItem.qml\n        qml/DriveCard.qml\n"))
+edit(drives + "qml/DeviceItem.qml",
+     ("PlasmaExtras.ExpandableListItem {", "DriveCard {"),
+     ("    icon: deviceItem.deviceIcon\n", """    driveIcon: deviceItem.deviceIcon
+    actions: deviceItem.deviceActions ?? null
+    opensOnClick: deviceItem.isFree && deviceItem.deviceMounted && deviceItem.deviceActions?.defaultActionIcon === "media-eject"
+    used: deviceItem.deviceMounted && deviceItem.deviceFreeSpace > 0 && deviceItem.deviceSize > 0 ? 1 - deviceItem.deviceFreeSpace / deviceItem.deviceSize : -1
+"""),
+     # "This device can now be safely removed." was red on a full drive.
+     ("        if (deviceItem.deviceFreeSpace > 0 && deviceItem.deviceSize > 0) {\n            if", """        if (deviceItem.hasMessage) {
+            return deviceItem.deviceOperationResult === 0 ? Kirigami.Theme.positiveTextColor : Kirigami.Theme.negativeTextColor;
+        }
+        if (deviceItem.deviceFreeSpace > 0 && deviceItem.deviceSize > 0) {
+            if"""),
+     ('"emblem-information"', '"emblem-success"'),
+     # Only results get a badge: that a drive isn't in use yet is what its Open button says ("Mount and Open" before).
+     ("        } else if (!deviceItem.deviceIsBusy && deviceItem.deviceEmblems[0]) {\n            return deviceItem.deviceEmblems[0];\n", ""),
+     ("            //if device is not busy then show its emblem\n", ""),
+     ('text: deviceItem.deviceActions?.defaultActionText ?? ""', 'text: icon.name === "document-open-folder" ? i18nd("fennek", "Open") : deviceItem.deviceActions?.defaultActionText ?? ""'))
+# Its tray icon stays our line icon, like its neighbours; the last drive's coloured tile stood out behind the ^ arrow.
+edit(drives + "qml/main.qml", ('        } else if (filterModel.lastUdi !== "" && filterModel.lastIcon !== "kdeconnect") {\n            iconName = filterModel.lastIcon;\n', ""))
+edit(drives + "qml/FullRepresentation.qml",
+     ("            highlight: PlasmaExtras.Highlight {}\n", "            // the card itself shows the keyboard's place\n"),
+     ("            // No topMargin because ListSectionHeader brings its own\n            bottomMargin: Kirigami.Units.largeSpacing\n            leftMargin: Kirigami.Units.largeSpacing\n            rightMargin: Kirigami.Units.largeSpacing\n            spacing: Kirigami.Units.smallSpacing\n",
+      """            spacing: Kirigami.Units.smallSpacing * 1.5
+            footer: Item {
+                width: notifierDialog.width
+                height: Kirigami.Units.gridUnit * (removeAll.visible ? 3 : 0.5)
+                PlasmaComponents3.Button {
+                    id: removeAll
+                    anchors { right: parent.right; rightMargin: Kirigami.Units.smallSpacing * 2; verticalCenter: parent.verticalCenter }
+                    visible: root.model.unmountableCount > 1
+                    icon.name: "media-eject"
+                    text: i18n("Remove All")
+                    Accessible.description: i18n("Click to safely remove all devices")
+                    onClicked: root.model.unmountAllRemovables()
+                }
+            }
+"""),
+     ("""                delegate: PlasmaExtras.ListSectionHeader {
+                    required property string section
+                    width: notifierDialog.width - notifierDialog.leftMargin - notifierDialog.rightMargin
+""", """                delegate: PlasmaComponents3.Label {
+                    required property string section
+                    font.pointSize: Kirigami.Theme.smallFont.pointSize
+                    font.weight: Font.DemiBold
+                    opacity: 0.75
+                    leftPadding: Kirigami.Units.smallSpacing * 3
+                    topPadding: Kirigami.Units.largeSpacing
+                    bottomPadding: Kirigami.Units.smallSpacing
+"""))

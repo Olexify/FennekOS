@@ -286,6 +286,17 @@ if [ -f "$lt/colors" ]; then   # its own colours (else it follows the Fennek Lig
 fi
 kwriteconfig6 --file "$lnf/contents/defaults" --group plasmarc --group Theme --key name fennek-light
 kwriteconfig6 --file /etc/xdg/plasmarc --group Theme --key name fennek-light
+# Scroll bars in the panels: without KDE's line between the list and the bar.
+python3 - "$dt" <<'EOF'
+import gzip, os, sys
+dt = sys.argv[1]
+t = gzip.open(f"{dt}/default/widgets/scrollbar.svgz", "rt").read()
+assert t.count("private-hint-show-separator") == 1, "the scroll bar's line is switched another way now: revisit"
+for look in ("fennek-dark", "fennek-light"):
+    os.makedirs(f"{dt}/{look}/widgets", exist_ok=True)
+    with gzip.open(f"{dt}/{look}/widgets/scrollbar.svgz", "wt") as f:
+        f.write(t.replace("private-hint-show-separator", "no-separator"))
+EOF
 python3 "$files/../src/icons.py" /usr/share/icons/Fennek/scalable/actions   # sound, network, battery...
 # The power icons (shut down, restart, sleep, lock...) under both names programs ask for.
 for f in /usr/share/icons/Fennek/scalable/actions/system-*.svg; do cp "$f" "${f%.svg}-symbolic.svg"; done
@@ -1007,8 +1018,8 @@ from_source ark "$files/../src/ark-fennek/patch.py" "$(ls /usr/lib64/libkerfuffl
 # Taskbar, src/taskmanager-fennek/patch.py: "App permissions" in a taskbar button's right-click menu.
 from_source plasma-desktop "$files/../src/taskmanager-fennek/patch.py" /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.taskmanager.so:org.kde.plasma.taskmanager
 # Notification pop-ups, src/notifications-fennek/patch.py: a rounded card with its own frame, even buttons; the volume
-# and brightness pop-up is the same card; the taskbar's ^ arrow opens a small grid of icons.
-from_source plasma-workspace "$files/../src/notifications-fennek/patch.py" /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.notifications.so:org.kde.plasma.notifications /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.systemtray.so:org.kde.plasma.systemtray /usr/lib64/qt6/qml/org/kde/plasma/workspace/osd/libplasmashell_osd.so:plasmashell_osd
+# and brightness pop-up is the same card; the taskbar's ^ arrow opens a small grid of icons; USB drives: a card each (DriveCard.qml).
+from_source plasma-workspace "$files/../src/notifications-fennek/patch.py" /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.notifications.so:org.kde.plasma.notifications /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.systemtray.so:org.kde.plasma.systemtray /usr/lib64/qt6/qml/org/kde/plasma/workspace/osd/libplasmashell_osd.so:plasmashell_osd /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.devicenotifier.so:org.kde.plasma.devicenotifier
 # Network panel, src/network-fennek/patch.py: the networks under a search box, the switches as tiles below them.
 from_source plasma-nm "$files/../src/network-fennek/patch.py" /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.networkmanagement.so:org.kde.plasma.networkmanagement
 # Battery panel: the battery first, the power modes as tiles.

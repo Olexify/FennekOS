@@ -355,6 +355,9 @@ b=/usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.battery.so
 { rpm -Vf "$b" || true; } | grep -q "^..5.* $b$" && grep -aq PowerTiles "$b" || fail "battery panel: the tiles"
 v=/usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.volume.so
 { rpm -Vf "$v" || true; } | grep -q "^..5.* $v$" && python3 -c 'import sys; sys.exit("fennekSoundCard".encode("utf-16-le") not in open(sys.argv[1], "rb").read())' "$v" || fail "sound panel: the cards"
+n=/usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.devicenotifier.so
+{ rpm -Vf "$n" || true; } | grep -q "^..5.* $n$" && grep -aq DriveCard "$n" || fail "USB drives panel: the cards"
+for l in fennek-dark fennek-light; do zcat "/usr/share/plasma/desktoptheme/$l/widgets/scrollbar.svgz" | grep -q no-separator || fail "panels' scroll bar without a line ($l)"; done
 s=$(ls /usr/lib64/libKF6Solid.so.*.* | head -1)
 { rpm -Vf "$s" || true; } | grep -q "^..5.* $s$" || fail "Files' sidebar: the system layer isn't a drive (patched Solid)"
 for i in media-optical drive-removable-media-usb-pendrive media-flash-sd-mmc; do [ -s "/usr/share/icons/Fennek/scalable/devices/$i.svg" ] && [ -e "/usr/share/icons/Fennek-Dark/scalable/devices/$i.svg" ] || fail "drive icon $i"; done
