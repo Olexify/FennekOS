@@ -889,9 +889,6 @@ msgstr " · під'єднано"
 msgid " · not connected"
 msgstr " · не під'єднано"
 
-msgid "Keeps a copy of your Documents, Pictures, Music, Videos and Desktop on a USB drive. Every hour while the drive is connected, the copy is brought up to date. Files you change or delete are not lost: their earlier versions are kept on the drive for a year."
-msgstr "Зберігає копію ваших Документів, Зображень, Музики, Відео та Стільниці на USB-накопичувачі. Щогодини, поки накопичувач під'єднано, копія оновлюється. Змінені або видалені файли не зникають: їхні попередні версії зберігаються на накопичувачі протягом року."
-
 msgid "Back up now"
 msgstr "Створити копію зараз"
 
@@ -2238,3 +2235,33 @@ msgstr "Екран"
 
 msgid "Nothing is called “%1” here. Check the name and try again."
 msgstr "Нічого з назвою «%1» тут немає. Перевірте назву й спробуйте ще раз."
+
+msgid "No USB drive connected"
+msgstr "USB-накопичувач не під'єднано"
+
+msgid "It appears here as soon as you connect it."
+msgstr "Він з'явиться тут, щойно ви його під'єднаєте."
+
+msgid "How it works"
+msgstr "Як це працює"
+
+msgid "Your own folders"
+msgstr "Ваші теки"
+
+msgid "Documents, Pictures, Music, Videos and Desktop are copied to the drive."
+msgstr "Документи, Зображення, Музика, Відео та Стільниця копіюються на накопичувач."
+
+msgid "Every hour"
+msgstr "Щогодини"
+
+msgid "While the drive is connected, the copy is brought up to date."
+msgstr "Поки накопичувач під'єднано, копія оновлюється."
+
+msgid "Earlier versions for a year"
+msgstr "Попередні версії протягом року"
+
+msgid "Files you change or delete stay on the drive as they were."
+msgstr "Змінені або видалені файли залишаються на накопичувачі такими, якими були."
+
+msgid "The copy on the drive stays."
+msgstr "Копія на накопичувачі залишиться."

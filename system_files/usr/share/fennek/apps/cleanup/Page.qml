@@ -7,6 +7,7 @@ import QtQuick.Controls as QQC2
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.kirigami as Kirigami
 import org.kde.ki18n
+import ".."
 
 Item {
     id: root
@@ -46,64 +47,51 @@ Item {
         contentWidth: availableWidth
         ColumnLayout {
             width: parent.width
-            spacing: Kirigami.Units.largeSpacing
+            spacing: Kirigami.Units.smallSpacing * 1.5
 
-            ColumnLayout {
-                Layout.margins: Kirigami.Units.largeSpacing * 2
-                Layout.bottomMargin: 0
-                spacing: Kirigami.Units.smallSpacing
-                Kirigami.Heading { text: !root.loaded ? tr.i18n("Looking…") : root.total > 0 ? tr.i18n("%1 can be freed", root.size(root.total)) : tr.i18n("Nothing to free up"); level: 1; type: Kirigami.Heading.Type.Primary }
-                QQC2.Label { text: tr.i18n("Only things that are safe to remove. Your own files are never touched here."); opacity: 0.7 }
+            StatusCard {
+                iconName: !root.loaded ? "view-refresh" : root.total > 0 ? "edit-delete" : "checkmark"
+                title: !root.loaded ? tr.i18n("Looking…") : root.total > 0 ? tr.i18n("%1 can be freed", root.size(root.total)) : tr.i18n("Nothing to free up")
+                hint: tr.i18n("Only things that are safe to remove. Your own files are never touched here.")
             }
 
             Repeater {
                 model: root.items
-                delegate: RowLayout {
-                    id: row
+                delegate: SettingCard {
+                    id: card
                     required property var modelData
-                    Layout.fillWidth: true
-                    Layout.leftMargin: Kirigami.Units.largeSpacing * 2
-                    Layout.rightMargin: Kirigami.Units.largeSpacing * 2
-                    spacing: Kirigami.Units.largeSpacing
-                    Kirigami.Icon {
-                        source: ({ trash: "user-trash-full", thumbnails: "image-x-generic", cache: "folder-temp",
-                                   apps: "fennek-set-storeupdates", downloads: "folder-download" })[row.modelData.key] || "folder"
-                        Layout.preferredWidth: Kirigami.Units.iconSizes.medium
-                        Layout.preferredHeight: Kirigami.Units.iconSizes.medium
-                    }
-                    ColumnLayout {
-                        spacing: 0
-                        Layout.fillWidth: true
-                        QQC2.Label { text: tr.i18n(row.modelData.name); font.weight: Font.DemiBold }
-                        QQC2.Label { text: tr.i18n(row.modelData.desc); opacity: 0.6; wrapMode: Text.Wrap; Layout.fillWidth: true }
-                    }
+                    readonly property bool some: modelData.bytes > 0 || modelData.count > 0
+                    iconName: ({ trash: "edit-delete", thumbnails: "view-preview", cache: "document-revert",
+                                 apps: "view-list-icons", downloads: "download" })[modelData.key] || "folder"
+                    title: tr.i18n(modelData.name)
+                    hint: tr.i18n(modelData.desc)
                     QQC2.Label {
-                        text: row.modelData.key === "apps"
-                              ? (row.modelData.count ? tr.i18np("%1 part", "%1 parts", row.modelData.count) : tr.i18n("Nothing"))
-                              : root.size(row.modelData.bytes)
-                        opacity: 0.85
+                        text: card.modelData.key === "apps"
+                              ? (card.modelData.count ? tr.i18np("%1 part", "%1 parts", card.modelData.count) : tr.i18n("Nothing"))
+                              : root.size(card.modelData.bytes)
+                        opacity: card.some ? 1 : 0.6
+                        rightPadding: Kirigami.Units.smallSpacing
                     }
                     QQC2.Button {
-                        visible: row.modelData.action === "clean"
-                        text: root.busy === row.modelData.key ? tr.i18n("Cleaning…") : tr.i18n("Clean")
-                        enabled: root.busy === "" && (row.modelData.bytes > 0 || row.modelData.count > 0)
-                        onClicked: { root.busy = row.modelData.key; run.connectSource(root.helper + " clean " + row.modelData.key) }
+                        visible: card.modelData.action === "clean" && card.some
+                        text: root.busy === card.modelData.key ? tr.i18n("Cleaning…") : tr.i18n("Clean")
+                        enabled: root.busy === ""
+                        onClicked: { root.busy = card.modelData.key; run.connectSource(root.helper + " clean " + card.modelData.key) }
                     }
                     QQC2.Button {
-                        visible: row.modelData.action === "open"
+                        visible: card.modelData.action === "open"
                         text: tr.i18n("Open")
                         onClicked: run.connectSource("xdg-open \"$(xdg-user-dir DOWNLOAD)\"")
                     }
                 }
             }
 
-            QQC2.Button {
-                Layout.margins: Kirigami.Units.largeSpacing * 2
-                text: tr.i18n("See what uses space on your disks…")
-                icon.name: "fennek-set-storage"
-                flat: true
-                onClicked: run.connectSource("setsid -f filelight >/dev/null 2>&1")
+            SettingCard {
+                iconName: "fennek-diskusage"
+                title: tr.i18n("See what uses space on your disks…")
+                onOpened: run.connectSource("setsid -f filelight >/dev/null 2>&1")
             }
+            Item { implicitHeight: Kirigami.Units.gridUnit }
         }
     }
 }

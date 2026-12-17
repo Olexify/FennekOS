@@ -883,9 +883,6 @@ msgstr " · verbunden"
 msgid " · not connected"
 msgstr " · nicht verbunden"
 
-msgid "Keeps a copy of your Documents, Pictures, Music, Videos and Desktop on a USB drive. Every hour while the drive is connected, the copy is brought up to date. Files you change or delete are not lost: their earlier versions are kept on the drive for a year."
-msgstr "Speichert eine Kopie Ihrer Ordner Dokumente, Bilder, Musik, Videos und Arbeitsfläche auf einem USB-Laufwerk. Solange das Laufwerk verbunden ist, wird die Kopie stündlich aktualisiert. Geänderte oder gelöschte Dateien gehen nicht verloren: Frühere Versionen bleiben ein Jahr lang auf dem Laufwerk erhalten."
-
 msgid "Back up now"
 msgstr "Jetzt sichern"
 
@@ -2228,3 +2225,33 @@ msgstr "Anzeige"
 
 msgid "Nothing is called “%1” here. Check the name and try again."
 msgstr "Hier gibt es nichts namens „%1“. Prüfen Sie den Namen und versuchen Sie es noch einmal."
+
+msgid "No USB drive connected"
+msgstr "Kein USB-Laufwerk verbunden"
+
+msgid "It appears here as soon as you connect it."
+msgstr "Es erscheint hier, sobald Sie es anschließen."
+
+msgid "How it works"
+msgstr "So funktioniert es"
+
+msgid "Your own folders"
+msgstr "Ihre eigenen Ordner"
+
+msgid "Documents, Pictures, Music, Videos and Desktop are copied to the drive."
+msgstr "Dokumente, Bilder, Musik, Videos und Arbeitsfläche werden auf das Laufwerk kopiert."
+
+msgid "Every hour"
+msgstr "Jede Stunde"
+
+msgid "While the drive is connected, the copy is brought up to date."
+msgstr "Solange das Laufwerk verbunden ist, wird die Kopie aktualisiert."
+
+msgid "Earlier versions for a year"
+msgstr "Frühere Versionen ein Jahr lang"
+
+msgid "Files you change or delete stay on the drive as they were."
+msgstr "Geänderte oder gelöschte Dateien bleiben auf dem Laufwerk, wie sie waren."
+
+msgid "The copy on the drive stays."
+msgstr "Die Kopie auf dem Laufwerk bleibt erhalten."
