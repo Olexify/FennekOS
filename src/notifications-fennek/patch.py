@@ -1,7 +1,8 @@
 #!/usr/bin/python3
 """Fennek OS change to notification pop-ups, applied to Fedora's source during the image build (build.sh): a rounded
 card with its own frame and shadow (branding/make-notification-frame.py), laid out by DelegatePopup.qml next to
-this file, with even buttons and closer to the corner of the screen.
+this file, with even buttons and closer to the corner of the screen. The volume and brightness pop-up gets the same
+card (OsdItem.qml).
 
 If a new Plasma version changed a piece looked for, the build stops here with the piece named.
 
@@ -75,3 +76,13 @@ t, n = re.subn(r"    FastBlur \{\n        id: previewBackground\n.*?\n    \}\n",
 """, t, count=1, flags=re.S)
 assert n == 1, "ThumbnailStrip.qml: the blurred background moved"
 (d / "components/ThumbnailStrip.qml").write_text(t, encoding="utf-8")
+
+# Volume, brightness and the like.
+osd = pathlib.Path(sys.argv[1]) / "shell"
+new = (pathlib.Path(__file__).parent / "OsdItem.qml").read_text(encoding="utf-8")
+asked = set(re.findall(r"osd\.(\w+)\n", (osd / "qml/Osd.qml").read_text(encoding="utf-8")))
+assert {"osdValue", "icon"} <= asked, "Osd.qml: passes things on another way now"
+for p in asked:
+    assert re.search(rf"property \w+ {p}\b", new), f"OsdItem.qml: no {p}, Plasma sets it now"
+(osd / "qml/OsdItem.qml").write_text(new, encoding="utf-8")
+edit("../../shell/osdwindow.cpp", ("OsdWindow::OsdWindow()\n{", 'OsdWindow::OsdWindow()\n    : PlasmaQuick::PlasmaWindow(QStringLiteral("fennek/notification"))\n{'))
