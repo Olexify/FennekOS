@@ -178,8 +178,8 @@ msgid "Search Box Theme"
 msgstr "ערכת נושא לתיבת החיפוש"
 
 #: ../contents/ui/config/ConfigGeneral.qml
-msgid "Windows (White)"
-msgstr "‏Windows (לבן)"
+msgid "White"
+msgstr "לבן"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "App List"

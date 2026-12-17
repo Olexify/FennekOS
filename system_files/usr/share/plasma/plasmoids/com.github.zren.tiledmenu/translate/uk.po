@@ -286,8 +286,8 @@ msgstr "Висота поля пошуку"
 msgid "Search Box Theme"
 msgstr "Тема поля пошуку"
 
-msgid "Windows (White)"
-msgstr "Windows (біла)"
+msgid "White"
+msgstr "Біла"
 
 msgid "Search Plugins"
 msgstr "Модулі пошуку"

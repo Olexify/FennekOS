@@ -175,8 +175,8 @@ msgid "Search Box Theme"
 msgstr "Zoekvakthema"
 
 #: ../contents/ui/config/ConfigGeneral.qml
-msgid "Windows (White)"
-msgstr "Windows (wit)"
+msgid "White"
+msgstr "Wit"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "App List"

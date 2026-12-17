@@ -392,7 +392,7 @@ LibConfig.FormKCM {
 			onClicked: plasmoid.configuration.searchFieldFollowsTheme = true
 		}
 		QQC2.RadioButton {
-			text: i18n("Windows (White)")
+			text: i18n("White")
 			checked: !plasmoid.configuration.searchFieldFollowsTheme
 			onClicked: plasmoid.configuration.searchFieldFollowsTheme = false
 		}
