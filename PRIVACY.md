@@ -6,7 +6,7 @@ that claim. Where a part made by someone else sends an ID that could tell your c
 Programs you install and websites you visit are separate and follow their own policies.
 
 If you find a connection that isn't listed here, please [report it](https://github.com/Olexify/FennekOS/issues):
-we treat it as a bug.
+we treat it as a bug. Privacy questions: olexifyyy@gmail.com.
 
 ## Automatic connections
 
