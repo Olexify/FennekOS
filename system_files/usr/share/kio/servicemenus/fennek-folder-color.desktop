@@ -1,0 +1,94 @@
+[Desktop Entry]
+Type=Service
+# (Files sorts the entries by their key, hence the numbers.)
+# A folder in another colour, in one click; the same pictures as under Change icon.
+MimeType=inode/directory;
+Actions=c01-red;c02-orange;c03-green;c04-cyan;c05-blue;c06-violet;c07-magenta;c08-brown;c09-grey;c10-black;c11-white;c12-default
+X-KDE-Submenu=Folder color
+X-KDE-Submenu[uk]=Колір теки
+X-KDE-Submenu[de]=Ordnerfarbe
+X-KDE-Priority=TopLevel
+
+[Desktop Action c01-red]
+Name=Red
+Name[uk]=Червоний
+Name[de]=Rot
+Icon=folder-red
+Exec=/usr/libexec/fennek-change-icon --icon folder-red %F
+
+[Desktop Action c02-orange]
+Name=Orange
+Name[uk]=Помаранчевий
+Name[de]=Orange
+Icon=folder-orange
+Exec=/usr/libexec/fennek-change-icon --icon folder-orange %F
+
+[Desktop Action c03-green]
+Name=Green
+Name[uk]=Зелений
+Name[de]=Grün
+Icon=folder-green
+Exec=/usr/libexec/fennek-change-icon --icon folder-green %F
+
+[Desktop Action c04-cyan]
+Name=Teal
+Name[uk]=Бірюзовий
+Name[de]=Türkis
+Icon=folder-cyan
+Exec=/usr/libexec/fennek-change-icon --icon folder-cyan %F
+
+[Desktop Action c05-blue]
+Name=Blue
+Name[uk]=Синій
+Name[de]=Blau
+Icon=folder-blue
+Exec=/usr/libexec/fennek-change-icon --icon folder-blue %F
+
+[Desktop Action c06-violet]
+Name=Violet
+Name[uk]=Фіолетовий
+Name[de]=Violett
+Icon=folder-violet
+Exec=/usr/libexec/fennek-change-icon --icon folder-violet %F
+
+[Desktop Action c07-magenta]
+Name=Pink
+Name[uk]=Рожевий
+Name[de]=Rosa
+Icon=folder-magenta
+Exec=/usr/libexec/fennek-change-icon --icon folder-magenta %F
+
+[Desktop Action c08-brown]
+Name=Brown
+Name[uk]=Коричневий
+Name[de]=Braun
+Icon=folder-brown
+Exec=/usr/libexec/fennek-change-icon --icon folder-brown %F
+
+[Desktop Action c09-grey]
+Name=Gray
+Name[uk]=Сірий
+Name[de]=Grau
+Icon=folder-grey
+Exec=/usr/libexec/fennek-change-icon --icon folder-grey %F
+
+[Desktop Action c10-black]
+Name=Black
+Name[uk]=Чорний
+Name[de]=Schwarz
+Icon=folder-black
+Exec=/usr/libexec/fennek-change-icon --icon folder-black %F
+
+[Desktop Action c11-white]
+Name=White
+Name[uk]=Білий
+Name[de]=Weiß
+Icon=folder-white
+Exec=/usr/libexec/fennek-change-icon --icon folder-white %F
+
+[Desktop Action c12-default]
+Name=Default
+Name[uk]=Типовий
+Name[de]=Standard
+Icon=folder
+Exec=/usr/libexec/fennek-change-icon --reset %F

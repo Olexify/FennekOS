@@ -474,6 +474,10 @@ rm -rf "$h"
 grep -q "^Exec=/usr/libexec/fennek-change-icon --reset" /usr/share/kio/servicemenus/fennek-change-icon.desktop \
     && cmp -s /usr/share/icons/Fennek/scalable/places/folder-documents.svg /usr/share/icons/Fennek/scalable/places/fennek-folder-documents.svg \
     || fail "Change icon on folders and shortcuts; main folders look like on This PC"
+h=$(mktemp -d); /usr/libexec/fennek-change-icon --icon folder-green "$h"; grep -qx "Icon=folder-green" "$h/.directory" && /usr/libexec/fennek-change-icon --reset "$h" && ! grep -q "^Icon" "$h/.directory" \
+    && [ -z "$(for i in $(sed -n "s/^Icon=//p" /usr/share/kio/servicemenus/fennek-folder-color.desktop); do [ -e "/usr/share/icons/Fennek/scalable/places/$i.svg" ] || echo "$i"; done)" ] \
+    || fail "right-click Folder color: sets, puts back, every colour has its picture"
+rm -rf "$h"
 [ -s /usr/share/fennek/sandbox-seccomp.bpf ] && grep -q 'with_seccomp' /usr/bin/fennek-run-exe || fail ".exe sandbox: system-call filter present and used"
 /usr/libexec/fennek-previous-versions-helper --selftest >/dev/null && command -v kdialog numfmt >/dev/null && grep -q "exec.path\">/usr/libexec/fennek-previous-versions-helper" /usr/share/polkit-1/actions/org.fennek.previous-versions.policy && grep -q "inode/directory" /usr/share/kio/servicemenus/fennek-previous-versions.desktop || fail "Restore previous versions (files and whole folders)"
 grep -q '^Exec=fennek-firewall block %f' /usr/share/kio/servicemenus/fennek-firewall.desktop || fail "firewall menu"
