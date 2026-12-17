@@ -155,6 +155,17 @@ add("fennek-lock", shape(box(3.4, 7, 9.2, 6.8, 1.7)) + line("M5.4 7V4.9A2.6 2.6 
 add("device-notifier", shape("M4.6 6.5H11.4V12.3A1.7 1.7 0 0 1 9.7 14H6.3A1.7 1.7 0 0 1 4.6 12.3Z") + line("M5.9 6.5V2.1H10.1V6.5M7.2 4.3H7.25M8.8 4.3H8.85"))
 for n in ("kdeconnect-tray", "kdeconnect-tray-symbolic"):
     add(n, shape(box(4.4, 1.6, 7.2, 12.8, 1.7)) + line("M7.2 12.1H8.8"))
+# Bluetooth devices and their batteries (Breeze has no battery icon for headphones at all: a blank page), Connect / Disconnect
+cups = shape(box(1.9, 8.6, 2.9, 5, 1.3)) + shape(box(11.2, 8.6, 2.9, 5, 1.3)) + line("M2.5 8.7V7.9A5.5 5.5 0 0 1 13.5 7.9V8.7")
+for n, body in (("audio-headphones", cups), ("audio-headset", cups + line("M12.7 13.6A2 2 0 0 1 10.7 14.8H8.6")),
+                ("input-mouse", shape(box(4, 1.9, 8, 12.2, 4)) + line("M8 4.6V6.6")),
+                ("input-keyboard", shape(box(1.5, 4, 13, 8, 1.7)) + line("M4.2 6.7H4.25M6.7 6.7H6.75M9.2 6.7H9.25M11.7 6.7H11.75M5.4 9.5H10.6")),
+                ("input-gaming", shape("M4.9 4.4H11.1A3.4 3.4 0 0 1 14.4 7.2L14.8 10.4A1.8 1.8 0 0 1 11.6 11.7L10.5 10.2H5.5L4.4 11.7A1.8 1.8 0 0 1 1.2 10.4L1.6 7.2A3.4 3.4 0 0 1 4.9 4.4Z") + line("M5.5 6.1V8.5M4.3 7.3H6.7M10.2 7.9H10.25M11.7 6.6H11.75")),
+                ("phone", shape(box(4.4, 1.6, 7.2, 12.8, 1.7)) + line("M7.2 12.1H8.8"))):
+    add(f"{n}-symbolic {n}-battery", body)
+halves = line("M6.4 4.8H5A3.2 3.2 0 0 0 5 11.2H6.4M9.6 4.8H11A3.2 3.2 0 0 1 11 11.2H9.6")
+add("network-connect-symbolic", halves + line("M5.8 8H10.2"))
+add("network-disconnect-symbolic", halves + line("M6 2.2 10 13.8"))
 
 if __name__ == "__main__":
     out = pathlib.Path(sys.argv[1])

@@ -1026,6 +1026,8 @@ from_source plasma-nm "$files/../src/network-fennek/patch.py" /usr/lib64/qt6/plu
 from_source powerdevil "$files/../src/battery-fennek/patch.py" /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.battery.so:org.kde.plasma.battery
 # Sound panel: every device and app on its own card, the one in use in violet.
 from_source plasma-pa "$files/../src/sound-fennek/patch.py" /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.volume.so:org.kde.plasma.volume
+# Bluetooth panel: a card per device, the switch and "Pair Device" as tiles.
+from_source bluedevil "$files/../src/bluetooth-fennek/patch.py" /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.bluetooth.so:org.kde.plasma.bluetooth
 # Opening an .exe: always through fennek-run-exe, whichever way it's opened and wherever it lies (src/kio-fennek).
 from_source kf6-kio "$files/../src/kio-fennek/patch.py" "$(ls /usr/lib64/libKF6KIOGui.so.*.* 2>/dev/null | head -1):KF6KIOGui"
 # Files' sidebar, src/solid-fennek/patch.py: the system's read-only layer isn't a drive (it had no name and was "full").

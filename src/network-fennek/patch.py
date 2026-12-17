@@ -27,9 +27,9 @@ new = (here / "Toolbar.qml").read_text(encoding="utf-8")
 names = re.findall(r"^    (?:readonly )?property \w+ (\w+)", old, re.M)
 assert set(names) <= set(re.findall(r"property \w+ (\w+)", new)), f"Toolbar.qml: offers other things now: {names}"
 assert set(re.findall(r"id: (\w+Button)", old)) == {"wifiSwitchButton", "wwanSwitchButton", "planeModeSwitchButton", "hotspotButton", "openEditorButton"}, "Toolbar.qml: other buttons now"
-for f in ("Toolbar.qml", "NetTiles.qml"):
+for f in ("Toolbar.qml", "NetTiles.qml", "PanelTile.qml"):
     shutil.copy(here / f, d / f)
-edit("CMakeLists.txt", ("        PopupDialog.qml\n", "        NetTiles.qml\n        PopupDialog.qml\n"))
+edit("CMakeLists.txt", ("        PopupDialog.qml\n", "        NetTiles.qml\n        PanelTile.qml\n        PopupDialog.qml\n"))
 edit("PopupDialog.qml", ("import org.kde.plasma.components as PlasmaComponents3\n", "import org.kde.kirigami as Kirigami\nimport org.kde.plasma.components as PlasmaComponents3\n"), ("    Connections {\n        target: full.nmHandler\n", """    footer: PlasmaExtras.PlasmoidHeading {
         position: PlasmaExtras.PlasmoidHeading.Footer
         visible: stack.depth === 1 && mainWindow.airplaneModeAvailable
