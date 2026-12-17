@@ -683,7 +683,7 @@ msgid "Find a service"
 msgstr "Знайти службу"
 
 msgid "Find an app or process"
-msgstr "Знайти застосунок або процес"
+msgstr "Застосунок або процес"
 
 msgid "Click a row to see what's inside it."
 msgstr "Клацніть рядок, щоб побачити, що всередині."

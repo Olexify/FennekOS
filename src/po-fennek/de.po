@@ -680,7 +680,7 @@ msgid "Find a service"
 msgstr "Dienst suchen"
 
 msgid "Find an app or process"
-msgstr "App oder Prozess suchen"
+msgstr "App oder Prozess"
 
 msgid "Click a row to see what's inside it."
 msgstr "Klicken Sie auf eine Zeile, um ihren Inhalt anzuzeigen."

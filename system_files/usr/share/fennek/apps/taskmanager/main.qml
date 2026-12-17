@@ -23,7 +23,8 @@ QQC2.ApplicationWindow {
     visible: true
     title: tr.i18n("Task Manager")
     KI18nContext { id: tr; translationDomain: "fennek" }   // Fennek's own words in the person's language
-    width: Kirigami.Units.gridUnit * 52
+    // Wide enough for the tabs and the search box on one row, in every language (but never wider than the screen)
+    width: Math.min(Screen.desktopAvailableWidth, Math.max(Kirigami.Units.gridUnit * 52, tabs.implicitWidth + Kirigami.Units.gridUnit * 14))
     height: Kirigami.Units.gridUnit * 36
     minimumWidth: Kirigami.Units.gridUnit * 36
     minimumHeight: Kirigami.Units.gridUnit * 22
@@ -158,7 +159,7 @@ QQC2.ApplicationWindow {
             anchors.fill: parent
             columnSpacing: Kirigami.Units.largeSpacing
             // The search box goes below when the tabs need the whole width (long languages, a narrow window)
-            columns: tabs.implicitWidth + Kirigami.Units.gridUnit * 12 > width ? 1 : 2
+            columns: tabs.implicitWidth + Kirigami.Units.gridUnit * 13 > width ? 1 : 2
             QQC2.TabBar {
                 id: tabs
                 Layout.fillWidth: true
@@ -170,7 +171,7 @@ QQC2.ApplicationWindow {
             }
             Kirigami.SearchField {
                 visible: root.tab === 0 || root.tab === 5 || root.tab === 6
-                Layout.preferredWidth: Kirigami.Units.gridUnit * 11
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 12
                 Layout.alignment: Qt.AlignRight
                 placeholderText: root.tab === 6 ? tr.i18n("Find a service") : tr.i18n("Find an app or process")
                 onTextChanged: root.filter = text
@@ -388,7 +389,7 @@ QQC2.ApplicationWindow {
                                             Layout.preferredWidth: 12; Layout.preferredHeight: 12; opacity: 0.5
                                         }
                                         Kirigami.Icon {
-                                            source: row.modelData.icon || (group.modelData.key === "system" ? "preferences-system" : "system-run")
+                                            source: row.modelData.icon || (group.modelData.key === "system" ? "preferences-system" : "application-x-executable")
                                             Layout.preferredWidth: Kirigami.Units.iconSizes.smallMedium
                                             Layout.preferredHeight: Kirigami.Units.iconSizes.smallMedium
                                         }

@@ -84,6 +84,8 @@ glyphs = {
     "recorder": ("#ff8a7a", "#d8402f", '<circle cx="32" cy="32" r="13.5"/>' + dot(32, 32, 6)),
     "bell": ("#a98bff", "#5b34cf", bell),
     "battery": ("#ff9a7a", "#dc3f4a", '<rect x="16" y="24" width="28" height="16" rx="4.5"/><path d="M48 30v4"/><rect x="20" y="28" width="5" height="8" rx="1.5" fill="#fff" stroke="none"/>'),
+    # A program without an icon of its own: a plain window
+    "program": ("#a9b4c6", "#66738a", '<rect x="16.5" y="19" width="31" height="26" rx="4.5"/><path d="M16.5 27h31" stroke-width="2.4"/>' + dot(21.8, 23.1, 1.3) + dot(26, 23.1, 1.3)),
     "scanner": ("#90a4ae", "#546e7a", '<rect x="17" y="30" width="30" height="12" rx="3"/><path d="M20 30l4-8h20"/><path d="M23 36h12" stroke-width="3"/>'),
 }
 names = {
@@ -123,6 +125,7 @@ names = {
     "search": ["apps/fennek-search"],
     "apphistory": ["apps/fennek-apphistory"],
     "scanner": ["apps/org.kde.skanpage", "apps/skanpage"],
+    "program": ["apps/application-x-executable"],
 }
 for k, ns in names.items():
     s = app(*glyphs[k])
