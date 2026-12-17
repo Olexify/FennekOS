@@ -220,7 +220,7 @@ for k, g in settings.items():
 print("settings icons ok")
 
 # Settings: one icon per setting (fennek-set-NAME), same tile style, each its own colour and symbol.
-setting_icons = {
+setting_icons = {   # Firewall, Quarantine and App history use their app's icon
     "support": ("#ff8fb1", "#e0457f", '<path d="M32 44s-12-7.2-12-15.3A6.7 6.7 0 0 1 32 25a6.7 6.7 0 0 1 12 3.7C44 36.8 32 44 32 44z"/>'),
     "display": ("#5aa9f8", "#1f6fd6", '<rect x="17" y="20" width="30" height="19" rx="3"/><path d="M27 45h10M32 39v6"/>'),
     "nightlight": ("#7c8cf8", "#4251d6", '<path d="M38 20a12 12 0 1 0 6 18 10 10 0 0 1-6-18z"/>'),
@@ -274,8 +274,6 @@ setting_icons = {
     "access": ("#5aa9f8", "#1f6fd6", '<circle cx="32" cy="20" r="2.5" fill="#fff" stroke="none"/><path d="M21 26l11 2 11-2M32 28v8l-5 9M32 36l5 9"/>'),
     "shortcuts": ("#9aa3b0", "#5d6674", '<rect x="15.5" y="24" width="15.5" height="15.5" rx="4"/><rect x="33.5" y="24" width="15.5" height="15.5" rx="4"/><path d="M23.2 35.2v-6.4M20.4 31.2l2.8-2.7 2.8 2.7M38.5 31.8h5.5" stroke-width="2.4"/>'),
     "activities": ("#b38af7", "#7543d6", '<circle cx="24" cy="24" r="5"/><circle cx="40" cy="24" r="5"/><circle cx="24" cy="40" r="5"/><circle cx="40" cy="40" r="5"/>'),
-    "firewall": ("#ff8a80", "#e04848", '<path d="M17 22h30v20H17zM17 29h30M17 36h30M27 22v7M37 29v7M27 36v6"/>'),
-    "quarantine": ("#b38af7", "#7543d6", '<path d="M32 17l12 4.5v9c0 8-5.2 13.6-12 16.5-6.8-2.9-12-8.5-12-16.5v-9z"/><path d="M27 29l10 10M37 29L27 39"/>'),
     "permissions": ("#7c8cf8", "#4251d6", '<rect x="21" y="29" width="22" height="16" rx="3"/><path d="M26 29v-4a6 6 0 0 1 11.5-2.5"/>'),
     "recent": ("#46c6d3", "#1d8a9c", '<path d="M20 32a12 12 0 1 0 4-9"/><path d="M19 20v6h6M32 25v7l5 3"/>'),
     "signout": ("#ff8a80", "#e04848", '<path d="M30 20h-8a3 3 0 0 0-3 3v18a3 3 0 0 0 3 3h8"/><path d="M28 32h18M40 26l6 6-6 6"/>'),
@@ -285,7 +283,6 @@ setting_icons = {
     "goback": ("#ffb84d", "#f08a16", '<path d="M24 26h13a8 8 0 0 1 0 16h-9"/><path d="M29 20l-6 6 6 6"/>'),
     "backup": ("#4ad07f", "#15985a", '<rect x="17" y="30" width="30" height="14" rx="4"/><path d="M32 16v12M27 23l5 5 5-5M23 37h6"/>'),
     "restore": ("#ff8fb1", "#e04883", '<rect x="17" y="34" width="30" height="10" rx="3"/><path d="M24 30V18h16v12M28 24h8"/>'),
-    "apphistory": ("#ffb84d", "#f08a16", '<path d="M18 44V22M18 44h28M24 38v-8M31 38V26M38 38v-5"/>'),
 }
 for k, (top, bot, g) in setting_icons.items():
     s = app(top, bot, g)
