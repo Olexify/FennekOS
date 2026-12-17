@@ -1930,12 +1930,6 @@ msgstr "Wird neu gestartet…"
 msgid "Running"
 msgstr "Läuft"
 
-msgid "Search isn't running yet. It starts with your session; try again in a moment."
-msgstr "Die Suche läuft noch nicht. Sie startet mit Ihrer Sitzung; versuchen Sie es gleich noch einmal."
-
-msgid "Search your files and folders   (filters: ext:pdf  type:image  size:>10mb  dm:week)"
-msgstr "Dateien und Ordner durchsuchen (Filter: ext:pdf type:image size:>10mb dm:week)"
-
 msgid "Search: %1"
 msgstr "Suche: %1"
 
@@ -2186,3 +2180,30 @@ msgstr "Alle Ergebnisse für „%1“"
 
 msgid "Open containing folder"
 msgstr "Enthaltenden Ordner öffnen"
+
+msgid "Search your files and folders"
+msgstr "Dateien und Ordner durchsuchen"
+
+msgid "Archives"
+msgstr "Archive"
+
+msgid "Last 7 days"
+msgstr "Letzte 7 Tage"
+
+msgid "Over 10 MB"
+msgstr "Über 10 MB"
+
+msgid "Find anything on this PC"
+msgstr "Alles auf diesem PC finden"
+
+msgid "Nothing found"
+msgstr "Nichts gefunden"
+
+msgid "Search isn't running yet"
+msgstr "Die Suche läuft noch nicht"
+
+msgid "It starts with your session; try again in a moment."
+msgstr "Sie startet mit Ihrer Sitzung. Versuchen Sie es gleich noch einmal."
+
+msgid "Try fewer letters, or turn a filter off."
+msgstr "Geben Sie weniger Buchstaben ein oder schalten Sie einen Filter aus."

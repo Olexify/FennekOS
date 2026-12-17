@@ -1936,12 +1936,6 @@ msgstr "Перезавантаження…"
 msgid "Running"
 msgstr "Виконується"
 
-msgid "Search isn't running yet. It starts with your session; try again in a moment."
-msgstr "Пошук ще не запущено. Він стартує разом із сеансом — спробуйте за мить."
-
-msgid "Search your files and folders   (filters: ext:pdf  type:image  size:>10mb  dm:week)"
-msgstr "Шукайте файли й теки (фільтри: ext:pdf type:image size:>10mb dm:week)"
-
 msgid "Search: %1"
 msgstr "Пошук: %1"
 
@@ -2196,3 +2190,30 @@ msgstr "Усі результати для «%1»"
 
 msgid "Open containing folder"
 msgstr "Відкрити папку з файлом"
+
+msgid "Search your files and folders"
+msgstr "Шукайте файли й теки"
+
+msgid "Archives"
+msgstr "Архіви"
+
+msgid "Last 7 days"
+msgstr "Останні 7 днів"
+
+msgid "Over 10 MB"
+msgstr "Понад 10 МБ"
+
+msgid "Find anything on this PC"
+msgstr "Знайдіть будь-що на цьому ПК"
+
+msgid "Nothing found"
+msgstr "Нічого не знайдено"
+
+msgid "Search isn't running yet"
+msgstr "Пошук ще не запущено"
+
+msgid "It starts with your session; try again in a moment."
+msgstr "Він стартує разом із сеансом — спробуйте за мить."
+
+msgid "Try fewer letters, or turn a filter off."
+msgstr "Введіть менше літер або вимкніть фільтр."
