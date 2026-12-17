@@ -300,6 +300,7 @@ EOF
 python3 "$files/../src/icons.py" /usr/share/icons/Fennek/scalable/actions   # sound, network, battery...
 # The power icons (shut down, restart, sleep, lock...) under both names programs ask for.
 for f in /usr/share/icons/Fennek/scalable/actions/system-*.svg; do cp "$f" "${f%.svg}-symbolic.svg"; done
+python3 "$files/../src/filetypes.py" /usr/share/icons/breeze/mimetypes/64 /usr/share/icons/Fennek/scalable   # documents, pictures, archives...
 gtk-update-icon-cache -f -t /usr/share/icons/Fennek 2>/dev/null || true
 # Colour schemes "Fennek Light" / "Fennek Dark": Breeze with Fennek violet where Breeze has its blue (selection,
 # focus, hover, links). Apps read colours, not the accent setting, so the violet has to be in the scheme itself.
@@ -436,7 +437,7 @@ for f in /usr/share/icons/breeze/places/64/folder-*.svg; do
     n=${f##*/}; [ "${n%-symbolic.svg}" != "$n" ] || [ -e "$fni/scalable/places/$n" ] || ln -s "../../../breeze/places/64/$n" "$fni/scalable/places/$n"
 done
 mkdir -p "$fdi/scalable/places"
-for d in apps devices; do ln -s "../../Fennek/scalable/$d" "$fdi/scalable/$d"; done
+for d in apps devices mimetypes; do ln -s "../../Fennek/scalable/$d" "$fdi/scalable/$d"; done
 cp -r "$fni/scalable/actions" "$fdi/scalable/actions"
 sed -i 's/color:#232629/color:#fcfcfc/' "$fdi"/scalable/actions/*.svg   # for programs that don't recolour them
 for f in "$fni"/scalable/places/*.svg; do
