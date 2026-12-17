@@ -446,6 +446,11 @@ for lang in ("uk", "de"):
             for t in texts(src, call):
                 n += 1
                 if t not in cat and (t, 0) not in cat: bad.append(f"{lang} {f}: {t}")
+    menu = catalog("plasma_applet_com.github.zren.tiledmenu")   # Start
+    for f in glob.glob("/usr/share/plasma/plasmoids/com.github.zren.tiledmenu/contents/**/*.qml", recursive=True):
+        for t in texts(open(f).read(), r'(?<![\w.])i18n'):
+            n += 1
+            if t not in menu and len(t) > 1 and t != "SpinBox (Double)": bad.append(f"{lang} {f}: {t}")
 assert n > 500 and not bad, (n, bad)
 PY
 [ -s /usr/share/locale/uk/LC_MESSAGES/plasma_applet_org.fennek.actioncenter.mo ] && grep -q 'i18n("Clipboard")' /usr/share/plasma/plasmoids/org.fennek.actioncenter/contents/ui/main.qml || fail "action center in Ukrainian"
@@ -499,7 +504,8 @@ grep -q 'com.github.zren.tiledmenu' /usr/share/plasma/look-and-feel/org.fennek.d
 ! systemctl is-enabled -q unbound-anchor.timer 2>/dev/null     || fail "unbound-anchor timer"
 ! systemctl is-enabled -q fwupd-refresh.timer 2>/dev/null && ! systemctl is-enabled -q smb.service 2>/dev/null && ! systemctl is-enabled -q nmb.service 2>/dev/null && ! systemctl is-enabled -q wsdd.service 2>/dev/null || fail "firmware list check and folder sharing stay off until asked for (PRIVACY.md)"
 rpm -q firefox >/dev/null && grep -q '"DisableTelemetry": true' /etc/firefox/policies/policies.json || fail "Firefox + privacy policy"
-grep -q '^Name=Files$' /usr/share/applications/org.kde.dolphin.desktop || fail "Files name"
+for n in Name=Files 'Name\[uk\]=Файли' 'Name\[de\]=Dateien'; do [ "$(grep -c "^$n\$" /usr/share/applications/org.kde.dolphin.desktop)" = 1 ] || fail "Files name: $n"; done
+grep -q '^Name\[uk\]=Магазин$' /usr/share/applications/org.kde.discover.desktop && grep -q '^Name\[de\]=Speicher$' /usr/share/applications/org.kde.filelight.desktop || fail "app names in Ukrainian and German"
 grep -q '^Name=Task Manager$' /usr/share/applications/org.kde.plasma-systemmonitor.desktop || fail "Task Manager name"
 grep -q '^X-KDE-Shortcuts=.*Ctrl+Shift+Esc' /usr/share/applications/org.kde.plasma-systemmonitor.desktop || fail "Ctrl+Shift+Esc"
 grep -q '^X-KDE-Shortcuts=Meta+R' /usr/share/applications/fennek-run.desktop && grep -q "org.fennek.Search" /usr/share/fennek/apps/run/main.qml && /usr/libexec/fennek-run-command --selftest >/dev/null     && ! grep -q 'Meta+R' /usr/share/applications/org.kde.krunner.desktop || fail "Win+R: Launch (commands, then files on this PC)"

@@ -30,7 +30,7 @@ msgstr "Allgemein"
 
 #: ../contents/config/config.qml
 msgid "Import/Export Layout"
-msgstr "Importiere/Exportiere Layout"
+msgstr "Layout importieren/exportieren"
 
 #: ../contents/config/config.qml
 msgid "Advanced"
@@ -46,19 +46,19 @@ msgstr "An Menü anheften"
 
 #: ../contents/ui/AppContextMenu.qml
 msgid "Pin to Taskbar"
-msgstr "An Anwendungsleiste anheften"
+msgstr "An Taskleiste anheften"
 
 #: ../contents/ui/AppsModel.qml
 msgid "Recent Apps"
-msgstr "Kürzlich verwendet"
+msgstr "Zuletzt verwendete Apps"
 
 #: ../contents/ui/AppsModel.qml
 msgid "Most Used"
-msgstr "Meist verwendet"
+msgstr "Meistgenutzt"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Popup"
-msgstr "Erscheinung"
+msgstr "Menüfenster"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Fullscreen"
@@ -66,7 +66,7 @@ msgstr "Vollbild"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Grid Columns"
-msgstr "Raster Spalten"
+msgstr "Rasterspalten"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "px"
@@ -74,7 +74,7 @@ msgstr "px"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Panel Icon"
-msgstr "Symbol"
+msgstr "Leistensymbol"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Fixed Size"
@@ -102,7 +102,7 @@ msgstr "Benutzerdefinierte Farbe"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Gradient"
-msgstr "Verlauf"
+msgstr "Farbverlauf"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Transparent"
@@ -118,7 +118,7 @@ msgstr "Links"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Center"
-msgstr "Mitte"
+msgstr "Zentriert"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Right"
@@ -126,7 +126,7 @@ msgstr "Rechts"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Group Text Alignment"
-msgstr ""
+msgstr "Ausrichtung des Gruppentexts"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Sidebar"
@@ -142,35 +142,35 @@ msgstr "Symbolgröße"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Popup Button Height"
-msgstr "Kontextmenu Knopfgröße"
+msgstr "Höhe der Menü-Schaltflächen"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Theme"
-msgstr ""
+msgstr "Design"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Sidebar Shortcuts"
-msgstr "Schnelltasten in Seitenleiste"
+msgstr "Seitenleisten-Verknüpfungen"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Add Default"
-msgstr "Standardtasten"
+msgstr "Standard hinzufügen"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Search Box"
-msgstr "Suchleiste"
+msgstr "Suchfeld"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Hide Search Field"
-msgstr ""
+msgstr "Suchfeld ausblenden"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Search Field Height"
-msgstr "Höhe Suchleiste"
+msgstr "Höhe des Suchfelds"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Search Box Theme"
-msgstr ""
+msgstr "Suchfeld-Design"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Windows (White)"
@@ -178,11 +178,11 @@ msgstr "Windows (Weiß)"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "App List"
-msgstr "Anwendungsliste"
+msgstr "App-Liste"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "App List Area Width"
-msgstr "Breite Anwendungsliste"
+msgstr "Breite der App-Liste"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Default View"
@@ -198,11 +198,11 @@ msgstr "Kategorien"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Jump To Letter"
-msgstr "Springe zu Buchstaben"
+msgstr "Zu Buchstabe springen"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Jump To Category"
-msgstr "Springe zu Kategorien"
+msgstr "Zu Kategorie springen"
 
 #: ../contents/ui/config/ConfigGeneral.qml ../contents/ui/SidebarView.qml
 msgid "Tiles Only"
@@ -210,7 +210,7 @@ msgstr "Nur Kacheln"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "App Description"
-msgstr "Anwendungsbeschreibung"
+msgstr "App-Beschreibung"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Hidden"
@@ -226,19 +226,19 @@ msgstr "Darunter"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "App History"
-msgstr ""
+msgstr "App-Verlauf"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Show:"
-msgstr "Zeige:"
+msgstr "Anzeigen:"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Recent applications"
-msgstr "Zuletzt benutzte Anwendungen"
+msgstr "Zuletzt verwendete Apps"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Often used applications"
-msgstr "Meist benutzte Anwendungen"
+msgstr "Häufig verwendete Apps"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Search Results"
@@ -246,15 +246,15 @@ msgstr "Suchergebnisse"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Merged (Application Launcher)"
-msgstr "Vereinigt (Anwendungsstarter)"
+msgstr "Zusammengeführt (Anwendungsstarter)"
 
 #: ../contents/ui/config/ConfigGeneral.qml
 msgid "Split into Categories (Application Menu / Dashboard)"
-msgstr "In Kategorien unterteilen (Anwendungsmenü / Dashboard)"
+msgstr "Nach Kategorien (Anwendungsmenü / Übersicht)"
 
 #: ../contents/ui/config/ConfigurationShortcuts.qml
 msgid "When this widget has a global shortcut set, like 'Alt+F1', Plasma will open this menu with just the ⊞ Windows / Meta key."
-msgstr "Wenn für dieses Widget ein globales Tastenkürzel wie 'Alt+F1' festgelegt ist, wird Plasma dieses Menu mit der ⊞ Windows / Meta-Taste öffnen"
+msgstr "Wenn für dieses Widget ein globales Tastenkürzel wie „Alt+F1“ festgelegt ist, öffnet Plasma dieses Menü allein mit der Taste ⊞ Windows / Meta."
 
 #: ../contents/ui/main.qml
 msgid "System Info"
@@ -266,7 +266,7 @@ msgstr "Terminal"
 
 #: ../contents/ui/main.qml
 msgid "Task Manager"
-msgstr "Taskmanager"
+msgstr "Task-Manager"
 
 #: ../contents/ui/main.qml ../contents/ui/SearchFiltersView.qml
 msgid "System Settings"
@@ -274,7 +274,7 @@ msgstr "Systemeinstellungen"
 
 #: ../contents/ui/main.qml
 msgid "File Manager"
-msgstr "Dateiverwaltung"
+msgstr "Dateimanager"
 
 #: ../contents/ui/main.qml
 msgid "Edit Applications..."
@@ -286,23 +286,23 @@ msgstr "Größe ändern?"
 
 #: ../contents/ui/Popup.qml ../contents/ui/TileGridSplash.qml
 msgid "Meta + Right Click to resize the menu."
-msgstr "Meta + Rechtsklick um Menügröße zu ändern."
+msgstr "Meta + Rechtsklick, um die Menügröße zu ändern."
 
 #: ../contents/ui/SearchField.qml
 msgid "Search"
-msgstr "Suchen"
+msgstr "Suche"
 
 #: ../contents/ui/SearchField.qml
 msgid "Search Apps"
-msgstr "Suche Anwendungen"
+msgstr "Apps suchen"
 
 #: ../contents/ui/SearchField.qml
 msgid "Search Files"
-msgstr "Suche Dateien"
+msgstr "Dateien suchen"
 
 #: ../contents/ui/SearchField.qml
 msgid "Search Bookmarks"
-msgstr "Suche Lesezeichen"
+msgstr "Lesezeichen suchen"
 
 #: ../contents/ui/SearchField.qml
 msgctxt "Search [krunnerName, krunnerName, ...], "
@@ -387,11 +387,11 @@ msgstr "Ein/Aus"
 
 #: ../contents/ui/TileEditorView.qml ../contents/ui/TileItem.qml
 msgid "Edit Tile"
-msgstr "Bearbeite Kachel"
+msgstr "Kachel bearbeiten"
 
 #: ../contents/ui/TileEditorView.qml
 msgid "Reset Tile"
-msgstr "Zurücksetzen"
+msgstr "Kachel zurücksetzen"
 
 #: ../contents/ui/TileEditorView.qml
 msgid "Close"
@@ -399,7 +399,7 @@ msgstr "Schließen"
 
 #: ../contents/ui/TileEditorView.qml
 msgid "Url"
-msgstr "Url"
+msgstr "URL"
 
 #: ../contents/ui/TileEditorView.qml
 msgid "Label"
@@ -411,7 +411,7 @@ msgstr "Symbol"
 
 #: ../contents/ui/TileEditorView.qml
 msgid "Background Image"
-msgstr "Hindergrundbild"
+msgstr "Hintergrundbild"
 
 #: ../contents/ui/TileEditorView.qml
 msgid "Choose an image"
@@ -419,11 +419,11 @@ msgstr "Bild auswählen"
 
 #: ../contents/ui/TileEditorView.qml
 msgid "Image Files (*.png *.jpg *.jpeg *.bmp *.svg *.svgz)"
-msgstr "Bilder (*.png *.jpg *.jpeg *.bmp *.svg *.svgz)"
+msgstr "Bilddateien (*.png *.jpg *.jpeg *.bmp *.svg *.svgz)"
 
 #: ../contents/ui/TileEditorView.qml
 msgid "Preset Tiles"
-msgstr "Voreingestellte Kacheln"
+msgstr "Kachel-Vorlagen"
 
 #: ../contents/ui/TileEditorView.qml
 msgid "Position / Size"
@@ -431,7 +431,7 @@ msgstr "Position / Größe"
 
 #: ../contents/ui/TileGridPresets.qml
 msgid "Add Preset"
-msgstr "Standardanordnung hinzufügen"
+msgstr "Vorlage hinzufügen"
 
 #: ../contents/ui/TileGridPresets.qml
 msgid "Productivity"
@@ -447,7 +447,7 @@ msgstr "Gmail"
 
 #: ../contents/ui/TileGridPresets.qml
 msgid "Software Center"
-msgstr "Programmverwaltung"
+msgstr "Software-Center"
 
 #: ../contents/ui/TileGrid.qml
 msgid "New Group"
@@ -455,11 +455,11 @@ msgstr "Neue Gruppe"
 
 #: ../contents/ui/TileGrid.qml
 msgid "Unlock Tiles"
-msgstr "Entsperre Kacheln"
+msgstr "Kacheln entsperren"
 
 #: ../contents/ui/TileGrid.qml
 msgid "Lock Tiles"
-msgstr "Sperre Kacheln"
+msgstr "Kacheln sperren"
 
 #: ../contents/ui/TileGrid.qml
 msgctxt "default group label"
@@ -472,54 +472,121 @@ msgstr "Erste Schritte"
 
 #: ../contents/ui/TileGridSplash.qml
 msgid "Drag apps onto the grid."
-msgstr "Ziehe Anwendungen auf das Feld."
+msgstr "Ziehen Sie Apps auf das Raster."
 
 #: ../contents/ui/TileGridSplash.qml
 msgid "Drag folders from the file manager here."
-msgstr "Ziehe Ordner vom Dateiexplorer hierhin."
+msgstr "Ziehen Sie Ordner aus dem Dateimanager hierher."
 
 #: ../contents/ui/TileGridSplash.qml
 msgid "Use Default Tile Layout"
-msgstr "Nutze Standardanornung"
+msgstr "Standard-Kachellayout verwenden"
 
 #: ../contents/ui/TileItem.qml
 msgid "Sort Tiles"
-msgstr "Sortiere Kacheln"
+msgstr "Kacheln sortieren"
 
-#~ msgid "<b>Version:</b> %1"
-#~ msgstr "<b>Version:</b> %1"
+msgid "Unpin from Start"
+msgstr "Von Start lösen"
 
-#~ msgid "Desktop Theme (%1)"
-#~ msgstr "Desktop Thema (%1)"
+msgid "Pin to Start"
+msgstr "An Start anheften"
 
-#~ msgid "Menu"
-#~ msgstr "Menü"
+msgid "Add to desktop"
+msgstr "Zum Desktop hinzufügen"
 
-#~ msgid "Apps"
-#~ msgstr "Anwendungen"
+msgid "Properties"
+msgstr "Eigenschaften"
 
-#~ msgid "Show recent applications"
-#~ msgstr "Letzte Anwendungen anzeigen"
+msgid "Drag the top or right edge of Start to make it bigger."
+msgstr "Ziehen Sie am oberen oder rechten Rand von Start, um es zu vergrößern."
 
-#~ msgctxt "@item:inmenu Open icon chooser dialog"
-#~ msgid "Choose..."
-#~ msgstr "Auswählen..."
+msgid "Type here to search"
+msgstr "Zum Suchen hier tippen"
 
-#~ msgctxt "@item:inmenu Reset icon to default"
-#~ msgid "Clear Icon"
-#~ msgstr "Symbol zurücksetzen"
+msgid "Apps"
+msgstr "Apps"
 
-#~ msgid "More"
-#~ msgstr "Mehr"
+msgid "Personalize this list"
+msgstr "Diese Liste anpassen"
 
-#~ msgid "Size"
-#~ msgstr "Größe"
+msgid "Menu"
+msgstr "Menü"
 
-#~ msgid "Small"
-#~ msgstr "Klein"
+msgid "Show all"
+msgstr "Alle anzeigen"
 
-#~ msgid "Medium"
-#~ msgstr "Mittel"
+msgid "Remove group"
+msgstr "Gruppe entfernen"
 
-#~ msgid "Settings"
-#~ msgstr "Einstellungen"
+msgid "Resize"
+msgstr "Größe ändern"
+
+msgid "Small"
+msgstr "Klein"
+
+msgid "Medium"
+msgstr "Mittel"
+
+msgid "Wide"
+msgstr "Breit"
+
+msgid "Large"
+msgstr "Groß"
+
+msgid "Unfold group"
+msgstr "Gruppe ausklappen"
+
+msgid "Fold group"
+msgstr "Gruppe einklappen"
+
+msgid "Rename group…"
+msgstr "Gruppe umbenennen…"
+
+msgid "Open file location"
+msgstr "Dateispeicherort öffnen"
+
+msgid "App permissions"
+msgstr "App-Berechtigungen"
+
+msgid "Search Plugins"
+msgstr "Such-Plugins"
+
+msgid "Custom Sort (Prefer partial matches)"
+msgstr "Eigene Sortierung (Teilübereinstimmungen bevorzugen)"
+
+msgid "Right Click Menu"
+msgstr "Kontextmenü"
+
+msgid "Install or remove apps"
+msgstr "Apps installieren oder entfernen"
+
+msgid "Power options"
+msgstr "Energieoptionen"
+
+msgid "System"
+msgstr "System"
+
+msgid "Network connections"
+msgstr "Netzwerkverbindungen"
+
+msgid "Storage"
+msgstr "Speicher"
+
+msgid "Disk management"
+msgstr "Datenträgerverwaltung"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "File Explorer"
+msgstr "Dateien"
+
+msgid "Launch"
+msgstr "Starten"
+
+msgid "Shut down or sign out"
+msgstr "Herunterfahren oder abmelden"
+
+msgid "Desktop"
+msgstr "Desktop"

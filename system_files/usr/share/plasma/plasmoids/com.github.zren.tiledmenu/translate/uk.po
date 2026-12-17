@@ -1,0 +1,396 @@
+# Ukrainian translation of the Start menu (Fennek OS)
+msgid ""
+msgstr ""
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "General"
+msgstr "Загальні"
+
+msgid "Import/Export Layout"
+msgstr "Імпорт/експорт макета"
+
+msgid "Advanced"
+msgstr "Додаткові"
+
+msgid "Unpin from Start"
+msgstr "Відкріпити з меню «Пуск»"
+
+msgid "Pin to Start"
+msgstr "Закріпити в меню «Пуск»"
+
+msgid "Add to desktop"
+msgstr "Додати на робочий стіл"
+
+msgid "Pin to Taskbar"
+msgstr "Закріпити на панелі завдань"
+
+msgid "Properties"
+msgstr "Властивості"
+
+msgid "Recent Apps"
+msgstr "Нещодавні застосунки"
+
+msgid "Most Used"
+msgstr "Найуживаніші"
+
+msgid "Resize?"
+msgstr "Змінити розмір?"
+
+msgid "Drag the top or right edge of Start to make it bigger."
+msgstr "Потягніть верхній або правий край меню «Пуск», щоб збільшити його."
+
+msgid "Search Apps"
+msgstr "Пошук застосунків"
+
+msgid "Search Files"
+msgstr "Пошук файлів"
+
+msgid "Search Bookmarks"
+msgstr "Пошук закладок"
+
+msgid "Type here to search"
+msgstr "Введіть запит для пошуку"
+
+msgid "All"
+msgstr "Усе"
+
+msgid "Apps"
+msgstr "Застосунки"
+
+msgid "Files"
+msgstr "Файли"
+
+msgid "Personalize this list"
+msgstr "Налаштувати цей список"
+
+msgid "Menu"
+msgstr "Меню"
+
+msgid "Tiles Only"
+msgstr "Лише плитки"
+
+msgid "Alphabetical"
+msgstr "За алфавітом"
+
+msgid "Categories"
+msgstr "Категорії"
+
+msgid "Search"
+msgstr "Пошук"
+
+msgid "User Manager"
+msgstr "Керування користувачами"
+
+msgid "Power"
+msgstr "Живлення"
+
+msgid "Edit Tile"
+msgstr "Редагувати плитку"
+
+msgid "Reset Tile"
+msgstr "Скинути плитку"
+
+msgid "Close"
+msgstr "Закрити"
+
+msgid "Url"
+msgstr "URL"
+
+msgid "Label"
+msgstr "Напис"
+
+msgid "Icon"
+msgstr "Піктограма"
+
+msgid "Background Image"
+msgstr "Фонове зображення"
+
+msgid "Choose an image"
+msgstr "Вибрати зображення"
+
+msgid "Image Files (*.png *.jpg *.jpeg *.bmp *.svg *.svgz)"
+msgstr "Файли зображень (*.png *.jpg *.jpeg *.bmp *.svg *.svgz)"
+
+msgid "Preset Tiles"
+msgstr "Готові плитки"
+
+msgid "Background Color"
+msgstr "Колір фону"
+
+msgid "Position / Size"
+msgstr "Положення / розмір"
+
+msgid "New Group"
+msgstr "Нова група"
+
+msgid "Unlock Tiles"
+msgstr "Розблокувати плитки"
+
+msgid "Lock Tiles"
+msgstr "Заблокувати плитки"
+
+msgid "Add Preset"
+msgstr "Додати набір"
+
+msgid "Productivity"
+msgstr "Продуктивність"
+
+msgid "Explore"
+msgstr "Огляд"
+
+msgid "Gmail"
+msgstr "Gmail"
+
+msgid "Software Center"
+msgstr "Центр програм"
+
+msgid "Getting Started"
+msgstr "Початок роботи"
+
+msgid "Drag apps onto the grid."
+msgstr "Перетягніть застосунки на сітку."
+
+msgid "Drag folders from the file manager here."
+msgstr "Перетягніть сюди теки з менеджера файлів."
+
+msgid "Meta + Right Click to resize the menu."
+msgstr "Meta + права кнопка миші, щоб змінити розмір меню."
+
+msgid "Use Default Tile Layout"
+msgstr "Використати стандартний макет плиток"
+
+msgid "Show all"
+msgstr "Показати все"
+
+msgid "Remove group"
+msgstr "Видалити групу"
+
+msgid "Resize"
+msgstr "Змінити розмір"
+
+msgid "Small"
+msgstr "Мала"
+
+msgid "Medium"
+msgstr "Середня"
+
+msgid "Wide"
+msgstr "Широка"
+
+msgid "Large"
+msgstr "Велика"
+
+msgid "Unfold group"
+msgstr "Розгорнути групу"
+
+msgid "Fold group"
+msgstr "Згорнути групу"
+
+msgid "Rename group…"
+msgstr "Перейменувати групу…"
+
+msgid "Open file location"
+msgstr "Відкрити розташування файлу"
+
+msgid "App permissions"
+msgstr "Дозволи застосунку"
+
+msgid "Sort Tiles"
+msgstr "Сортувати плитки"
+
+msgid "Popup"
+msgstr "Вікно меню"
+
+msgid "Fullscreen"
+msgstr "На весь екран"
+
+msgid "Grid Columns"
+msgstr "Стовпці сітки"
+
+msgid "px"
+msgstr "px"
+
+msgid "Panel Icon"
+msgstr "Піктограма на панелі"
+
+msgid "Fixed Size"
+msgstr "Фіксований розмір"
+
+msgid "Tiles"
+msgstr "Плитки"
+
+msgid "Tile Size"
+msgstr "Розмір плитки"
+
+msgid "Tile Margin"
+msgstr "Відступ плиток"
+
+msgid "Custom Color"
+msgstr "Власний колір"
+
+msgid "Gradient"
+msgstr "Градієнт"
+
+msgid "Transparent"
+msgstr "Прозорий"
+
+msgid "Text Alignment"
+msgstr "Вирівнювання тексту"
+
+msgid "Left"
+msgstr "Ліворуч"
+
+msgid "Center"
+msgstr "По центру"
+
+msgid "Right"
+msgstr "Праворуч"
+
+msgid "Group Text Alignment"
+msgstr "Вирівнювання назви групи"
+
+msgid "Sidebar"
+msgstr "Бічна панель"
+
+msgid "Width"
+msgstr "Ширина"
+
+msgid "Icon Size"
+msgstr "Розмір піктограм"
+
+msgid "Popup Button Height"
+msgstr "Висота кнопок меню"
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "Sidebar Shortcuts"
+msgstr "Ярлики бічної панелі"
+
+msgid "Add Default"
+msgstr "Додати стандартні"
+
+msgid "Search Box"
+msgstr "Поле пошуку"
+
+msgid "Hide Search Field"
+msgstr "Приховати поле пошуку"
+
+msgid "Search Field Height"
+msgstr "Висота поля пошуку"
+
+msgid "Search Box Theme"
+msgstr "Тема поля пошуку"
+
+msgid "Windows (White)"
+msgstr "Windows (біла)"
+
+msgid "Search Plugins"
+msgstr "Модулі пошуку"
+
+msgid "App List"
+msgstr "Список застосунків"
+
+msgid "App List Area Width"
+msgstr "Ширина списку застосунків"
+
+msgid "Default View"
+msgstr "Стандартний вигляд"
+
+msgid "Jump To Letter"
+msgstr "Перейти до літери"
+
+msgid "Jump To Category"
+msgstr "Перейти до категорії"
+
+msgid "App Description"
+msgstr "Опис застосунку"
+
+msgid "Hidden"
+msgstr "Приховано"
+
+msgid "After"
+msgstr "Після назви"
+
+msgid "Below"
+msgstr "Під назвою"
+
+msgid "App History"
+msgstr "Історія застосунків"
+
+msgid "Show:"
+msgstr "Показувати:"
+
+msgid "Recent applications"
+msgstr "Нещодавні застосунки"
+
+msgid "Often used applications"
+msgstr "Часто вживані застосунки"
+
+msgid "Search Results"
+msgstr "Результати пошуку"
+
+msgid "Merged (Application Launcher)"
+msgstr "Об’єднані (запуск застосунків)"
+
+msgid "Split into Categories (Application Menu / Dashboard)"
+msgstr "За категоріями (меню застосунків / панель)"
+
+msgid "Custom Sort (Prefer partial matches)"
+msgstr "Власне сортування (перевага частковим збігам)"
+
+msgid "Right Click Menu"
+msgstr "Контекстне меню"
+
+msgid "Terminal"
+msgstr "Термінал"
+
+msgid "Task Manager"
+msgstr "Диспетчер завдань"
+
+msgid "File Manager"
+msgstr "Менеджер файлів"
+
+msgid "When this widget has a global shortcut set, like 'Alt+F1', Plasma will open this menu with just the ⊞ Windows / Meta key."
+msgstr "Якщо для цього віджета задано глобальну комбінацію клавіш, наприклад «Alt+F1», Plasma відкриватиме це меню одним натисканням клавіші ⊞ Windows / Meta."
+
+msgid "Install or remove apps"
+msgstr "Установити або видалити застосунки"
+
+msgid "Power options"
+msgstr "Параметри живлення"
+
+msgid "System"
+msgstr "Система"
+
+msgid "Network connections"
+msgstr "Мережеві підключення"
+
+msgid "Storage"
+msgstr "Сховище"
+
+msgid "Disk management"
+msgstr "Керування дисками"
+
+msgid "Settings"
+msgstr "Налаштування"
+
+msgid "File Explorer"
+msgstr "Файли"
+
+msgid "Launch"
+msgstr "Запуск"
+
+msgid "Shut down or sign out"
+msgstr "Вимкнути або вийти"
+
+msgid "Desktop"
+msgstr "Робочий стіл"
+
+msgctxt "default group label"
+msgid "Group"
+msgstr "Група"

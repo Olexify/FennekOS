@@ -652,8 +652,6 @@ rm /usr/libexec/fennek-systemsettings
 sed -i '/^X-KDE-Shortcuts=/s/Alt+Space,\?//' /usr/share/kglobalaccel/org.kde.krunner.desktop
 kwriteconfig6 --file /etc/xdg/kdeglobals --group Shortcuts --key Close "Ctrl+W; Ctrl+F4"
 
-# Dolphin shows up as "Files" (English name; translations keep their own).
-sed -i -e 's/^Name=Dolphin$/Name=Files/' -e '/^Name\[en_[A-Za-z@]*\]=/d' /usr/share/applications/org.kde.dolphin.desktop
 # Start list without admin clutter: these still open from Settings and Start's right-click menu.
 # (Admin and developer tools, duplicates of Fennek's own Settings/Firewall/Welcome/search, the emoji window
 # that Super+. opens anyway.)
@@ -664,13 +662,16 @@ for app in org.kde.kmenuedit systemsettings kdesystemsettings org.kde.khelpcente
     f=/usr/share/applications/$app.desktop
     [ -f "$f" ] && sed -i -e '/^NoDisplay=/d' -e '0,/^\[Desktop Entry\]$/s//[Desktop Entry]\nNoDisplay=true/' "$f"
 done
-# Plain names in the Start list (English; translations keep their own).
-for pair in org.kde.spectacle:Spectacle:Screenshot org.kde.filelight:Filelight:Storage org.kde.discover:Discover:Store \
-            org.kde.konsole:Konsole:Terminal org.kde.kwrite:KWrite:"Text Editor" org.kde.ark:Ark:Archives \
-            "org.kde.kdeconnect.app:KDE Connect:Phone" "org.kde.krfb:Krfb:Desktop Sharing"; do
-    IFS=: read -r app old new <<<"$pair"
-    # English variants (en_GB "Konsole", "Wastebin"...) go too, so every English shows the plain name.
-    sed -i -e "s/^Name=$old\$/Name=$new/" -e '/^Name\[en_[A-Za-z@]*\]=/d' "/usr/share/applications/$app.desktop" 2>/dev/null || true
+# Plain names in the Start list, in English, Ukrainian and German (other translations keep their own).
+for names in "org.kde.dolphin:Dolphin:Files:Файли:Dateien" "org.kde.spectacle:Spectacle:Screenshot:Знімок екрана:Bildschirmfoto" \
+             "org.kde.filelight:Filelight:Storage:Сховище:Speicher" "org.kde.discover:Discover:Store:Магазин:Store" \
+             "org.kde.konsole:Konsole:Terminal:Термінал:Terminal" "org.kde.kwrite:KWrite:Text Editor:Текстовий редактор:Texteditor" \
+             "org.kde.ark:Ark:Archives:Архіви:Archive" "org.kde.kdeconnect.app:KDE Connect:Phone:Телефон:Telefon" \
+             "org.kde.krfb:Krfb:Desktop Sharing:Спільний екран:Bildschirmfreigabe"; do
+    IFS=: read -r app old new uk de <<<"$names"
+    # English variants (en_GB "Konsole", "Wastebin"...) go too, so every English shows the plain name. Only the app's own name, not its actions'.
+    sed -i -e '/^Name\[en_[A-Za-z@]*\]=/d' -e '1,/^\[Desktop Action/{/^Name\[\(uk\|de\)\]=/d' \
+        -e "s/^Name=$old\$/Name=$new\nName[uk]=$uk\nName[de]=$de/" -e '}' "/usr/share/applications/$app.desktop" 2>/dev/null || true
 done
 python3 - /usr/share/plasma/plasmoids/org.kde.kdeconnect/metadata.json <<'EOF'   # the same name in the taskbar
 import json, pathlib, sys
