@@ -74,6 +74,12 @@ grep -q 'panel.addWidget("org.fennek.keyboard")' /usr/share/plasma/look-and-feel
 grep -q 'panel.hiding = "none"' /usr/share/plasma/look-and-feel/org.fennek.desktop/contents/layouts/org.kde.plasma.desktop-layout.js || fail "taskbar always visible"
 grep -q 'panel.height = 40' /usr/share/plasma/look-and-feel/org.fennek.desktop/contents/layouts/org.kde.plasma.desktop-layout.js || fail "40 px taskbar"
 grep -q '^ButtonsOnRight=IAX' /etc/xdg/kwinrc && grep -q '^LayoutName=thumbnail_grid' /etc/xdg/kwinrc || fail "classic window buttons / Alt+Tab"
+(   # on-screen keyboard: with a touchscreen yes, without one no
+    export XDG_CONFIG_DIRS=/etc/xdg:/usr/share/kde-settings/kde-profile/default/xdg HOME=$(mktemp -d); t=$(mktemp -d)
+    kb() { . <(sed "s#/run/udev/data#$t#" /etc/xdg/plasma-workspace/env/fennek-touch-keyboard.sh); kreadconfig6 --file kwinrc --group Wayland --key InputMethod; }
+    echo E:ID_INPUT_MOUSE=1 >"$t/c13:64"; [ -z "$(kb)" ] || exit 1
+    echo E:ID_INPUT_TOUCHSCREEN=1 >"$t/c13:65"; f=$(kb); [ "$f" = /usr/share/applications/org.kde.plasma.keyboard.desktop ] && [ -f "$f" ]
+)                                                                    || fail "on-screen keyboard only with a touchscreen"
 grep -q '^TitleAlignment=AlignLeft' /etc/xdg/breezerc                || fail "titles on the left"
 a=/usr/share/aurorae/themes/FennekClassic
 grep -q '^theme=__aurorae__svg__FennekClassic' /etc/xdg/kwinrc && [ -f "$a/FennekClassicrc" ] || fail "Fennek Classic window frame"

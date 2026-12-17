@@ -14,6 +14,11 @@ ButtonsOnRight=IAX
 # Maximized windows keep their title bar: drag it down to restore, double-click to un-maximize.
 BorderlessMaximizedWindows=false
 
+[Wayland]
+# The on-screen keyboard only where there is a touchscreen (plasma-workspace/env/fennek-touch-keyboard.sh): it stays in memory
+# (170 MB), every key passes through it, and a held letter shows accents instead of repeating. Settings can turn it on anywhere.
+InputMethod[$e]=$FENNEK_TOUCH_KEYBOARD
+
 [TabBox]
 # Alt+Tab shows a grid of window previews.
 LayoutName=thumbnail_grid
