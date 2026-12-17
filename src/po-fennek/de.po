@@ -2102,3 +2102,36 @@ msgid "%1 day"
 msgid_plural "%1 days"
 msgstr[0] "%1 Tag"
 msgstr[1] "%1 Tage"
+
+msgid "Surprise me"
+msgstr "Überrasch mich"
+
+msgid "Keep one picture"
+msgstr "Ein Bild behalten"
+
+msgid "New picture every 30 minutes"
+msgstr "Alle 30 Minuten ein neues Bild"
+
+msgid "New picture every hour"
+msgstr "Jede Stunde ein neues Bild"
+
+msgid "New picture every 3 hours"
+msgstr "Alle 3 Stunden ein neues Bild"
+
+msgid "New picture every day"
+msgstr "Jeden Tag ein neues Bild"
+
+msgid "Change the wallpaper by itself"
+msgstr "Hintergrundbild automatisch wechseln"
+
+msgid "Fennek's wallpapers"
+msgstr "Fennek-Hintergrundbilder"
+
+msgid "My Pictures folder"
+msgstr "Mein Ordner „Bilder“"
+
+msgid "Where the pictures come from"
+msgstr "Woher die Bilder kommen"
+
+msgid "the wallpapers"
+msgstr "die Hintergrundbilder"

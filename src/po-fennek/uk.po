@@ -2112,3 +2112,36 @@ msgid_plural "%1 days"
 msgstr[0] "%1 день"
 msgstr[1] "%1 дні"
 msgstr[2] "%1 днів"
+
+msgid "Surprise me"
+msgstr "Здивуй мене"
+
+msgid "Keep one picture"
+msgstr "Залишати одну картинку"
+
+msgid "New picture every 30 minutes"
+msgstr "Нова картинка кожні 30 хвилин"
+
+msgid "New picture every hour"
+msgstr "Нова картинка щогодини"
+
+msgid "New picture every 3 hours"
+msgstr "Нова картинка кожні 3 години"
+
+msgid "New picture every day"
+msgstr "Нова картинка щодня"
+
+msgid "Change the wallpaper by itself"
+msgstr "Змінювати шпалери автоматично"
+
+msgid "Fennek's wallpapers"
+msgstr "Шпалери Fennek"
+
+msgid "My Pictures folder"
+msgstr "Моя папка «Зображення»"
+
+msgid "Where the pictures come from"
+msgstr "Звідки брати картинки"
+
+msgid "the wallpapers"
+msgstr "шпалери"

@@ -48,6 +48,17 @@ Item {
         busy = w.name
         run.connectSource("sh -c " + q("d=$(/usr/libexec/fennek-wallpaper-get " + w.id + ") && plasma-apply-wallpaperimage \"$d\" >/dev/null && echo wall"))
     }
+    // A new random wallpaper by itself: Plasma's slideshow, set by fennek-wallpaper-get.
+    property int every: 0
+    property string from: "fennek"
+    readonly property string rotateCmd: "/usr/libexec/fennek-wallpaper-get --rotate"
+    function rotate(seconds, source) {
+        failedMsg = ""
+        every = seconds
+        from = source
+        if (seconds && source === "fennek" && walls.some(w => !w.installed)) busy = tr.i18n("the wallpapers")
+        run.connectSource("sh -c " + q(rotateCmd + (seconds ? " " + seconds + " " + source : " off")))
+    }
     property int textSize: 11
     property string family: "Inter"
     property bool loaded: false
@@ -59,10 +70,14 @@ Item {
     P5Support.DataSource {
         id: run
         engine: "executable"
-        connectedSources: [root.getCmd, root.wallsCmd]
+        connectedSources: [root.getCmd, root.wallsCmd, root.rotateCmd]
         onNewData: (source, data) => {
             if (source === root.previewsCmd) {   // the small previews are here: show them
                 connectSource(root.wallsCmd)
+            } else if (source === root.rotateCmd) {
+                const r = data.stdout.trim().split(" ")
+                root.every = parseInt(r[0]) || 0
+                if (r[1]) root.from = r[1]
             } else if (source === root.wallsCmd) {
                 try { root.walls = JSON.parse(data.stdout).filter(w => root.themeWalls.indexOf(w.id) < 0) } catch (e) {}
                 if (!root.previewsAsked && root.walls.some(w => !w.installed && !w.preview)) {
@@ -78,6 +93,7 @@ Item {
                 }
                 root.busy = ""
                 connectSource(root.wallsCmd)
+                connectSource(root.rotateCmd)   // picking one picture also ends the changing
             } else if (source === root.getCmd) {
                 const out = data.stdout.split("\n")
                 root.look = out[0].trim()
@@ -186,6 +202,36 @@ Item {
                 spacing: Kirigami.Units.largeSpacing
                 Kirigami.Heading { text: tr.i18n("More wallpapers"); level: 2; type: Kirigami.Heading.Type.Primary }
                 QQC2.Label { text: tr.i18n("Downloaded the first time you pick one."); opacity: 0.7 }
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: Kirigami.Units.largeSpacing
+                    QQC2.Button {
+                        text: tr.i18n("Surprise me")
+                        icon.name: "media-playlist-shuffle"
+                        enabled: root.busy === ""
+                        onClicked: root.applyWall(root.walls[Math.floor(Math.random() * root.walls.length)])
+                    }
+                    QQC2.ComboBox {
+                        id: everyBox
+                        readonly property var times: [0, 1800, 3600, 10800, 86400]
+                        implicitWidth: Kirigami.Units.gridUnit * 15
+                        enabled: root.busy === ""
+                        model: [tr.i18n("Keep one picture"), tr.i18n("New picture every 30 minutes"), tr.i18n("New picture every hour"),
+                                tr.i18n("New picture every 3 hours"), tr.i18n("New picture every day")]
+                        currentIndex: Math.max(0, times.indexOf(root.every))
+                        Accessible.name: tr.i18n("Change the wallpaper by itself")
+                        onActivated: index => { root.rotate(times[index], root.from); currentIndex = Qt.binding(() => Math.max(0, times.indexOf(root.every))) }
+                    }
+                    QQC2.ComboBox {
+                        visible: root.every > 0
+                        implicitWidth: Kirigami.Units.gridUnit * 13
+                        enabled: root.busy === ""
+                        model: [tr.i18n("Fennek's wallpapers"), tr.i18n("My Pictures folder")]
+                        currentIndex: root.from === "pictures" ? 1 : 0
+                        Accessible.name: tr.i18n("Where the pictures come from")
+                        onActivated: index => { root.rotate(root.every, index ? "pictures" : "fennek"); currentIndex = Qt.binding(() => root.from === "pictures" ? 1 : 0) }
+                    }
+                }
                 Flow {
                     Layout.fillWidth: true
                     spacing: Kirigami.Units.largeSpacing

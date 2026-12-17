@@ -9,9 +9,14 @@ size and SHA-256; a download that doesn't match is thrown away. A picture lands 
   fennek-wallpaper-get --previews       fetch the small previews not on this PC yet (checked like the pictures),
                                         into ~/.cache/fennek/wallpaper-previews; Personalize shows them
   fennek-wallpaper-get ID               fetch (if missing); prints the wallpaper's folder
+  fennek-wallpaper-get --rotate SECONDS fennek|pictures
+                                        a new random picture every SECONDS (and at sign-in): Fennek's wallpapers
+                                        (the missing ones are fetched first) or the account's Pictures folder
+  fennek-wallpaper-get --rotate off     back to one picture
+  fennek-wallpaper-get --rotate         prints what is set: "SECONDS fennek|pictures" or "0"
   fennek-wallpaper-get --selftest
 """
-import hashlib, json, os, re, sys, tempfile, urllib.request
+import hashlib, json, os, re, subprocess, sys, tempfile, urllib.request
 
 LIST = "/usr/share/fennek/wallpapers.json"
 MAX = 30 * 1024 * 1024
@@ -93,6 +98,63 @@ def fetch_previews(lst):
         os.replace(tmp, p)
 
 
+def pictures_dir():
+    try:
+        d = subprocess.run(["xdg-user-dir", "PICTURES"], capture_output=True, text=True).stdout.strip()
+    except OSError:
+        d = ""
+    home = os.path.expanduser("~")   # xdg-user-dir answers the whole home folder when no Pictures folder is set
+    return d if d and os.path.normpath(d) != os.path.normpath(home) else os.path.join(home, "Pictures")
+
+
+def rotate_state(out, pictures):
+    """What the desktop answered -> "SECONDS fennek|pictures", or "0"."""
+    m = re.search(r"every (\d+) ([^'\n\\]*)", out)
+    return f"{m[1]} {'pictures' if pictures in m[2].strip().split(',') else 'fennek'}" if m else "0"
+
+
+def rotate_script(seconds, paths):
+    """For Plasma: its own slideshow in random order (0), on every screen."""
+    if not seconds:
+        return "desktops().forEach(d => { d.wallpaperPlugin = 'org.kde.image' })"
+    return ("desktops().forEach(d => { d.wallpaperPlugin = 'org.kde.slideshow';"
+            " d.currentConfigGroup = ['Wallpaper', 'org.kde.slideshow', 'General'];"
+            f" d.writeConfig('SlidePaths', {json.dumps(paths)});"
+            f" d.writeConfig('SlideInterval', {int(seconds)}); d.writeConfig('SlideshowMode', 0); d.reloadConfig() }})")
+
+
+def plasma(script):
+    r = subprocess.run(["gdbus", "call", "--session", "--dest", "org.kde.plasmashell", "--object-path", "/PlasmaShell",
+                        "--method", "org.kde.PlasmaShell.evaluateScript", script], capture_output=True, text=True, timeout=20)
+    if r.returncode:
+        sys.exit("The desktop didn't answer.")
+    return r.stdout
+
+
+def rotate(args, lst):
+    if not args:
+        out = plasma("var d = desktops()[0]; if (d.wallpaperPlugin == 'org.kde.slideshow') { d.currentConfigGroup = ['Wallpaper',"
+                     " 'org.kde.slideshow', 'General']; print('every ' + d.readConfig('SlideInterval', 900) + ' ' + d.readConfig('SlidePaths', '')) }")
+        print(rotate_state(out, pictures_dir()))
+        return
+    if args == ["off"]:
+        return plasma(rotate_script(0, [])) and None
+    seconds, source = int(args[0]), args[1]
+    if seconds < 60 or source not in ("fennek", "pictures"):
+        sys.exit(__doc__)
+    if source == "fennek":
+        failed = 0
+        for w in lst["wallpapers"]:
+            try:
+                installed(w) or install(w, fetch(lst, w))
+            except Exception:
+                failed += 1
+        if failed == len(lst["wallpapers"]):
+            sys.exit("The wallpapers couldn't be downloaded.")
+    # only Fennek's own pictures, not others the account keeps in the same folder
+    plasma(rotate_script(seconds, [folder(w) for w in lst["wallpapers"] if installed(w)] if source == "fennek" else [pictures_dir()]))
+
+
 def selftest():
     import shutil
     pic = b"\xff\xd8 not really a jpeg \xff\xd9"
@@ -110,6 +172,11 @@ def selftest():
         except ValueError:
             pass
         assert not os.path.exists(os.path.join(root, "Bad"))
+        assert rotate_state("('every 3600 /home/a/Pictures\\n',)", "/home/a/Pictures") == "3600 pictures"
+        assert rotate_state("('every 60 /home/a/x/Amber,/home/a/x/Arcade\\n',)", "/home/a") == "60 fennek"
+        assert rotate_state("('',)", "/home/a/Pictures") == "0"
+        s = rotate_script(3600, ["/home/o'neil/a \"b\""])
+        assert "'SlideInterval', 3600" in s and '"/home/o\'neil/a \\"b\\""' in s and "org.kde.image" in rotate_script(0, [])
         if os.path.exists(LIST):   # the shipped list: pinned commit, every entry checkable
             lst = load()
             assert len(lst["commit"]) == 40 and lst["wallpapers"]
@@ -132,6 +199,8 @@ def main(args):
         return
     if args == ["--previews"]:
         return fetch_previews(lst)
+    if args[:1] == ["--rotate"] and len(args) <= 3:
+        return rotate(args[1:], lst)
     if len(args) != 1:
         sys.exit(__doc__)
     item = next((w for w in lst["wallpapers"] if w["id"] == args[0]), None)
