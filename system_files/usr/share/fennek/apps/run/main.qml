@@ -19,7 +19,7 @@ QQC2.ApplicationWindow {
     KI18nContext { id: tr; translationDomain: "fennek" }   // Fennek's own words in the person's language
     flags: Qt.FramelessWindowHint | Qt.Dialog
     color: "transparent"
-    width: Kirigami.Units.gridUnit * 34
+    width: Kirigami.Units.gridUnit * 37
     height: card.implicitHeight + Kirigami.Units.gridUnit * 2
 
     readonly property string helper: "/usr/libexec/fennek-run-command"
@@ -119,7 +119,7 @@ QQC2.ApplicationWindow {
     Rectangle {
         id: card
         anchors { fill: parent; margins: Kirigami.Units.gridUnit }
-        implicitHeight: body.implicitHeight + Kirigami.Units.gridUnit * 2.4
+        implicitHeight: body.implicitHeight + foot.height + Kirigami.Units.gridUnit * 2.4
         radius: 16
         color: Kirigami.Theme.backgroundColor
         border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.14)
@@ -127,37 +127,49 @@ QQC2.ApplicationWindow {
 
         ColumnLayout {
             id: body
-            anchors { fill: parent; margins: Kirigami.Units.gridUnit * 1.2 }
-            spacing: Kirigami.Units.largeSpacing
+            anchors { left: parent.left; right: parent.right; top: parent.top; margins: Kirigami.Units.gridUnit * 1.2 }
+            spacing: Kirigami.Units.gridUnit * 0.9
 
             RowLayout {
-                spacing: Kirigami.Units.largeSpacing
+                spacing: Kirigami.Units.largeSpacing * 1.5
                 Kirigami.Icon {
                     source: "fennek-run"
                     Layout.preferredWidth: Kirigami.Units.gridUnit * 2.6
                     Layout.preferredHeight: Layout.preferredWidth
                 }
                 ColumnLayout {
-                    spacing: 0
+                    spacing: 2
                     Kirigami.Heading { text: tr.i18n("Launch"); level: 2; type: Kirigami.Heading.Type.Primary }
-                    QQC2.Label { text: tr.i18n("A program, a file or folder on this PC, or a web address."); opacity: 0.7 }
+                    QQC2.Label { text: tr.i18n("A program, a file or folder on this PC, or a web address."); opacity: 0.7; Layout.fillWidth: true; wrapMode: Text.Wrap }
                 }
-                Item { Layout.fillWidth: true }
-                QQC2.ToolButton { icon.name: "window-close"; onClicked: Qt.quit(); QQC2.ToolTip.visible: hovered; QQC2.ToolTip.text: tr.i18n("Close") }
             }
 
-            QQC2.TextField {
-                id: field
-                Layout.fillWidth: true
-                implicitHeight: Kirigami.Units.gridUnit * 2.4
-                leftPadding: 12
-                rightPadding: 12
-                font.pixelSize: Kirigami.Theme.defaultFont.pixelSize * 1.15
-                placeholderText: "calc, notepad, ~/Documents, kitsumi.org…"
-                focus: true
-                onAccepted: root.go()
-                onTextEdited: { root.error = ""; findLater.restart() }
-                Keys.onDownPressed: if (root.suggestions.length) { suggestionsList.currentIndex = 0; suggestionsList.forceActiveFocus() }
+            RowLayout {
+                spacing: Kirigami.Units.largeSpacing
+                QQC2.TextField {
+                    id: field
+                    Layout.fillWidth: true
+                    implicitHeight: Kirigami.Units.gridUnit * 2.4
+                    leftPadding: 12
+                    rightPadding: 12
+                    font.pixelSize: Kirigami.Theme.defaultFont.pixelSize * 1.15
+                    placeholderText: "calc, notepad, ~/Documents, kitsumi.org…"
+                    focus: true
+                    onAccepted: root.go()
+                    onTextEdited: { root.error = ""; findLater.restart() }
+                    Keys.onDownPressed: if (root.suggestions.length) { suggestionsList.currentIndex = 0; suggestionsList.forceActiveFocus() }
+                }
+                QQC2.Button {
+                    Layout.preferredHeight: field.height
+                    Layout.preferredWidth: field.height
+                    icon.name: "document-open"
+                    display: QQC2.AbstractButton.IconOnly
+                    text: tr.i18n("Browse…")
+                    onClicked: browse.open()
+                    QQC2.ToolTip.visible: hovered
+                    QQC2.ToolTip.delay: 600
+                    QQC2.ToolTip.text: text
+                }
             }
 
             // Suggestions: what you can run (what you ran before, the classic commands), then files and folders on this
@@ -185,14 +197,15 @@ QQC2.ApplicationWindow {
                     required property string section
                     width: ListView.view.width
                     spacing: 0
-                    Kirigami.Separator { Layout.fillWidth: true; visible: section !== "Run"; Layout.topMargin: Kirigami.Units.smallSpacing }
                     QQC2.Label {
                         visible: section !== "Run"
                         text: section === "On this PC" ? tr.i18n("On this PC") : section
                         opacity: 0.6
                         font.pointSize: Kirigami.Theme.smallFont.pointSize
-                        Layout.topMargin: Kirigami.Units.smallSpacing
-                        Layout.leftMargin: Kirigami.Units.smallSpacing
+                        font.weight: Font.DemiBold
+                        Layout.topMargin: Kirigami.Units.largeSpacing
+                        Layout.bottomMargin: Kirigami.Units.smallSpacing
+                        Layout.leftMargin: 12
                     }
                 }
                 delegate: QQC2.ItemDelegate {
@@ -200,16 +213,24 @@ QQC2.ApplicationWindow {
                     required property int index
                     width: ListView.view.width
                     highlighted: ListView.isCurrentItem && suggestionsList.activeFocus
+                    height: 38
+                    leftInset: 0; rightInset: 0; topInset: 1; bottomInset: 1
+                    topPadding: 0; bottomPadding: 0; leftPadding: 12; rightPadding: 12
+                    background: Rectangle {
+                        radius: 8
+                        color: parent.highlighted ? Kirigami.Theme.highlightColor
+                            : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, parent.down ? 0.14 : parent.hovered ? 0.08 : 0)
+                    }
                     contentItem: RowLayout {
                         spacing: Kirigami.Units.largeSpacing
                         Kirigami.Icon {
                             source: modelData.path || modelData.app ? (modelData.icon || "application-x-executable")
                                 : (root.past.indexOf(modelData.text) >= 0 ? "document-open-recent" : "system-run")
-                            Layout.preferredWidth: Kirigami.Units.iconSizes.small
-                            Layout.preferredHeight: Kirigami.Units.iconSizes.small
+                            Layout.preferredWidth: 22
+                            Layout.preferredHeight: 22
                         }
-                        QQC2.Label { textFormat: Text.PlainText; text: modelData.text; elide: Text.ElideRight; Layout.fillWidth: !modelData.sub }   // file names: never markup
-                        QQC2.Label { textFormat: Text.PlainText; visible: !!modelData.sub; text: modelData.sub; opacity: 0.55; elide: Text.ElideMiddle; Layout.fillWidth: true; horizontalAlignment: Text.AlignRight }
+                        QQC2.Label { textFormat: Text.PlainText; color: parent.parent.highlighted ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor; text: modelData.text; elide: Text.ElideRight; Layout.fillWidth: !modelData.sub }   // file names: never markup
+                        QQC2.Label { textFormat: Text.PlainText; color: parent.parent.highlighted ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor; visible: !!modelData.sub; text: modelData.sub; opacity: 0.55; elide: Text.ElideMiddle; Layout.fillWidth: true; horizontalAlignment: Text.AlignRight }
                     }
                     onClicked: root.pick(modelData)
                 }
@@ -221,9 +242,19 @@ QQC2.ApplicationWindow {
                 type: Kirigami.MessageType.Warning
                 text: root.error
             }
+        }
 
+        // The foot: how to open it, and the buttons.
+        Rectangle {
+            id: foot
+            anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 1 }
+            height: Kirigami.Units.gridUnit * 3.4
+            bottomLeftRadius: card.radius - 1
+            bottomRightRadius: card.radius - 1
+            color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.04)
             RowLayout {
-                spacing: Kirigami.Units.gridUnit
+                anchors { fill: parent; leftMargin: Kirigami.Units.gridUnit * 1.2; rightMargin: Kirigami.Units.gridUnit * 1.2 }
+                spacing: Kirigami.Units.largeSpacing
                 QQC2.CheckBox {
                     id: admin
                     text: tr.i18n("As administrator")
@@ -238,14 +269,9 @@ QQC2.ApplicationWindow {
                     QQC2.ToolTip.delay: 600
                     QQC2.ToolTip.text: tr.i18n("Shows the command's output in a terminal that stays open.")
                 }
-            }
-
-            RowLayout {
-                Layout.topMargin: Kirigami.Units.smallSpacing
-                QQC2.Button { text: tr.i18n("Browse…"); icon.name: "document-open"; onClicked: browse.open() }
                 Item { Layout.fillWidth: true }
                 QQC2.Button { text: tr.i18n("Cancel"); onClicked: Qt.quit() }
-                QQC2.Button { text: tr.i18n("Open"); icon.name: "media-playback-start"; highlighted: true; enabled: field.text.trim() !== ""; onClicked: root.go() }
+                QQC2.Button { text: tr.i18n("Open"); highlighted: true; enabled: field.text.trim() !== ""; onClicked: root.go() }
             }
         }
     }
