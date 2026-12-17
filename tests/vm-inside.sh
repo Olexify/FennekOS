@@ -334,7 +334,19 @@ except OSError:
 print(f"session bus, 30 s: {sum(senders.values())} messages")
 for (s, i, mem), n in senders.most_common(12):
     print(f"{n:6d}  {s} {i}.{mem}")
+# Memory, shared parts split between the programs using them (Pss)
+mi = {l.split(":")[0]: int(l.split()[1]) // 1024 for l in open("/proc/meminfo")}
+print(f"memory: {mi['MemTotal'] - mi['MemAvailable']} of {mi['MemTotal']} MB in use")
+mem = []
+for p, (name, _) in b.items():
+    try:
+        mem.append((next(int(l.split()[1]) for l in open(f"/proc/{p}/smaps_rollup") if l.startswith("Pss:")) // 1024, name, p))
+    except (OSError, StopIteration):
+        pass
+for mb, name, pid in sorted(mem, reverse=True)[:30]:
+    print(f"{mb:5d} MB  {name} ({pid})")
 PY
+check "no helper for a menu bar Fennek doesn't have" test -z "$(pgrep gmenudbusmenu)"
 
 {
     echo "== idle"; cat "$out/idle.txt"

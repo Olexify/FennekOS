@@ -876,6 +876,9 @@ systemctl mask rpm-ostree-countme.timer rpm-ostree-countme.service
 # DNSSEC root-anchor refresh for unbound (not Fennek's resolver): needless connections, battery.
 systemctl disable dnf-makecache.timer unbound-anchor.timer 2>/dev/null || true
 sed -i 's/^countme=1/countme=0/' /etc/yum.repos.d/*.repo
+# Passes other apps' menus to a menu bar at the top of the screen. Fennek has none, and it woke up as often as the
+# whole window manager.
+systemctl --global mask plasma-gmenudbusmenuproxy.service
 
 # Updates download + stage in background, apply on next normal reboot. Never forced.
 systemctl enable rpm-ostreed-automatic.timer
