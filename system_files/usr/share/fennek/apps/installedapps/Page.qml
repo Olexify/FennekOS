@@ -109,7 +109,7 @@ Item {
             QQC2.Button {
                 text: tr.i18n("Get more apps")
                 icon.name: "plasmadiscover"
-                onClicked: run.connectSource("setsid -f plasma-discover")
+                onClicked: run.connectSource("setsid -f plasma-discover >/dev/null 2>&1")
             }
         }
 

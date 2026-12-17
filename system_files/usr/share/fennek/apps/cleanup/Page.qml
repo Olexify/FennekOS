@@ -102,7 +102,7 @@ Item {
                 text: tr.i18n("See what uses space on your disks…")
                 icon.name: "fennek-set-storage"
                 flat: true
-                onClicked: run.connectSource("setsid -f filelight")
+                onClicked: run.connectSource("setsid -f filelight >/dev/null 2>&1")
             }
         }
     }

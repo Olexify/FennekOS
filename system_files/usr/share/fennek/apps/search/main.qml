@@ -144,7 +144,7 @@ QQC2.ApplicationWindow {
         id: menu
         property string path: ""
         QQC2.MenuItem { text: tr.i18n("Open"); icon.name: "document-open"; onTriggered: Qt.openUrlExternally("file://" + menu.path) }
-        QQC2.MenuItem { text: tr.i18n("Open file location"); icon.name: "document-open-folder"; onTriggered: ds.connectSource("setsid -f dolphin --select " + root.q(menu.path)) }
+        QQC2.MenuItem { text: tr.i18n("Open file location"); icon.name: "document-open-folder"; onTriggered: ds.connectSource("setsid -f dolphin --select " + root.q(menu.path) + " >/dev/null 2>&1") }
     }
 
     ColumnLayout {

@@ -2211,3 +2211,30 @@ msgstr "Застосунки з Магазину оновлюються самі
 
 msgid "For when something broke after an update"
 msgstr "Якщо після оновлення щось зламалося"
+
+msgid "Calculator"
+msgstr "Калькулятор"
+
+msgid "Text editor"
+msgstr "Текстовий редактор"
+
+msgid "Drawing"
+msgstr "Малювання"
+
+msgid "Screenshots"
+msgstr "Знімки екрана"
+
+msgid "Date & time"
+msgstr "Дата й час"
+
+msgid "Power & battery"
+msgstr "Живлення й акумулятор"
+
+msgid "Mouse"
+msgstr "Миша"
+
+msgid "Display"
+msgstr "Екран"
+
+msgid "Nothing is called “%1” here. Check the name and try again."
+msgstr "Нічого з назвою «%1» тут немає. Перевірте назву й спробуйте ще раз."

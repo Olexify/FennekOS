@@ -253,7 +253,7 @@ QQC2.ApplicationWindow {
                                 Layout.fillWidth: true
                                 onClicked: run.connectSource(modelData[2]
                                     ? "plasma-discover --application appstream://" + modelData[2]
-                                    : "setsid -f " + modelData[3])
+                                    : "setsid -f " + modelData[3] + " >/dev/null 2>&1")
                                 contentItem: RowLayout {
                                     spacing: Kirigami.Units.largeSpacing
                                     Kirigami.Icon {

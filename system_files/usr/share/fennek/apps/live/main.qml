@@ -52,7 +52,7 @@ QQC2.ApplicationWindow {
                 QQC2.Button {
                     highlighted: true
                     text: tr.i18n("Install Fennek OS")
-                    onClicked: { run.connectSource("setsid -f /usr/libexec/fennek-before-install"); root.hide(); bye.start() }
+                    onClicked: { run.connectSource("setsid -f /usr/libexec/fennek-before-install >/dev/null 2>&1"); root.hide(); bye.start() }
                 }
             }
             Item { Layout.fillHeight: true }

@@ -198,7 +198,7 @@ QQC2.ApplicationWindow {
                 visible: root.tab === 0
                 text: tr.i18n("Run new task")
                 icon.name: "fennek-run"
-                onClicked: run.connectSource("setsid -f fennek-app run")
+                onClicked: run.connectSource("setsid -f fennek-app run >/dev/null 2>&1")
             }
             QQC2.Button {
                 visible: root.tab === 0
@@ -519,7 +519,7 @@ QQC2.ApplicationWindow {
                     text: tr.i18n("More detail…")
                     icon.name: "utilities-system-monitor"
                     flat: true
-                    onClicked: run.connectSource("setsid -f plasma-systemmonitor --page-name overview")
+                    onClicked: run.connectSource("setsid -f plasma-systemmonitor --page-name overview >/dev/null 2>&1")
                     QQC2.ToolTip.visible: hovered
                     QQC2.ToolTip.text: tr.i18n("KDE's System Monitor: per-core graphs, sensors, history")
                 }

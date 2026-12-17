@@ -2201,3 +2201,30 @@ msgstr "Store-Apps aktualisieren sich selbst"
 
 msgid "For when something broke after an update"
 msgstr "Falls nach einem Update etwas nicht mehr funktioniert"
+
+msgid "Calculator"
+msgstr "Rechner"
+
+msgid "Text editor"
+msgstr "Texteditor"
+
+msgid "Drawing"
+msgstr "Zeichnen"
+
+msgid "Screenshots"
+msgstr "Bildschirmfotos"
+
+msgid "Date & time"
+msgstr "Datum und Uhrzeit"
+
+msgid "Power & battery"
+msgstr "Energie und Akku"
+
+msgid "Mouse"
+msgstr "Maus"
+
+msgid "Display"
+msgstr "Anzeige"
+
+msgid "Nothing is called “%1” here. Check the name and try again."
+msgstr "Hier gibt es nichts namens „%1“. Prüfen Sie den Namen und versuchen Sie es noch einmal."

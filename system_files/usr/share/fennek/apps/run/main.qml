@@ -23,18 +23,28 @@ QQC2.ApplicationWindow {
     height: card.implicitHeight + Kirigami.Units.gridUnit * 2
 
     readonly property string helper: "/usr/libexec/fennek-run-command"
-    readonly property var classic: ["calc", "notepad", "mspaint", "explorer", "cmd", "control", "taskmgr", "snippingtool",
-        "msinfo32", "winver", "appwiz.cpl", "diskmgmt.msc", "firewall.cpl", "ncpa.cpl", "timedate.cpl", "mmsys.cpl",
-        "powercfg.cpl", "main.cpl", "desk.cpl", "firefox", "dolphin", "konsole"]
+    // the classic commands (fennek-classic-command): what each one opens, and its icon
+    readonly property var classic: ({
+        "calc": [tr.i18n("Calculator"), "org.kde.kcalc"], "notepad": [tr.i18n("Text editor"), "org.kde.kwrite"],
+        "mspaint": [tr.i18n("Drawing"), "org.kde.kolourpaint"], "explorer": [tr.i18n("Files"), "org.kde.dolphin"],
+        "cmd": [tr.i18n("Terminal"), "org.kde.konsole"], "control": [tr.i18n("Settings"), "fennek-settings"],
+        "taskmgr": [tr.i18n("Task Manager"), "fennek-taskmanager"], "snippingtool": [tr.i18n("Screenshots"), "org.kde.spectacle"],
+        "msinfo32": [tr.i18n("About this computer"), "fennek-set-about"], "winver": [tr.i18n("About this computer"), "fennek-set-about"],
+        "appwiz.cpl": [tr.i18n("Installed apps"), "fennek-set-defaultapps"], "diskmgmt.msc": [tr.i18n("Disk management"), "fennek-set-storage"],
+        "firewall.cpl": [tr.i18n("Firewall"), "fennek-firewall"], "wf.msc": [tr.i18n("Firewall"), "fennek-firewall"], "ncpa.cpl": [tr.i18n("Network connections"), "fennek-set-wifi"],
+        "timedate.cpl": [tr.i18n("Date & time"), "fennek-set-clock"], "mmsys.cpl": [tr.i18n("Sound"), "fennek-set-sound"],
+        "powercfg.cpl": [tr.i18n("Power & battery"), "fennek-set-power"], "main.cpl": [tr.i18n("Mouse"), "fennek-set-mouse"],
+        "desk.cpl": [tr.i18n("Display"), "fennek-set-display"]
+    })
     property var past: []
-    property var apps: []    // installed apps: [name, id, icon]
+    property var apps: []    // installed apps: [name, id, icon, English name]
     property var files: []   // matching files and folders on this PC: [path, name, folder it is in, icon]
     property string error: ""
     readonly property var commands: {
         const q = field.text.trim().toLowerCase()
         if (q === "") return []
         const seen = {}
-        return past.concat(classic).filter(s => {
+        return past.concat(Object.keys(classic)).filter(s => {
             const k = s.toLowerCase()
             if (seen[k] || !k.startsWith(q) || k === q) return false
             seen[k] = true
@@ -44,14 +54,15 @@ QQC2.ApplicationWindow {
     // Installed apps whose name starts with (then contains) what you typed.
     readonly property var appMatches: {
         const q = field.text.trim().toLowerCase()
-        if (q.length < 2) return []
-        const starts = apps.filter(a => a[0].toLowerCase().startsWith(q))
-        const has = apps.filter(a => !a[0].toLowerCase().startsWith(q) && a[0].toLowerCase().indexOf(q) >= 0)
+        if (q === "") return []
+        const names = a => [a[0].toLowerCase(), a[3].toLowerCase()]
+        const starts = apps.filter(a => names(a).some(n => n.startsWith(q)))
+        const has = q.length < 2 ? [] : apps.filter(a => starts.indexOf(a) < 0 && names(a).some(n => n.indexOf(q) >= 0))
         return starts.concat(has).slice(0, 4)
     }
     // One list: apps and commands first, then (under their own heading) files.
     readonly property var suggestions: appMatches.map(a => ({ kind: "Run", text: a[0], sub: "", path: "", app: a[1], icon: a[2] }))
-        .concat(commands.map(c => ({ kind: "Run", text: c, sub: "", path: "" })))
+        .concat(commands.map(c => { const k = classic[c.toLowerCase()] || ["", ""]; return { kind: "Run", text: c, sub: k[0], path: "", icon: k[1] } }))
         .concat(files.map(f => ({ kind: "On this PC", text: f[1], sub: f[2], path: f[0], icon: f[3] })))
     readonly property string findCmd: "busctl --user --json=short call org.fennek.Search /runner org.kde.krunner1 Match s "
     function find() {
@@ -62,7 +73,8 @@ QQC2.ApplicationWindow {
     Timer { id: findLater; interval: 180; onTriggered: root.find() }
     function pick(s) {
         if (s.app) { run.connectSource(helper + " --app " + q(s.app)); return }
-        if (s.path) { root.visible = false; run.connectSource("setsid -f xdg-open " + q(s.path)); bye.start() }
+        if (s.path) { root.visible = false; run.connectSource("setsid -f >/dev/null 2>&1 " + (s.path.startsWith("all:")   // "See all results": the Search window
+            ? "fennek-app search " + q(s.path.slice(4)) : "xdg-open " + q(s.path))); bye.start() }
         else { field.text = s.text; go() }
     }
     Timer { id: bye; interval: 1500; onTriggered: Qt.quit() }
@@ -85,7 +97,7 @@ QQC2.ApplicationWindow {
                 try {
                     const home = String(StandardPaths.writableLocation(StandardPaths.HomeLocation)).replace("file://", "")
                     root.files = JSON.parse(data.stdout).data[0].slice(0, 6).map(m =>
-                        [m[0], m[1], m[0].slice(0, m[0].length - m[1].length - 1).replace(home, "~") || "/", m[2]])
+                        m[0].startsWith("all:") ? [m[0], m[1], "", m[2]] : [m[0], m[1], m[0].slice(0, m[0].length - m[1].length - 1).replace(home, "~") || "/", m[2]])
                 } catch (e) { root.files = [] }
                 return
             }
@@ -99,7 +111,7 @@ QQC2.ApplicationWindow {
             } else if (data["exit code"] === 0) {
                 Qt.quit()
             } else {
-                root.error = data.stdout.trim() || tr.i18n("That didn't open.")
+                root.error = data["exit code"] === 3 ? tr.i18n("Nothing is called “%1” here. Check the name and try again.", field.text.trim()) : tr.i18n("That didn't open.")
             }
         }
         Component.onCompleted: { connectSource(root.helper + " --history"); connectSource(root.helper + " --apps") }
@@ -224,7 +236,8 @@ QQC2.ApplicationWindow {
                     contentItem: RowLayout {
                         spacing: Kirigami.Units.largeSpacing
                         Kirigami.Icon {
-                            source: modelData.path || modelData.app ? (modelData.icon || "application-x-executable")
+                            source: modelData.icon ? modelData.icon
+                                : modelData.path || modelData.app ? "application-x-executable"
                                 : (root.past.indexOf(modelData.text) >= 0 ? "document-open-recent" : "system-run")
                             Layout.preferredWidth: 22
                             Layout.preferredHeight: 22

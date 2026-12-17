@@ -44,7 +44,7 @@ QQC2.ApplicationWindow {
 
     // Started detached, so it keeps running after this menu closes.
     P5Support.DataSource { id: run; engine: "executable"; onNewData: source => { disconnectSource(source); Qt.quit() } }
-    function open(cmd) { root.visible = false; bye.start(); run.connectSource("setsid -f " + cmd) }
+    function open(cmd) { root.visible = false; bye.start(); run.connectSource("setsid -f " + cmd + " >/dev/null 2>&1") }
     Timer { id: bye; interval: 2000; onTriggered: Qt.quit() }   // never lingers hidden
 
     property bool wasActive: false   // closes when you click elsewhere (after it had the focus once)
