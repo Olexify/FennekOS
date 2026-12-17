@@ -2265,3 +2265,6 @@ msgstr "Змінені або видалені файли залишаються
 
 msgid "The copy on the drive stays."
 msgstr "Копія на накопичувачі залишиться."
+
+msgid "%1 used the processor most"
+msgstr "%1 найбільше використовує процесор"

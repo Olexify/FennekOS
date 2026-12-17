@@ -2255,3 +2255,6 @@ msgstr "Geänderte oder gelöschte Dateien bleiben auf dem Laufwerk, wie sie war
 
 msgid "The copy on the drive stays."
 msgstr "Die Kopie auf dem Laufwerk bleibt erhalten."
+
+msgid "%1 used the processor most"
+msgstr "%1 hat den Prozessor am meisten genutzt"

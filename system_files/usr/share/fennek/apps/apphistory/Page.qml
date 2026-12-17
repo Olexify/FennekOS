@@ -8,6 +8,7 @@ import QtQuick.Controls as QQC2
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.kirigami as Kirigami
 import org.kde.ki18n
+import ".."
 
 Item {
     id: root
@@ -39,16 +40,24 @@ Item {
         return s < 60 ? tr.i18n("%1 s", s) : s < 3600 ? tr.i18n("%1 min", Math.round(s / 60)) : tr.i18n("%1 h", (s / 3600).toLocaleString(Qt.locale(), "f", 1))
     }
 
-    QQC2.Page {
+    QQC2.ScrollView {
         anchors.fill: parent
-
+        contentWidth: availableWidth
         ColumnLayout {
-            anchors.fill: parent
-            anchors.margins: Kirigami.Units.gridUnit * 1.5
-            spacing: Kirigami.Units.largeSpacing
+            width: parent.width
+            spacing: Kirigami.Units.smallSpacing * 1.5
 
-            RowLayout {
-                Kirigami.Heading { text: tr.i18n("App history"); level: 1; type: Kirigami.Heading.Type.Primary; Layout.fillWidth: true }
+            StatusCard {
+                iconName: "battery-profile-balanced"
+                title: root.rows.length ? tr.i18n("%1 used the processor most", root.nice(root.rows[0].app))
+                                        : tr.i18n("Nothing recorded yet. Check back in a few minutes.")
+                hint: tr.i18n("Processor time is what uses the battery most. Recorded once a minute on this computer only.")
+            }
+            RowLayout {   // the period
+                Layout.leftMargin: Kirigami.Units.gridUnit * 2
+                Layout.topMargin: Kirigami.Units.smallSpacing
+                Layout.bottomMargin: Kirigami.Units.smallSpacing
+                spacing: Kirigami.Units.smallSpacing
                 Repeater {
                     model: [1, 8, 24, 168]
                     QQC2.Button {
@@ -59,62 +68,30 @@ Item {
                     }
                 }
             }
-            QQC2.Label {
-                Layout.fillWidth: true
-                wrapMode: Text.Wrap
-                opacity: 0.7
-                text: tr.i18n("Processor time is what uses the battery most. Recorded once a minute on this computer only.")
-            }
-
-            ListView {
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                clip: true
-                spacing: 4
+            Repeater {
                 model: root.rows
-                delegate: Rectangle {
+                delegate: SettingCard {
+                    id: row
                     required property var modelData
-                    width: ListView.view.width
-                    height: Kirigami.Units.gridUnit * 2.6
-                    radius: 8
-                    color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.04)
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.leftMargin: Kirigami.Units.largeSpacing
-                        anchors.rightMargin: Kirigami.Units.largeSpacing
-                        spacing: Kirigami.Units.largeSpacing
-                        Kirigami.Icon {
-                            source: modelData.app
-                            fallback: "application-x-executable"
-                            Layout.preferredWidth: 24; Layout.preferredHeight: 24
-                        }
-                        QQC2.Label { text: root.nice(modelData.app); Layout.preferredWidth: Kirigami.Units.gridUnit * 10; elide: Text.ElideRight }
-                        Rectangle {   // share of processor time
-                            Layout.fillWidth: true
-                            height: 6; radius: 3
-                            color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.1)
-                            Rectangle {
-                                width: parent.width * modelData.cpu_ms / root.total
-                                height: parent.height; radius: 3
-                                color: Kirigami.Theme.linkColor
-                            }
-                        }
-                        QQC2.Label { text: root.duration(modelData.cpu_ms); Layout.preferredWidth: Kirigami.Units.gridUnit * 4; horizontalAlignment: Text.AlignRight }
-                        QQC2.Label {
-                            text: Qt.locale().formattedDataSize(modelData.mem, modelData.mem >= 1073741824 ? 1 : 0, Locale.DataSizeTraditionalFormat)
-                            opacity: 0.7
-                            Layout.preferredWidth: Kirigami.Units.gridUnit * 4.5
-                            horizontalAlignment: Text.AlignRight
+                    iconName: modelData.app
+                    iconFallback: modelData.app.split(".").pop().toLowerCase()   // org.mozilla.firefox -> firefox
+                    title: root.nice(modelData.app)
+                    hint: Qt.locale().formattedDataSize(modelData.mem, modelData.mem >= 1073741824 ? 1 : 0, Locale.DataSizeTraditionalFormat)
+                    Rectangle {   // share of processor time
+                        Layout.preferredWidth: Kirigami.Units.gridUnit * 8
+                        Layout.alignment: Qt.AlignVCenter
+                        height: 6; radius: 3
+                        color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.1)
+                        Rectangle {
+                            width: Math.max(height, parent.width * row.modelData.cpu_ms / root.total)
+                            height: parent.height; radius: 3
+                            color: Kirigami.Theme.linkColor
                         }
                     }
-                }
-                QQC2.Label {
-                    anchors.centerIn: parent
-                    visible: root.rows.length === 0
-                    opacity: 0.7
-                    text: tr.i18n("Nothing recorded yet. Check back in a few minutes.")
+                    QQC2.Label { text: root.duration(row.modelData.cpu_ms); Layout.preferredWidth: Kirigami.Units.gridUnit * 3.5; horizontalAlignment: Text.AlignRight }
                 }
             }
+            Item { implicitHeight: Kirigami.Units.gridUnit }
         }
     }
 }

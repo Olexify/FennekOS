@@ -8,6 +8,7 @@ import org.kde.kirigami as Kirigami
 QQC2.ItemDelegate {
     id: card
     property string iconName
+    property string iconFallback: "application-x-executable"   // when the theme has no icon by that name
     property string title
     property string hint
     property bool isSwitch: false
@@ -36,7 +37,7 @@ QQC2.ItemDelegate {
     }
     contentItem: RowLayout {
         spacing: Kirigami.Units.largeSpacing * 1.5
-        Kirigami.Icon { source: card.iconName; opacity: 0.85; Layout.preferredWidth: 22; Layout.preferredHeight: 22 }
+        Kirigami.Icon { source: card.iconName; fallback: card.iconFallback; opacity: 0.85; Layout.preferredWidth: 22; Layout.preferredHeight: 22 }
         ColumnLayout {
             Layout.fillWidth: true
             spacing: 0
