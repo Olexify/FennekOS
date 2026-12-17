@@ -31,4 +31,9 @@ jobs:
         env:
           SCRIPT: ${{ inputs.script }}
           IMAGE: ghcr.io/olexify/${{ inputs.image }}:${{ inputs.tag }}
-        run: sudo podman run --rm -e "SCRIPT=$SCRIPT" "$IMAGE" bash -c 'eval "$SCRIPT"' 2>&1 | grep -v 'Copying blob'
+        run: |
+          # a graphics device in memory, so a script can start the desktop (see screens.yml)
+          { sudo apt-get update -q || true; } >/dev/null && sudo apt-get install -y -q "linux-modules-extra-$(uname -r)" | tail -1 || true
+          sudo modprobe udmabuf || true
+          sudo chmod 666 /dev/udmabuf
+          sudo podman run --rm --cap-add SYS_NICE --device /dev/udmabuf -e "SCRIPT=$SCRIPT" "$IMAGE" bash -c 'eval "$SCRIPT"' 2>&1 | grep -v 'Copying blob'
