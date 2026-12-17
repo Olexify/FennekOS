@@ -305,21 +305,26 @@ QQC2.ApplicationWindow {
         property color lineColor: Kirigami.Theme.linkColor   // the accent made to be read on the window; highlightColor is too dark there
         onValuesChanged: requestPaint()
         onWidthChanged: requestPaint()
+        onHeightChanged: requestPaint()
+        onLineColorChanged: requestPaint()
         onPaint: {
             const c = getContext("2d"), w = width, h = height
             c.reset()
-            c.strokeStyle = Qt.rgba(lineColor.r, lineColor.g, lineColor.b, 0.25); c.lineWidth = 1
-            for (let i = 1; i < 4; i++) { c.beginPath(); c.moveTo(0, h * i / 4); c.lineTo(w, h * i / 4); c.stroke() }
+            c.strokeStyle = Qt.alpha(Kirigami.Theme.textColor, 0.08); c.lineWidth = 1
+            // the small ones need no lines
+            if (h > 80) for (let i = 1; i < 4; i++) { c.beginPath(); c.moveTo(0, h * i / 4); c.lineTo(w, h * i / 4); c.stroke() }
             if (values.length < 2) return
             const max = ceiling > 0 ? ceiling : Math.max(1024, ...values) * 1.2
             const x = i => w - (values.length - 1 - i) * w / 59, y = v => h - Math.min(1, v / max) * (h - 2) - 1
             c.beginPath(); c.moveTo(x(0), h)
             for (let i = 0; i < values.length; i++) c.lineTo(x(i), y(values[i]))
             c.lineTo(x(values.length - 1), h); c.closePath()
-            c.fillStyle = Qt.rgba(lineColor.r, lineColor.g, lineColor.b, 0.18); c.fill()
+            const fade = c.createLinearGradient(0, y(Math.max(...values)), 0, h)
+            fade.addColorStop(0, Qt.alpha(lineColor, 0.40)); fade.addColorStop(1, Qt.alpha(lineColor, 0.04))
+            c.fillStyle = fade; c.fill()
             c.beginPath()
             for (let i = 0; i < values.length; i++) i ? c.lineTo(x(i), y(values[i])) : c.moveTo(x(i), y(values[i]))
-            c.strokeStyle = lineColor; c.lineWidth = 1.6; c.stroke()
+            c.strokeStyle = lineColor; c.lineWidth = h > 80 ? 2 : 1.5; c.lineJoin = "round"; c.stroke()
         }
     }
 
@@ -465,9 +470,10 @@ QQC2.ApplicationWindow {
             spacing: 0
             // the four, each with its little graph
             ColumnLayout {
-                Layout.preferredWidth: Kirigami.Units.gridUnit * 13
+                Layout.fillWidth: false
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 14
                 Layout.fillHeight: true
-                Layout.margins: Kirigami.Units.smallSpacing
+                Layout.margins: Kirigami.Units.largeSpacing
                 spacing: Kirigami.Units.smallSpacing
                 Repeater {
                     model: [[tr.i18n("Processor"), root.cpuHist, 100, Math.round(root.cpuPct) + "%"],
@@ -478,18 +484,26 @@ QQC2.ApplicationWindow {
                         required property var modelData
                         required property int index
                         Layout.fillWidth: true
-                        highlighted: root.perfView === index
+                        readonly property bool picked: root.perfView === index
+                        leftInset: 0; rightInset: 0; topInset: 0; bottomInset: 0
+                        leftPadding: 10; rightPadding: 10; topPadding: 9; bottomPadding: 9
+                        Accessible.selected: picked
                         onClicked: root.perfView = index
+                        background: Rectangle {
+                            radius: 10
+                            color: parent.picked ? Qt.alpha(Kirigami.Theme.linkColor, 0.16) : Qt.alpha(Kirigami.Theme.textColor, parent.hovered ? 0.08 : 0)
+                            border.width: parent.picked || parent.visualFocus ? 1 : 0
+                            border.color: Qt.alpha(Kirigami.Theme.linkColor, parent.visualFocus ? 1 : 0.45)
+                        }
                         contentItem: RowLayout {
                             spacing: Kirigami.Units.largeSpacing
                             Rectangle {
                                 Layout.preferredWidth: Kirigami.Units.gridUnit * 4
                                 Layout.preferredHeight: Kirigami.Units.gridUnit * 2.4
-                                color: "transparent"
-                                // on the picked one (violet behind it) the graph is drawn in the text colour
-                                readonly property color tone: root.perfView === index ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.linkColor
-                                border.color: Qt.rgba(tone.r, tone.g, tone.b, 0.5)
-                                Graph { anchors.fill: parent; anchors.margins: 1; values: modelData[1]; ceiling: modelData[2]; lineColor: parent.tone }
+                                radius: 6
+                                color: Qt.alpha(Kirigami.Theme.textColor, 0.05)
+                                border.color: Qt.alpha(Kirigami.Theme.textColor, 0.12)
+                                Graph { anchors.fill: parent; anchors.margins: 2; values: modelData[1]; ceiling: modelData[2] }
                             }
                             ColumnLayout {
                                 spacing: 0
@@ -510,12 +524,12 @@ QQC2.ApplicationWindow {
                     QQC2.ToolTip.text: tr.i18n("KDE's System Monitor: per-core graphs, sensors, history")
                 }
             }
-            Kirigami.Separator { Layout.fillHeight: true }
             // the one picked, big, with its numbers
             ColumnLayout {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 Layout.margins: Kirigami.Units.largeSpacing * 2
+                Layout.leftMargin: Kirigami.Units.largeSpacing
                 spacing: Kirigami.Units.largeSpacing
                 RowLayout {
                     Kirigami.Heading { level: 1; type: Kirigami.Heading.Type.Primary; text: [tr.i18n("Processor"), tr.i18n("Memory"), tr.i18n("Disk"), tr.i18n("Network")][root.perfView] }
@@ -537,19 +551,19 @@ QQC2.ApplicationWindow {
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    color: "transparent"
-                    border.color: Qt.rgba(Kirigami.Theme.linkColor.r, Kirigami.Theme.linkColor.g, Kirigami.Theme.linkColor.b, 0.5)
+                    radius: 12
+                    color: Qt.alpha(Kirigami.Theme.textColor, 0.04)
+                    border.color: Qt.alpha(Kirigami.Theme.textColor, 0.12)
                     Graph {
                         anchors.fill: parent
-                        anchors.margins: 1
+                        anchors.margins: 4
                         values: [root.cpuHist, root.memHist, root.diskHist, root.netHist][root.perfView]
                         ceiling: root.perfView < 2 ? 100 : 0
                     }
                 }
-                GridLayout {
-                    columns: 4
-                    columnSpacing: Kirigami.Units.gridUnit * 2
-                    rowSpacing: Kirigami.Units.smallSpacing
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: Kirigami.Units.largeSpacing
                     Repeater {
                         model: root.perfView === 0 ? [[tr.i18n("Utilisation"), Math.round(root.cpuPct) + "%"], [tr.i18n("Cores"), root.perfNow.cores],
                                                       [tr.i18n("Processes"), root.perfNow.procs], [tr.i18n("Threads"), root.perfNow.threads],
@@ -560,11 +574,19 @@ QQC2.ApplicationWindow {
                                                       [tr.i18n("Swap in use"), tr.i18n("%1 of %2", root.size(root.perfNow.swap_used), root.size(root.perfNow.swap_total))]]
                              : root.perfView === 2 ? [[tr.i18n("Read"), root.rate(root.diskRead)], [tr.i18n("Write"), root.rate(root.diskWrite)]]
                              : [[tr.i18n("Receive"), root.rate(root.netIn)], [tr.i18n("Send"), root.rate(root.netOut)]]
-                        ColumnLayout {
+                        Rectangle {
                             required property var modelData
-                            spacing: 0
-                            QQC2.Label { text: modelData[0]; opacity: 0.6; font: Kirigami.Theme.smallFont }
-                            QQC2.Label { text: String(modelData[1]); font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.3 }
+                            width: Math.max(Kirigami.Units.gridUnit * 5, fact.implicitWidth + 24)
+                            height: fact.implicitHeight + 16
+                            radius: 10
+                            color: Qt.alpha(Kirigami.Theme.textColor, 0.05)
+                            ColumnLayout {
+                                id: fact
+                                anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
+                                spacing: 0
+                                QQC2.Label { text: modelData[0]; opacity: 0.6; font: Kirigami.Theme.smallFont }
+                                QQC2.Label { text: String(modelData[1]); font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.2; font.weight: Font.DemiBold }
+                            }
                         }
                     }
                 }
