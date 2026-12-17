@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="110" viewBox="0 0 60 110">
+<!-- made by branding/make-controls-svg.py -->
+<defs><style type="text/css" id="current-color-scheme">.ColorScheme-Text{color:#fcfcfc}.ColorScheme-ButtonFocus{color:#8a63d2}.ColorScheme-HighlightedText{color:#ffffff}</style>
+<linearGradient id="pearl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e4e4ea"/></linearGradient></defs>
+<path id="bar-inactive-topleft" transform="translate(0,0)" d="M3,3V0A3,3 0 0 0 0,3Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.2"/>
+<path id="bar-inactive-topright" transform="translate(0,0)" d="M7,3H10A3,3 0 0 0 7,0Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.2"/>
+<path id="bar-inactive-bottomright" transform="translate(0,0)" d="M7,7V10A3,3 0 0 0 10,7Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.2"/>
+<path id="bar-inactive-bottomleft" transform="translate(0,0)" d="M3,7H0A3,3 0 0 0 3,10Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.2"/>
+<path id="bar-inactive-top" transform="translate(0,0)" d="M3,0h4v3h-4Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.2"/>
+<path id="bar-inactive-bottom" transform="translate(0,0)" d="M3,7h4v3h-4Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.2"/>
+<path id="bar-inactive-left" transform="translate(0,0)" d="M0,3h3v4h-3Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.2"/>
+<path id="bar-inactive-right" transform="translate(0,0)" d="M7,3h3v4h-3Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.2"/>
+<path id="bar-inactive-center" transform="translate(0,0)" d="M3,3h4v4h-4Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.2"/>
+<path id="bar-active-topleft" transform="translate(20,0)" d="M3,3V0A3,3 0 0 0 0,3Z" class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1"/>
+<path id="bar-active-topright" transform="translate(20,0)" d="M7,3H10A3,3 0 0 0 7,0Z" class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1"/>
+<path id="bar-active-bottomright" transform="translate(20,0)" d="M7,7V10A3,3 0 0 0 10,7Z" class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1"/>
+<path id="bar-active-bottomleft" transform="translate(20,0)" d="M3,7H0A3,3 0 0 0 3,10Z" class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1"/>
+<path id="bar-active-top" transform="translate(20,0)" d="M3,0h4v3h-4Z" class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1"/>
+<path id="bar-active-bottom" transform="translate(20,0)" d="M3,7h4v3h-4Z" class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1"/>
+<path id="bar-active-left" transform="translate(20,0)" d="M0,3h3v4h-3Z" class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1"/>
+<path id="bar-active-right" transform="translate(20,0)" d="M7,3h3v4h-3Z" class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1"/>
+<path id="bar-active-center" transform="translate(20,0)" d="M3,3h4v4h-4Z" class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1"/>
+<rect id="hint-tile-center" x="0" y="80" width="4" height="4" fill="#000" fill-opacity="0"/>
+<rect id="hint-bar-size" x="0" y="80" width="6" height="6" fill="#000" fill-opacity="0"/>
+</svg>

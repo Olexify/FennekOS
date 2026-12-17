@@ -267,7 +267,8 @@ EOF
 lt=$dt/fennek-light
 base=$dt/breeze-light; [ -d "$base" ] || base=$dt/default
 cp -an "$base/." "$lt/"
-mkdir -p "$lt/widgets" && cp "$dt/fennek-dark/widgets/tasks.svg" "$lt/widgets/tasks.svg"
+# Both also carry the panels' sliders, switches, round selectors and progress bars (branding/make-controls-svg.py).
+mkdir -p "$lt/widgets" && cp "$dt/fennek-dark/widgets/"*.svg "$lt/widgets/"
 python3 - "$lt" <<'EOF'
 import json, pathlib, sys
 d = pathlib.Path(sys.argv[1]); m = d / "metadata.json"

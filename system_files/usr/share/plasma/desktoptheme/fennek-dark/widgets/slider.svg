@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="110" viewBox="0 0 240 110">
+<!-- made by branding/make-controls-svg.py -->
+<defs><style type="text/css" id="current-color-scheme">.ColorScheme-Text{color:#fcfcfc}.ColorScheme-ButtonFocus{color:#8a63d2}.ColorScheme-HighlightedText{color:#ffffff}</style>
+<linearGradient id="pearl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e4e4ea"/></linearGradient></defs>
+<path id="groove-topleft" transform="translate(0,0)" d="M3,3V0A3,3 0 0 0 0,3Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.2"/>
+<path id="groove-topright" transform="translate(0,0)" d="M7,3H10A3,3 0 0 0 7,0Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.2"/>
+<path id="groove-bottomright" transform="translate(0,0)" d="M7,7V10A3,3 0 0 0 10,7Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.2"/>
+<path id="groove-bottomleft" transform="translate(0,0)" d="M3,7H0A3,3 0 0 0 3,10Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.2"/>
+<path id="groove-top" transform="translate(0,0)" d="M3,0h4v3h-4Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.2"/>
+<path id="groove-bottom" transform="translate(0,0)" d="M3,7h4v3h-4Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.2"/>
+<path id="groove-left" transform="translate(0,0)" d="M0,3h3v4h-3Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.2"/>
+<path id="groove-right" transform="translate(0,0)" d="M7,3h3v4h-3Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.2"/>
+<path id="groove-center" transform="translate(0,0)" d="M3,3h4v4h-4Z" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.2"/>
+<path id="groove-highlight-topleft" transform="translate(20,0)" d="M3,3V0A3,3 0 0 0 0,3Z" class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1"/>
+<path id="groove-highlight-topright" transform="translate(20,0)" d="M7,3H10A3,3 0 0 0 7,0Z" class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1"/>
+<path id="groove-highlight-bottomright" transform="translate(20,0)" d="M7,7V10A3,3 0 0 0 10,7Z" class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1"/>
+<path id="groove-highlight-bottomleft" transform="translate(20,0)" d="M3,7H0A3,3 0 0 0 3,10Z" class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1"/>
+<path id="groove-highlight-top" transform="translate(20,0)" d="M3,0h4v3h-4Z" class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1"/>
+<path id="groove-highlight-bottom" transform="translate(20,0)" d="M3,7h4v3h-4Z" class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1"/>
+<path id="groove-highlight-left" transform="translate(20,0)" d="M0,3h3v4h-3Z" class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1"/>
+<path id="groove-highlight-right" transform="translate(20,0)" d="M7,3h3v4h-3Z" class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1"/>
+<path id="groove-highlight-center" transform="translate(20,0)" d="M3,3h4v4h-4Z" class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1"/>
+<rect id="hint-tile-center" x="0" y="80" width="4" height="4" fill="#000" fill-opacity="0"/>
+<rect id="hint-handle-size" x="0" y="80" width="18" height="18" fill="#000" fill-opacity="0"/>
+<g id="horizontal-slider-handle" transform="translate(0,40)"><rect width="24" height="24" fill="#000" fill-opacity="0"/><circle cx="12.0" cy="12.0" r="8" fill="url(#pearl)"/><circle cx="12.0" cy="12.0" r="3.6" class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1"/></g>
+<g id="horizontal-slider-shadow" transform="translate(30,40)"><rect width="24" height="24" fill="#000" fill-opacity="0"/><circle cx="12.0" cy="12.8" r="9" fill="#000" fill-opacity="0.2"/><circle cx="12.0" cy="12.8" r="8.4" fill="#000" fill-opacity="0.2"/></g>
+<g id="horizontal-slider-hover" transform="translate(60,40)"><rect width="24" height="24" fill="#000" fill-opacity="0"/><circle cx="12.0" cy="12.0" r="9.5" class="ColorScheme-ButtonFocus" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="3"/></g>
+<g id="horizontal-slider-focus" transform="translate(90,40)"><rect width="24" height="24" fill="#000" fill-opacity="0"/><circle cx="12.0" cy="12.0" r="10" class="ColorScheme-ButtonFocus" fill="none" stroke="currentColor" stroke-opacity="1" stroke-width="2"/></g>
+<g id="vertical-slider-handle" transform="translate(120,40)"><rect width="24" height="24" fill="#000" fill-opacity="0"/><circle cx="12.0" cy="12.0" r="8" fill="url(#pearl)"/><circle cx="12.0" cy="12.0" r="3.6" class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1"/></g>
+<g id="vertical-slider-shadow" transform="translate(150,40)"><rect width="24" height="24" fill="#000" fill-opacity="0"/><circle cx="12.0" cy="12.8" r="9" fill="#000" fill-opacity="0.2"/><circle cx="12.0" cy="12.8" r="8.4" fill="#000" fill-opacity="0.2"/></g>
+<g id="vertical-slider-hover" transform="translate(180,40)"><rect width="24" height="24" fill="#000" fill-opacity="0"/><circle cx="12.0" cy="12.0" r="9.5" class="ColorScheme-ButtonFocus" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="3"/></g>
+<g id="vertical-slider-focus" transform="translate(210,40)"><rect width="24" height="24" fill="#000" fill-opacity="0"/><circle cx="12.0" cy="12.0" r="10" class="ColorScheme-ButtonFocus" fill="none" stroke="currentColor" stroke-opacity="1" stroke-width="2"/></g>
+</svg>

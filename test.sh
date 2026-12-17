@@ -678,6 +678,14 @@ echo "user services:  $(systemctl --global list-unit-files --type=service --stat
 echo "start menu apps: $(grep -L -E '^(NoDisplay|Hidden)=true' /usr/share/applications/*.desktop | xargs -n1 basename | tr '\n' ' ')"
 echo "firefox: $(rpm -q firefox 2>/dev/null || echo 'not installed (rpm)')"
 python3 -c 'import sys; sys.exit(not all("fennek/notification".encode("utf-16-le") in open(f, "rb").read() for f in sys.argv[1:]))' /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.notifications.so /usr/lib64/qt6/qml/org/kde/plasma/workspace/osd/libplasmashell_osd.so && grep -q 'id="shadow-hint-bottom-margin"' /usr/share/plasma/desktoptheme/default/fennek/notification.svg || fail "notification, volume and brightness pop-ups: Fennek's card and its frame"
+python3 - <<'EOF' || fail "taskbar panels: Fennek's sliders and switches have every part KDE's have, in both looks"
+import gzip, re, sys
+d = "/usr/share/plasma/desktoptheme/"
+parts = lambda t: set(re.findall(r'\bid="((?:hint|groove|bar|active|inactive|handle|horizontal|vertical|normal|checked|symbol|hover|focus)[a-z-]*)"', t))
+bad = [(look, f, sorted(gone)) for f in ("slider", "switch", "radiobutton", "bar_meter_horizontal") for look in ("fennek-dark", "fennek-light")
+       if (gone := parts(gzip.open(f"{d}default/widgets/{f}.svgz", "rt").read()) - parts(open(f"{d}{look}/widgets/{f}.svg").read()))]
+sys.exit(f"missing: {bad}" if bad else 0)
+EOF
 XDG_RUNTIME_DIR=$(mktemp -d) QT_QPA_PLATFORM=offscreen QT_FORCE_STDERR_LOGGING=1 timeout 12 dbus-run-session plasmawindowed org.kde.plasma.notifications 2>&1 | grep "error when loading applet" && fail "notification pop-ups load"
 /usr/libexec/fennek-wallpaper-get --selftest >/dev/null && grep -q -- '--rotate' /usr/share/fennek/apps/personalize/Page.qml && rpm -ql plasma-workspace | grep -q org.kde.slideshow || fail "Personalize: a new wallpaper by itself"
 echo "notification popup files: $(ls /usr/share/plasma/plasmoids/org.kde.plasma.notifications/contents/ui 2>&1 | tr '\n' ' ' | cut -c1-400)"

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="110" viewBox="0 0 180 110">
+<!-- made by branding/make-controls-svg.py -->
+<defs><style type="text/css" id="current-color-scheme">.ColorScheme-Text{color:#fcfcfc}.ColorScheme-ButtonFocus{color:#8a63d2}.ColorScheme-HighlightedText{color:#ffffff}</style>
+<linearGradient id="pearl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e4e4ea"/></linearGradient></defs>
+<rect id="hint-size" x="0" y="80" width="18" height="18" fill="#000" fill-opacity="0"/>
+<g id="normal" transform="translate(0,40)"><rect width="24" height="24" fill="#000" fill-opacity="0"/><circle cx="12.0" cy="12.0" r="7.5" class="ColorScheme-Text" fill="currentColor" fill-opacity="0.06"/><circle cx="12.0" cy="12.0" r="7.5" class="ColorScheme-Text" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.4"/></g>
+<g id="shadow" transform="translate(30,40)"><rect width="24" height="24" fill="#000" fill-opacity="0"/></g>
+<g id="checked" transform="translate(60,40)"><rect width="24" height="24" fill="#000" fill-opacity="0"/><circle cx="12.0" cy="12.0" r="8.2" class="ColorScheme-ButtonFocus" fill="currentColor" fill-opacity="1"/></g>
+<g id="symbol" transform="translate(90,40)"><rect width="24" height="24" fill="#000" fill-opacity="0"/><circle cx="12.0" cy="12.0" r="3.2" class="ColorScheme-HighlightedText" fill="currentColor" fill-opacity="1"/></g>
+<g id="hover" transform="translate(120,40)"><rect width="24" height="24" fill="#000" fill-opacity="0"/><circle cx="12.0" cy="12.0" r="8.4" class="ColorScheme-ButtonFocus" fill="none" stroke="currentColor" stroke-opacity="1" stroke-width="1.6"/></g>
+<g id="focus" transform="translate(150,40)"><rect width="24" height="24" fill="#000" fill-opacity="0"/><circle cx="12.0" cy="12.0" r="10" class="ColorScheme-ButtonFocus" fill="none" stroke="currentColor" stroke-opacity="1" stroke-width="1.6"/></g>
+</svg>
