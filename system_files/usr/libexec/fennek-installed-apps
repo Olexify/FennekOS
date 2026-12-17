@@ -183,10 +183,11 @@ def classic_programs():
         box = box_of(digest)
         if box and path.startswith("/"):
             entries = sorted((DATA / "applications").glob(f"fennek-exe-{digest[:16]}-*.desktop")) if (DATA / "applications").is_dir() else []
-            title = re.search(r"^Name=(.*)$", entries[0].read_text(encoding="utf-8", errors="replace"), re.M) if entries else None
+            entry = entries[0].read_text(encoding="utf-8", errors="replace") if entries else ""
+            title, icon = (re.search(rf"^{key}=(.*)$", entry, re.M) for key in ("Name", "Icon"))
             names_inside = sorted({n for n, _ in prefix_programs(box / "home/prefix").values()})
             out.append({"id": digest, "name": title.group(1) if title else ", ".join(names_inside)[:80] or Path(path).name, "kind": "classic", "size": folder_size(box),
-                        "icon": "application-x-ms-dos-executable"})
+                        "icon": icon.group(1) if icon else "application-x-ms-dos-executable"})
     return out
 
 

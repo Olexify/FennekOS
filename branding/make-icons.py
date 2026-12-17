@@ -86,6 +86,10 @@ glyphs = {
     "battery": ("#ff9a7a", "#dc3f4a", '<rect x="16" y="24" width="28" height="16" rx="4.5"/><path d="M48 30v4"/><rect x="20" y="28" width="5" height="8" rx="1.5" fill="#fff" stroke="none"/>'),
     # A program without an icon of its own: a plain window
     "program": ("#a9b4c6", "#66738a", '<rect x="16.5" y="19" width="31" height="26" rx="4.5"/><path d="M16.5 27h31" stroke-width="2.4"/>' + dot(21.8, 23.1, 1.3) + dot(26, 23.1, 1.3)),
+    # Classic programs: .exe a window ready to start, .msi a box to unpack, .bat a page of commands
+    "exe": ("#6f9dff", "#3a53d6", '<rect x="15.5" y="18" width="33" height="28" rx="5"/><path d="M15.5 26h33" stroke-width="2.4"/>' + dot(20.9, 22.1, 1.3) + dot(25.1, 22.1, 1.3) + '<path d="M29.2 31.2v9.6l8-4.8z" fill="#fff" stroke-width="1.8"/>'),
+    "msi": ("#55d0c4", "#168a92", '<path d="M18.5 31v11.5a3.5 3.5 0 0 0 3.5 3.5h20a3.5 3.5 0 0 0 3.5-3.5V31z"/><path d="M18.5 31l-3-5.5M45.5 31l3-5.5"/><path d="M32 16.5v20M26.6 31.4l5.4 5.4 5.4-5.4"/>'),
+    "bat": ("#8a94a8", "#465066", '<path d="M24 16h11.5l8 8v21a3 3 0 0 1-3 3H24a3 3 0 0 1-3-3V19a3 3 0 0 1 3-3z"/><path d="M35.5 16v8h8"/><path d="M26 31l4 4-4 4M33 40h5.5" stroke-width="2.5"/>'),
     "scanner": ("#90a4ae", "#546e7a", '<rect x="17" y="30" width="30" height="12" rx="3"/><path d="M20 30l4-8h20"/><path d="M23 36h12" stroke-width="3"/>'),
 }
 names = {
@@ -126,6 +130,8 @@ names = {
     "apphistory": ["apps/fennek-apphistory"],
     "scanner": ["apps/org.kde.skanpage", "apps/skanpage"],
     "program": ["apps/application-x-executable"],
+    "exe": ["apps/" + n for n in ("application-x-ms-dos-executable", "application-vnd.microsoft.portable-executable", "application-x-msdownload")],
+    "msi": ["apps/application-x-msi"], "bat": ["apps/application-x-bat"],
 }
 for k, ns in names.items():
     s = app(*glyphs[k])
