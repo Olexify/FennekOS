@@ -363,4 +363,10 @@ patch("../statusbar/dolphinstatusbar.cpp",
     }""")
 # First window: room for four columns of big tiles beside the Information panel. Still fits a 1280x720 screen with the taskbar.
 patch("../dolphinmainwindow.cpp", "expandedTo(QSize(760, 550))", "expandedTo(QSize(1060, 640)) /* Fennek OS */")
+# The menu's line icons, not the coloured tiles of the terminal and the disk usage app.
+patch("../dolphinmainwindow.cpp", 'terminalService ? terminalService->icon() : QLatin1String("utilities-terminal")', 'QStringLiteral("fennek-terminal")')
+patch("../dolphinmainwindow.cpp", 'QStringLiteral("filelight")', 'QLatin1String("fennek-diskusage")')
+patch("../views/dolphinviewactionhandler.cpp", "    auto trashAction = KStandardAction::moveToTrash(this, &DolphinViewActionHandler::slotTrashActivated, m_actionCollection);\n",
+      "    auto trashAction = KStandardAction::moveToTrash(this, &DolphinViewActionHandler::slotTrashActivated, m_actionCollection);\n"
+      "    trashAction->setIcon(QIcon::fromTheme(QStringLiteral(\"edit-delete\")));\n")
 print("dolphin: Fennek changes applied")

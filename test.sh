@@ -360,7 +360,8 @@ n=/usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.bluetooth.so
 grep -q PanelTile /usr/share/plasma/plasmoids/org.kde.kdeconnect/contents/ui/DeviceDelegate.qml || fail "Phone panel: the tiles"
 n=/usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.printmanager.so
 { rpm -Vf "$n" || true; } | grep -q "^..5.* $n$" || fail "Printers panel: the cards"
-for i in audio-headphones-battery audio-headset-symbolic input-mouse-symbolic network-connect-symbolic edit-paste edit-undo document-save view-list-details; do [ -s "/usr/share/icons/Fennek/scalable/actions/$i.svg" ] || fail "icon $i"; done
+for i in audio-headphones-battery audio-headset-symbolic input-mouse-symbolic network-connect-symbolic edit-paste edit-undo document-save view-list-details pin document-revert fennek-diskusage; do [ -s "/usr/share/icons/Fennek/scalable/actions/$i.svg" ] || fail "icon $i"; done
+! grep -lE '^Icon=.*filelight' /usr/share/kio/servicemenus/*.desktop && grep -aq fennek-diskusage /usr/bin/dolphin || fail "Files' menu: line icons"
 for i in application-pdf:pdf image-png:image application-vnd.oasis.opendocument.text:document application-vnd.openxmlformats-officedocument.wordprocessingml.document:document application-zip:archive text-plain:text; do
     for t in Fennek Fennek-Dark; do f="/usr/share/icons/$t/scalable/mimetypes/${i%:*}.svg"; [ -s "$f" ] && [ "$(readlink "$f")" = "fennek-file-${i#*:}.svg" ] || fail "file icon $i in $t"; done
 done

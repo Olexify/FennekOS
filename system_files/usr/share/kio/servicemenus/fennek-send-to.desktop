@@ -12,19 +12,19 @@ X-KDE-Priority=TopLevel
 Name=Desktop
 Name[uk]=Стільниця
 Name[de]=Desktop
-Icon=user-desktop
+Icon=fennek-display
 Exec=/usr/libexec/fennek-send-to desktop %F
 
 [Desktop Action documents]
 Name=Documents
 Name[uk]=Документи
 Name[de]=Dokumente
-Icon=folder-documents
+Icon=document-properties
 Exec=/usr/libexec/fennek-send-to documents %F
 
 [Desktop Action usb]
 Name=USB drive
 Name[uk]=USB-накопичувач
 Name[de]=USB-Laufwerk
-Icon=drive-removable-media-usb
+Icon=device-notifier
 Exec=/usr/libexec/fennek-send-to usb %F

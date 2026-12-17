@@ -12,19 +12,19 @@ X-KDE-Priority=TopLevel
 Name=Start
 Name[uk]=Пуск
 Name[de]=Startmenü
-Icon=fennek
+Icon=pin
 Exec=/usr/libexec/fennek-pin-start %F
 
 [Desktop Action quickaccess]
 Name=Quick access
 Name[uk]=Швидкий доступ
 Name[de]=Schnellzugriff
-Icon=pin
+Icon=bookmarks
 Exec=/usr/libexec/fennek-pin-quick-access %U
 
 [Desktop Action desktop]
 Name=Desktop (create shortcut)
 Name[uk]=Стільниця (створити ярлик)
 Name[de]=Desktop (Verknüpfung erstellen)
-Icon=user-desktop
+Icon=fennek-display
 Exec=/usr/libexec/fennek-shortcut-desktop %F

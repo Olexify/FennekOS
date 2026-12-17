@@ -10,12 +10,12 @@ X-KDE-Submenu[de]=Firewall
 Name=Block internet access
 Name[uk]=Заблокувати доступ до інтернету
 Name[de]=Internetzugriff blockieren
-Icon=network-disconnect
+Icon=network-disconnect-symbolic
 Exec=fennek-firewall block %f
 
 [Desktop Action allow]
 Name=Allow internet access
 Name[uk]=Дозволити доступ до інтернету
 Name[de]=Internetzugriff erlauben
-Icon=network-connect
+Icon=network-connect-symbolic
 Exec=fennek-firewall allow %f

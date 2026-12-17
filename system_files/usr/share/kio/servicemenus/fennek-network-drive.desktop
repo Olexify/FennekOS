@@ -9,5 +9,5 @@ X-KDE-Priority=TopLevel
 Name=Disconnect
 Name[uk]=Від'єднати
 Name[de]=Trennen
-Icon=network-disconnect
+Icon=network-disconnect-symbolic
 Exec=/usr/libexec/fennek-network-drive --remove %f

@@ -1013,6 +1013,7 @@ from_source() (
 # Files (Dolphin), src/dolphin-fennek/patch.py: no separator lines between groups, a click on a group's name folds
 # it, Home as the start page, details only on purpose (the view library, from dolphin-libs), and the name Files in
 # window titles (the program).
+sed -i 's/^Icon=.*filelight.*/Icon=fennek-diskusage/' $(grep -lE '^Icon=.*filelight' /usr/share/kio/servicemenus/*.desktop)   # Files' menu: a line icon like its neighbours
 from_source dolphin "$files/../src/dolphin-fennek/patch.py" "$(ls /usr/lib64/libdolphinprivate.so.*.* 2>/dev/null | head -1):dolphinprivate" /usr/bin/dolphin:dolphin
 # Archives (Ark), src/ark-fennek/patch.py: zip first, a password zip can use ZipCrypto (every computer opens it), and old
 # Cyrillic zips (CP866 names) show their real names on a Ukrainian, Russian or Belarusian desktop.
