@@ -217,9 +217,8 @@ printf '\n[kdeglobals][KDE]\nwidgetStyle=Fennek\n' >> "$lnf/contents/defaults"
 kwriteconfig6 --file /etc/xdg/kdeglobals --group General --key fixed "Cascadia Mono,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
 # Sizes like the classic file manager: KB, MB, GB (powers of 1024) instead of KiB, MiB.
 kwriteconfig6 --file /etc/xdg/kdeglobals --group Locale --key BinaryUnitDialect 1
-# Fennek accent colour (highlights, selection, Start tiles): deep violet, from the wallpaper and the logo.
-kwriteconfig6 --file /etc/xdg/kdeglobals --group General --key AccentColor 109,69,184
-printf '\n[kdeglobals][General]\nAccentColor=109,69,184\n' >> "$lnf/contents/defaults"
+# No AccentColor here: the violet is in the colour schemes themselves (below). An accent on top of them made KDE blend the
+# selection colour with the background at every change of look, and painted Amber, Sakura... violet.
 printf '\n[kdeglobals][Icons]\nTheme=Fennek\n' >> "$lnf/contents/defaults"
 printf '\n[kcminputrc][Mouse]\ncursorTheme=Fennek-Cursors\n' >> "$lnf/contents/defaults"
 # Panels: the light look is fully light (Fennek Light panel theme), the dark look fully dark (Fennek Dark).
@@ -307,6 +306,9 @@ for src, dst, name, swap in (
         s = s.replace(a, b)
     s = re.sub(r"^Name\[[^\]]+\]=.*\n", "", s, flags=re.M)
     s = re.sub(r"^Name=.*$", f"Name={name}", s, count=1, flags=re.M)
+    if dst == "FennekDark":   # a touch deeper under white text: contrast 4.5
+        s, n = re.subn(r"(\[Colors:Selection\][^\[]*?BackgroundNormal=)138,99,210", r"\g<1>134,95,206", s)
+        assert n == 1, "Breeze Dark's selection colours moved: revisit"
     (cs / f"{dst}.colors").write_text(s)
 EOF
 # New users: the light scheme's colours as the system default (apps read kdeglobals), and in the Fennek theme.
@@ -389,6 +391,9 @@ for key, name, wall, accent, light, deep, bg, muse in THEMES:
     s = re.sub(r"^((?:BackgroundNormal|BackgroundAlternate|activeBackground|inactiveBackground)=)(\d+,\d+,\d+)",
                lambda m: tint(m, bg), s, flags=re.M)
     s = re.sub(r"^Name\[[^\]]+\]=.*\n", "", s, flags=re.M)
+    # Dark text on these bright selections (white on amber was unreadable).
+    s, n = re.subn(r"\[Colors:Selection\][^\[]*", lambda m: re.sub(r"^(Foreground(?:Normal|Active|Inactive))=.*$", r"\1=24,20,28", m[0], flags=re.M), s)
+    assert n == 1, "Breeze Dark's selection colours moved: revisit the app themes"
     scheme = "Fennek" + re.sub(r"\W", "", name)
     s = re.sub(r"^Name=.*$", f"Name=Fennek OS · {name}", s, count=1, flags=re.M)
     (cs / f"{scheme}.colors").write_text(s)

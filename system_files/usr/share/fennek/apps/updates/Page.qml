@@ -239,7 +239,7 @@ Item {
                                         QQC2.Label {
                                             anchors.centerIn: parent
                                             text: index < root.step ? "✓" : index + 1
-                                            color: "white"
+                                            color: index === root.step ? Kirigami.Theme.highlightedTextColor : "white"
                                             font: Kirigami.Theme.smallFont
                                         }
                                     }

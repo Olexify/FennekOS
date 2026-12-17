@@ -15,6 +15,19 @@ if [ "$(cat "$colors_seen" 2>/dev/null)" != 2026-10-17 ]; then
     esac
     mkdir -p "${colors_seen%/*}" && echo 2026-10-17 >"$colors_seen"
 fi
+# Exact colours, once: an accent setting used to blend every look's selection colour when it was switched to. The scheme is
+# written again as it is (no screen yet at this point, hence offscreen). An accent someone chose stays.
+exact_seen=${XDG_STATE_HOME:-$HOME/.local/state}/fennek/colors-exact-version
+if [ "$(cat "$exact_seen" 2>/dev/null)" != 2026-12-17 ]; then
+    own=${XDG_CONFIG_HOME:-$HOME/.config}/kdeglobals
+    s=$(kreadconfig6 --file kdeglobals --group General --key ColorScheme)
+    if [[ $s = Fennek* ]] && grep -qs '^\[Colors:Selection\]' "$own" && ! grep -q '^AccentColor=' "$own"; then
+        kwriteconfig6 --file kdeglobals --group General --key ColorScheme none   # it refuses the scheme already in use
+        QT_QPA_PLATFORM=offscreen timeout 20 plasma-apply-colorscheme "$s" >/dev/null 2>&1
+        kwriteconfig6 --file kdeglobals --group General --key ColorScheme "$s"
+    fi
+    mkdir -p "${exact_seen%/*}" && echo 2026-12-17 >"$exact_seen"
+fi
 
 # Look, once: back to a Fennek theme if a stock one took over (e.g. the Dark mode switch used to pick Breeze Dark,
 # which replaced Fennek's frames, icons and panels). The layout stays as it is. The light/dark switch then

@@ -164,6 +164,14 @@ cs=$(mktemp -d) && mkdir -p "$cs/bin" && printf '#!/bin/sh\necho "$1" >"%s/appli
   && chmod +x "$cs/bin/plasma-apply-colorscheme" && printf '[General]\nColorScheme=BreezeDark\n' >"$cs/kdeglobals" \
   && PATH="$cs/bin:$PATH" XDG_CONFIG_HOME="$cs" XDG_STATE_HOME="$cs" /usr/libexec/fennek-shortcuts-update \
   && [ "$(cat "$cs/applied")" = FennekDark ] || fail "existing users move to the Fennek colour scheme"
+# Each look shows its own selection colour as drawn, and an account whose colours were blended gets them back.
+ex=$(mktemp -d) && printf '[General]\nColorScheme=FennekDark\n[Colors:Selection]\nBackgroundNormal=84,57,138\n' >"$ex/kdeglobals"
+XDG_CONFIG_HOME="$ex" XDG_STATE_HOME="$ex" XDG_DATA_HOME="$ex" dbus-run-session /usr/libexec/fennek-shortcuts-update >/dev/null 2>&1
+sel() { kreadconfig6 --file "$ex/kdeglobals" --group Colors:Selection --key "$1"; }
+[ "$(sel BackgroundNormal)" = 134,95,206 ] || fail "blended selection colour repaired (now $(sel BackgroundNormal))"
+XDG_CONFIG_HOME="$ex" QT_QPA_PLATFORM=offscreen timeout 20 dbus-run-session plasma-apply-colorscheme FennekAmber >/dev/null 2>&1
+[ "$(sel BackgroundNormal) $(sel ForegroundNormal)" = "224,168,74 24,20,28" ] || fail "Amber shows amber ($(sel BackgroundNormal) $(sel ForegroundNormal))"
+rm -rf "$ex"
 # A stock theme that took over (Breeze Dark via the Dark mode switch) is replaced by Fennek Dark, once.
 lf=$(mktemp -d) && mkdir -p "$lf/bin" && cp "$cs/bin/plasma-apply-colorscheme" "$lf/bin/" \
   && printf '#!/bin/sh\necho "$2" >"%s/lnf"\n' "$lf" >"$lf/bin/plasma-apply-lookandfeel" && chmod +x "$lf/bin/plasma-apply-lookandfeel" \
@@ -220,7 +228,7 @@ grep -q "^startPage=applications.page" /etc/xdg/systemmonitorrc || fail "Task Ma
 grep -q "Ctrl+Shift+V; Ctrl+V" /usr/share/kxmlgui5/konsole/sessionui.rc && grep -q "hidden=\"true\" name=\"sessionToolbar\"" /usr/share/kxmlgui5/konsole/sessionui.rc && grep -q "hidden=\"true\" name=\"mainToolBar\"" /usr/share/kxmlgui5/konsole/konsoleui.rc && grep -q "^TabBarVisibility=AlwaysShowTabBar" /etc/xdg/konsolerc || fail "Terminal: classic tabs, no toolbars"
 ls /usr/lib64/qt6/plugins/plasma/containmentactions/org.fennek.taskbarmenu.so /usr/lib64/qt6/plugins/kf6/kio/kio_thispc.so >/dev/null && grep -q "^RightButton;NoModifier=org.fennek.taskbarmenu" /usr/share/plasma/shells/org.kde.plasma.desktop/contents/defaults && ! rpm -q gcc-c++ >/dev/null || fail "taskbar menu + This PC plugins (and no compiler left in the image)"
 ls /usr/lib64/qt6/plugins/plasma/containmentactions/org.fennek.desktopmenu.so >/dev/null && grep -q "^RightButton;NoModifier=org.fennek.desktopmenu" /usr/share/plasma/shells/org.kde.plasma.desktop/contents/defaults || fail "desktop right-click: Fennek's classic menu"
-grep -q "^AccentColor=109,69,184" /etc/xdg/kdeglobals && grep -q "sidebarFollowsTheme\", true" /usr/share/plasma/look-and-feel/org.fennek.desktop/contents/layouts/org.kde.plasma.desktop-layout.js || fail "Fennek accent colour + visible Start strip"
+! grep -q "^AccentColor=" /etc/xdg/kdeglobals && grep -q "sidebarFollowsTheme\", true" /usr/share/plasma/look-and-feel/org.fennek.desktop/contents/layouts/org.kde.plasma.desktop-layout.js || fail "Fennek accent colour + visible Start strip"
 grep -q "^ExpandableFolders=false" /etc/xdg/dolphinrc && grep -q "browser.tabs.inTitlebar" /etc/firefox/policies/policies.json || fail "classic details rows + Firefox system title bar"
 for c in left_ptr pointer xterm watch left_ptr_watch sb_h_double_arrow; do [ "$(head -c4 "/usr/share/icons/Fennek-Cursors/cursors/$c" 2>/dev/null)" = Xcur ] || fail "Fennek pointer $c"; done
 [ -f /usr/share/icons/Breeze_Light/cursors/left_ptr ] && grep -q "^cursorTheme=Fennek-Cursors" /etc/xdg/kcminputrc && grep -q "^CursorTheme=Fennek-Cursors" /etc/sddm.conf.d/10-fennek.conf || fail "Fennek pointers default (Breeze Light behind)"
