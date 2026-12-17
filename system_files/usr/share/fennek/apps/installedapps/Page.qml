@@ -82,7 +82,8 @@ Item {
         spacing: Kirigami.Units.largeSpacing
 
         ColumnLayout {
-            Layout.margins: Kirigami.Units.largeSpacing * 2
+            Layout.margins: Kirigami.Units.gridUnit * 2
+            Layout.topMargin: Kirigami.Units.gridUnit
             Layout.bottomMargin: 0
             spacing: Kirigami.Units.smallSpacing
             Kirigami.Heading {
@@ -94,8 +95,8 @@ Item {
         }
 
         RowLayout {
-            Layout.leftMargin: Kirigami.Units.largeSpacing * 2
-            Layout.rightMargin: Kirigami.Units.largeSpacing * 2
+            Layout.leftMargin: Kirigami.Units.gridUnit * 2
+            Layout.rightMargin: Kirigami.Units.gridUnit * 2
             Kirigami.SearchField {
                 Layout.fillWidth: true
                 placeholderText: tr.i18n("Find an app")
@@ -121,12 +122,15 @@ Item {
                 spacing: Kirigami.Units.smallSpacing
                 Repeater {
                     model: root.shown
-                    delegate: RowLayout {
+                    delegate: QQC2.Pane {
                         id: row
                         required property var modelData
                         Layout.fillWidth: true
-                        Layout.leftMargin: Kirigami.Units.largeSpacing * 2
-                        Layout.rightMargin: Kirigami.Units.largeSpacing * 2
+                        Layout.leftMargin: Kirigami.Units.gridUnit * 2
+                        Layout.rightMargin: Kirigami.Units.gridUnit * 2
+                        padding: Kirigami.Units.largeSpacing
+                        background: Rectangle { radius: 10; color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.05) }
+                      contentItem: RowLayout {
                         spacing: Kirigami.Units.largeSpacing
                         Kirigami.Icon {
                             source: row.modelData.icon
@@ -151,6 +155,7 @@ Item {
                             enabled: root.busy === ""
                             onClicked: { deleteData.checked = false; root.pending = row.modelData; confirm.open() }
                         }
+                      }
                     }
                 }
                 Kirigami.PlaceholderMessage {

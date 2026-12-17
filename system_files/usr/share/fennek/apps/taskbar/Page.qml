@@ -35,52 +35,75 @@ Item {
         }
     }
 
-    ColumnLayout {
-        anchors.fill: parent
-        anchors.margins: Kirigami.Units.largeSpacing * 2
-        spacing: Kirigami.Units.largeSpacing
-        Repeater {
-            model: [
-                ["autohide", tr.i18n("Automatically hide the taskbar"), tr.i18n("It comes back when the pointer reaches the bottom of the screen")],
-                ["small", tr.i18n("Small taskbar buttons"), tr.i18n("A thinner taskbar, more room for your windows")],
-                ["combine", tr.i18n("Combine taskbar buttons"), tr.i18n("One button for all the windows of an app. Off: a button for each window")],
-                ["peek", tr.i18n("Peek at a window"), tr.i18n("Pointing at a button's preview shows that window for a moment")]
-            ]
-            delegate: RowLayout {
-                required property var modelData
-                Layout.fillWidth: true
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    spacing: 0
-                    QQC2.Label { text: modelData[1]; font.weight: Font.DemiBold; Layout.fillWidth: true; wrapMode: Text.Wrap }
-                    QQC2.Label { text: modelData[2]; opacity: 0.7; Layout.fillWidth: true; wrapMode: Text.Wrap }
-                }
-                QQC2.Switch {
-                    enabled: root.loaded
-                    checked: !!root.conf[modelData[0]]
-                    onToggled: root.set(modelData[0], checked)
-                }
-            }
+    // One switch, or one thing to open, as a card: the whole card can be clicked
+    component Card: QQC2.ItemDelegate {
+        id: card
+        property string iconName
+        property string title
+        property string hint
+        property string key            // the setting it switches; none: it opens something
+        Layout.fillWidth: true
+        // each side by name: the style sets them one by one, which wins over "padding"
+        leftPadding: Kirigami.Units.largeSpacing * 2; rightPadding: leftPadding
+        topPadding: Kirigami.Units.largeSpacing * 1.25; bottomPadding: topPadding
+        leftInset: 0; rightInset: 0; topInset: 0; bottomInset: 0
+        onClicked: if (key) root.set(key, !root.conf[key])
+        background: Rectangle {
+            radius: 10
+            color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, card.hovered ? 0.10 : 0.05)
         }
-        RowLayout {
-            visible: root.conf.displays > 1
-            Layout.fillWidth: true
+        contentItem: RowLayout {
+            spacing: Kirigami.Units.largeSpacing * 1.5
+            Kirigami.Icon { source: card.iconName; opacity: 0.85; Layout.preferredWidth: 22; Layout.preferredHeight: 22 }
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 0
-                QQC2.Label { text: tr.i18n("Show taskbar on all displays"); font.weight: Font.DemiBold; Layout.fillWidth: true; wrapMode: Text.Wrap }
-                QQC2.Label { text: tr.i18n("Off: only the main display has one"); opacity: 0.7; Layout.fillWidth: true; wrapMode: Text.Wrap }
+                QQC2.Label { text: card.title; font.weight: Font.DemiBold; Layout.fillWidth: true; wrapMode: Text.Wrap }
+                QQC2.Label { visible: text !== ""; text: card.hint; opacity: 0.7; Layout.fillWidth: true; wrapMode: Text.Wrap }
             }
             QQC2.Switch {
-                checked: !!root.conf.all_displays
-                onToggled: root.set("all_displays", checked)
+                visible: card.key !== ""
+                checked: !!root.conf[card.key]
+                Accessible.name: card.title
+                onToggled: { root.set(card.key, checked); checked = Qt.binding(() => !!root.conf[card.key]) }
             }
+            Kirigami.Icon { visible: card.key === ""; source: "go-next-symbolic"; opacity: 0.5; Layout.preferredWidth: 16; Layout.preferredHeight: 16 }
         }
-        QQC2.Button {
-            text: tr.i18n("Move and arrange what's on the taskbar")
-            icon.name: "document-edit"
-            onClicked: run.connectSource("gdbus call --session --dest org.kde.plasmashell --object-path /PlasmaShell --method org.kde.PlasmaShell.setEditMode true")
+    }
+
+    QQC2.ScrollView {
+        anchors.fill: parent
+        contentWidth: availableWidth
+        ColumnLayout {
+            width: parent.width
+            spacing: Kirigami.Units.smallSpacing * 1.5
+            enabled: root.loaded
+            Item { implicitHeight: Kirigami.Units.largeSpacing }
+            Repeater {
+                model: [
+                    ["autohide", "window-minimize-symbolic", tr.i18n("Automatically hide the taskbar"), tr.i18n("It comes back when the pointer reaches the bottom of the screen")],
+                    ["small", "zoom-out-symbolic", tr.i18n("Small taskbar buttons"), tr.i18n("A thinner taskbar, more room for your windows")],
+                    ["combine", "window-duplicate-symbolic", tr.i18n("Combine taskbar buttons"), tr.i18n("One button for all the windows of an app. Off: a button for each window")],
+                    ["peek", "view-visible-symbolic", tr.i18n("Peek at a window"), tr.i18n("Pointing at a button's preview shows that window for a moment")],
+                    ["all_displays", "view-fullscreen", tr.i18n("Show taskbar on all displays"), tr.i18n("Off: only the main display has one")]
+                ]
+                delegate: Card {
+                    required property var modelData
+                    Layout.leftMargin: Kirigami.Units.gridUnit * 2
+                    Layout.rightMargin: Kirigami.Units.gridUnit * 2
+                    visible: modelData[0] !== "all_displays" || root.conf.displays > 1
+                    key: modelData[0]; iconName: modelData[1]; title: modelData[2]; hint: modelData[3]
+                }
+            }
+            Card {
+                Layout.leftMargin: Kirigami.Units.gridUnit * 2
+                Layout.rightMargin: Kirigami.Units.gridUnit * 2
+                Layout.topMargin: Kirigami.Units.largeSpacing
+                iconName: "document-edit-symbolic"
+                title: tr.i18n("Move and arrange what's on the taskbar")
+                onClicked: run.connectSource("gdbus call --session --dest org.kde.plasmashell --object-path /PlasmaShell --method org.kde.PlasmaShell.setEditMode true")
+            }
+            Item { implicitHeight: Kirigami.Units.largeSpacing }
         }
-        Item { Layout.fillHeight: true }
     }
 }

@@ -68,6 +68,22 @@ Item {
         }
     }
 
+    // What a list says while it's empty
+    component EmptyCard: QQC2.Pane {
+        property string iconName
+        property string text
+        Layout.fillWidth: true
+        Layout.leftMargin: Kirigami.Units.gridUnit * 2
+        Layout.rightMargin: Kirigami.Units.gridUnit * 2
+        padding: Kirigami.Units.largeSpacing * 1.5
+        background: Rectangle { radius: 10; color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.05) }
+        contentItem: RowLayout {
+            spacing: Kirigami.Units.largeSpacing * 1.5
+            Kirigami.Icon { source: iconName; Layout.preferredWidth: Kirigami.Units.iconSizes.medium; Layout.preferredHeight: Kirigami.Units.iconSizes.medium }
+            QQC2.Label { text: parent.parent.text; opacity: 0.75; wrapMode: Text.Wrap; Layout.fillWidth: true }
+        }
+    }
+
     QQC2.ScrollView {
         anchors.fill: parent
         contentWidth: availableWidth
@@ -77,7 +93,8 @@ Item {
 
             QQC2.Label {
                 Layout.fillWidth: true
-                Layout.margins: Kirigami.Units.largeSpacing * 2
+                Layout.margins: Kirigami.Units.gridUnit * 2
+                Layout.topMargin: Kirigami.Units.gridUnit
                 Layout.bottomMargin: 0
                 wrapMode: Text.Wrap
                 opacity: 0.75
@@ -86,25 +103,28 @@ Item {
             }
 
             // ---- Store apps ----
-            Kirigami.Heading { text: tr.i18n("Apps"); level: 2; type: Kirigami.Heading.Type.Primary; Layout.leftMargin: Kirigami.Units.largeSpacing * 2 }
-            QQC2.Label {
+            Kirigami.Heading { text: tr.i18n("Apps"); level: 2; type: Kirigami.Heading.Type.Primary; Layout.leftMargin: Kirigami.Units.gridUnit * 2 }
+            EmptyCard {
                 visible: root.loaded && root.apps.length === 0
+                iconName: "plasmadiscover"
                 text: tr.i18n("No apps from the Store yet.")
-                opacity: 0.6
-                Layout.leftMargin: Kirigami.Units.largeSpacing * 2
             }
             Repeater {
                 model: root.apps
-                delegate: ColumnLayout {
+                delegate: QQC2.Pane {
                     id: appRow
                     required property var modelData
                     readonly property bool expanded: root.open === modelData.id
                     Layout.fillWidth: true
-                    Layout.leftMargin: Kirigami.Units.largeSpacing * 2
-                    Layout.rightMargin: Kirigami.Units.largeSpacing * 2
+                    Layout.leftMargin: Kirigami.Units.gridUnit * 2
+                    Layout.rightMargin: Kirigami.Units.gridUnit * 2
+                    padding: Kirigami.Units.smallSpacing
+                    background: Rectangle { radius: 10; color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.05) }
+                  contentItem: ColumnLayout {
                     spacing: 0
                     QQC2.ItemDelegate {
                         Layout.fillWidth: true
+                        background: Rectangle { radius: 8; color: parent.hovered ? Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.07) : "transparent" }
                         onClicked: root.open = appRow.expanded ? "" : appRow.modelData.id
                         contentItem: RowLayout {
                             spacing: Kirigami.Units.largeSpacing
@@ -127,6 +147,8 @@ Item {
                         visible: appRow.expanded
                         Layout.fillWidth: true
                         Layout.leftMargin: Kirigami.Units.gridUnit * 3
+                        Layout.rightMargin: Kirigami.Units.largeSpacing
+                        Layout.bottomMargin: Kirigami.Units.largeSpacing
                         spacing: Kirigami.Units.smallSpacing
                         Repeater {
                             model: root.appSwitches
@@ -155,7 +177,7 @@ Item {
                                     required property var modelData
                                     readonly property var p: appRow.modelData.perms
                                     // a wider choice already covers the folder: shown ticked, changed there
-                                    readonly property bool covered: (modelData[0] !== "host" && p.host) || (modelData[0] !== "home" && modelData[0] !== "host" && p.home)
+                                    readonly property bool covered: !!((modelData[0] !== "host" && p.host) || (modelData[0] !== "home" && modelData[0] !== "host" && p.home))
                                     text: modelData[1]
                                     checked: !!p[modelData[0]] || covered
                                     enabled: !covered
@@ -180,7 +202,7 @@ Item {
                             onClicked: root.act("reset " + root.q(appRow.modelData.id))
                         }
                     }
-                    Kirigami.Separator { Layout.fillWidth: true; opacity: 0.4 }
+                  }
                 }
             }
 
@@ -189,26 +211,34 @@ Item {
                 text: tr.i18n("Classic programs")
                 level: 2; type: Kirigami.Heading.Type.Primary
                 Layout.topMargin: Kirigami.Units.largeSpacing
-                Layout.leftMargin: Kirigami.Units.largeSpacing * 2
+                Layout.leftMargin: Kirigami.Units.gridUnit * 2
             }
             QQC2.Label {
                 Layout.fillWidth: true
-                Layout.leftMargin: Kirigami.Units.largeSpacing * 2
-                Layout.rightMargin: Kirigami.Units.largeSpacing * 2
+                Layout.leftMargin: Kirigami.Units.gridUnit * 2
+                Layout.rightMargin: Kirigami.Units.gridUnit * 2
                 wrapMode: Text.Wrap
-                opacity: 0.6
-                text: root.programs.length ? tr.i18n("Programs (.exe) you have run. In a sandbox they see only their own folder in Sandbox.")
-                                           : tr.i18n("Programs (.exe) appear here after you run them once.")
+                opacity: 0.7
+                visible: root.programs.length > 0
+                text: tr.i18n("Programs (.exe) you have run. In a sandbox they see only their own folder in Sandbox.")
+            }
+            EmptyCard {
+                visible: root.loaded && root.programs.length === 0
+                iconName: "application-x-executable"
+                text: tr.i18n("Programs (.exe) appear here after you run them once.")
             }
             Repeater {
                 model: root.programs
-                delegate: ColumnLayout {
+                delegate: QQC2.Pane {
                     id: progRow
                     required property var modelData
                     readonly property bool boxed: modelData.run === "sandbox" || modelData.run === "sandbox-sound"
                     Layout.fillWidth: true
-                    Layout.leftMargin: Kirigami.Units.largeSpacing * 2
-                    Layout.rightMargin: Kirigami.Units.largeSpacing * 2
+                    Layout.leftMargin: Kirigami.Units.gridUnit * 2
+                    Layout.rightMargin: Kirigami.Units.gridUnit * 2
+                    padding: Kirigami.Units.largeSpacing * 1.5
+                    background: Rectangle { radius: 10; color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.05) }
+                  contentItem: ColumnLayout {
                     spacing: Kirigami.Units.smallSpacing
                   RowLayout {
                     Layout.fillWidth: true
@@ -225,6 +255,10 @@ Item {
                         currentIndex: Math.max(0, root.runModes.findIndex(m => m[0] === progRow.modelData.run))
                         onActivated: index => root.act("program " + progRow.modelData.sha256 + " run " + root.runModes[index][0])
                     }
+                  }
+                  RowLayout {   // its switches, on a row of their own: the name keeps its room
+                    Layout.leftMargin: Kirigami.Units.iconSizes.medium + Kirigami.Units.largeSpacing
+                    spacing: Kirigami.Units.gridUnit
                     QQC2.Switch {
                         text: tr.i18n("Internet")
                         visible: progRow.modelData.run === "sandbox" || progRow.modelData.run === "sandbox-sound"
@@ -254,15 +288,14 @@ Item {
                             }
                         }
                     }
-                    Kirigami.Separator { Layout.fillWidth: true; opacity: 0.4 }
+                  }
                 }
             }
 
             QQC2.Button {
-                Layout.margins: Kirigami.Units.largeSpacing * 2
+                Layout.margins: Kirigami.Units.gridUnit * 2
                 text: tr.i18n("Every permission, in detail…")
                 icon.name: "configure"
-                flat: true
                 onClicked: root.openSetting("kcm_app-permissions")
             }
         }

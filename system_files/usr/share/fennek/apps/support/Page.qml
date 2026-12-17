@@ -56,13 +56,22 @@ Item {
             width: parent.width
             spacing: Kirigami.Units.largeSpacing
 
-            QQC2.Label {
+            QQC2.Pane {
+              Layout.fillWidth: true
+              Layout.topMargin: Kirigami.Units.gridUnit
+              Layout.leftMargin: Kirigami.Units.gridUnit * 2
+              Layout.rightMargin: Kirigami.Units.gridUnit * 2
+              padding: Kirigami.Units.gridUnit
+              background: Rectangle { radius: 12; color: Qt.alpha(Kirigami.Theme.highlightColor, 0.12) }
+              contentItem: RowLayout {
+                spacing: Kirigami.Units.gridUnit
+                Kirigami.Icon { source: "fennek-set-support"; Layout.preferredWidth: Kirigami.Units.iconSizes.large; Layout.preferredHeight: Kirigami.Units.iconSizes.large; Layout.alignment: Qt.AlignTop }
+                QQC2.Label {
                 Layout.fillWidth: true
-                Layout.topMargin: Kirigami.Units.gridUnit
-                Layout.leftMargin: Kirigami.Units.gridUnit * 2
-                Layout.rightMargin: Kirigami.Units.gridUnit * 2
                 wrapMode: Text.Wrap
                 text: tr.i18n("Fennek OS is free and made by one person, with no ads and nothing sold. If it made leaving your old system a little less scary, you can share some love.")
+                }
+              }
             }
 
             RowLayout {
