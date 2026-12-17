@@ -1,5 +1,5 @@
 // Mouse and keyboard for the test desktop (tools/screens.sh), through KWin's fake input protocol. Same commands as
-// xdotool: mousemove X Y | click N | mousedown N | mouseup N | sleep S | key Escape|ctrl+q | type [--delay MS] TEXT
+// xdotool: mousemove X Y | click N | mousedown N | mouseup N | sleep S | key Escape|Tab|Left|Right|ctrl+q | type [--delay MS] TEXT
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -58,6 +58,9 @@ int main(int argc, char **argv) {
         else if (!strcmp(c, "key")) {
             const char *k = argv[++i];
             if (!strcmp(k, "Escape")) tap(1);
+            else if (!strcmp(k, "Tab")) tap(15);
+            else if (!strcmp(k, "Left")) tap(105);
+            else if (!strcmp(k, "Right")) tap(106);
             else if (!strncmp(k, "ctrl+", 5)) { keycode(29, 1); tap(letter(k[5])); keycode(29, 0); }
             else tap(letter(k[0]));
         } else if (!strcmp(c, "type")) {

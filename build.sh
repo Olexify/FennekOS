@@ -1011,6 +1011,8 @@ from_source plasma-desktop "$files/../src/taskmanager-fennek/patch.py" /usr/lib6
 from_source plasma-workspace "$files/../src/notifications-fennek/patch.py" /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.notifications.so:org.kde.plasma.notifications /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.systemtray.so:org.kde.plasma.systemtray /usr/lib64/qt6/qml/org/kde/plasma/workspace/osd/libplasmashell_osd.so:plasmashell_osd
 # Network panel, src/network-fennek/patch.py: the networks under a search box, the switches as tiles below them.
 from_source plasma-nm "$files/../src/network-fennek/patch.py" /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.networkmanagement.so:org.kde.plasma.networkmanagement
+# Battery panel: the battery first, the power modes as tiles.
+from_source powerdevil "$files/../src/battery-fennek/patch.py" /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.battery.so:org.kde.plasma.battery
 # Opening an .exe: always through fennek-run-exe, whichever way it's opened and wherever it lies (src/kio-fennek).
 from_source kf6-kio "$files/../src/kio-fennek/patch.py" "$(ls /usr/lib64/libKF6KIOGui.so.*.* 2>/dev/null | head -1):KF6KIOGui"
 # Files' sidebar, src/solid-fennek/patch.py: the system's read-only layer isn't a drive (it had no name and was "full").

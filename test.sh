@@ -351,6 +351,8 @@ t=/usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.taskmanager.so
 # Network panel with tiles (src/network-fennek), QML compiled in as well.
 n=/usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.networkmanagement.so
 { rpm -Vf "$n" || true; } | grep -q "^..5.* $n$" && grep -aq NetTiles "$n" || fail "network panel: the tiles"
+b=/usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.battery.so
+{ rpm -Vf "$b" || true; } | grep -q "^..5.* $b$" && grep -aq PowerTiles "$b" || fail "battery panel: the tiles"
 s=$(ls /usr/lib64/libKF6Solid.so.*.* | head -1)
 { rpm -Vf "$s" || true; } | grep -q "^..5.* $s$" || fail "Files' sidebar: the system layer isn't a drive (patched Solid)"
 for i in media-optical drive-removable-media-usb-pendrive media-flash-sd-mmc; do [ -s "/usr/share/icons/Fennek/scalable/devices/$i.svg" ] && [ -e "/usr/share/icons/Fennek-Dark/scalable/devices/$i.svg" ] || fail "drive icon $i"; done
