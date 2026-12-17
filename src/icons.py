@@ -148,6 +148,8 @@ add("printer-symbolic", line("M4.6 6V2.2H11.4V6M4.6 11.4H3.5A1.4 1.4 0 0 1 2.1 1
 add("dialog-password", shape(circle(5.2, 10.8, 3)) + line("M7.4 8.6 13.6 2.4M11 5 13 7M12.6 3.4 13.9 4.7"))
 add("fennek-activity", shape(box(1.9, 3, 12.2, 10, 1.8)) + line("M4 8.6H5.9L7.3 5.6 9 10.6 10.3 8.6H12"))   # Ctrl+Alt+Del > Task Manager
 add("device-notifier", shape("M4.6 6.5H11.4V12.3A1.7 1.7 0 0 1 9.7 14H6.3A1.7 1.7 0 0 1 4.6 12.3Z") + line("M5.9 6.5V2.1H10.1V6.5M7.2 4.3H7.25M8.8 4.3H8.85"))
+for n in ("kdeconnect-tray", "kdeconnect-tray-symbolic"):
+    add(n, shape(box(4.4, 1.6, 7.2, 12.8, 1.7)) + line("M7.2 12.1H8.8"))
 
 if __name__ == "__main__":
     out = pathlib.Path(sys.argv[1])

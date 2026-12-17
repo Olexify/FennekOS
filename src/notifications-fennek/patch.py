@@ -2,7 +2,7 @@
 """Fennek OS change to notification pop-ups, applied to Fedora's source during the image build (build.sh): a rounded
 card with its own frame and shadow (branding/make-notification-frame.py), laid out by DelegatePopup.qml next to
 this file, with even buttons and closer to the corner of the screen. The volume and brightness pop-up gets the same
-card (OsdItem.qml).
+card (OsdItem.qml). The taskbar's ^ arrow opens a small grid of icons, as big as its icons need.
 
 If a new Plasma version changed a piece looked for, the build stops here with the piece named.
 
@@ -86,3 +86,69 @@ for p in asked:
     assert re.search(rf"property \w+ {p}\b", new), f"OsdItem.qml: no {p}, Plasma sets it now"
 (osd / "qml/OsdItem.qml").write_text(new, encoding="utf-8")
 edit("../../shell/osdwindow.cpp", ("OsdWindow::OsdWindow()\n{", 'OsdWindow::OsdWindow()\n    : PlasmaQuick::PlasmaWindow(QStringLiteral("fennek/notification"))\n{'))
+
+# Behind the taskbar's ^ arrow: icons only (names on hover), no headline, no empty space. An item opened from there has a way back;
+# one opened from the taskbar itself doesn't.
+tray = "../systemtray/qml/"
+edit(tray + "ExpandedRepresentation.qml",
+     ("""    Layout.minimumWidth: Kirigami.Units.gridUnit * 24
+    Layout.minimumHeight: Kirigami.Units.gridUnit * 24
+""", """    readonly property bool iconsOnly: !systemTrayState.activeApplet
+    property bool fromIcons: false
+    Layout.minimumWidth: iconsOnly ? hiddenItemsView.wantedWidth : Kirigami.Units.gridUnit * 24
+    Layout.minimumHeight: iconsOnly ? hiddenItemsView.wantedHeight : Kirigami.Units.gridUnit * 24
+    Layout.maximumWidth: iconsOnly ? hiddenItemsView.wantedWidth : Infinity
+    Layout.maximumHeight: iconsOnly ? hiddenItemsView.wantedHeight : Infinity
+
+    Connections {
+        target: systemTrayState
+        function onExpandedChanged() { popup.fromIcons = systemTrayState.expanded && popup.iconsOnly }
+        function onActiveAppletChanged() { if (systemTrayState.expanded && popup.iconsOnly) popup.fromIcons = true }
+    }
+"""),
+     ("        id: plasmoidHeading\n", "        id: plasmoidHeading\n        opacity: 0   // no grey band\n"),
+     ("            id: trayHeading\n", "            id: trayHeading\n            visible: !popup.iconsOnly\n"),
+     ("systemTrayState.activeApplet.expanded && (popup.hiddenLayout.itemCount > 0)", "systemTrayState.activeApplet.expanded && popup.fromIcons"),
+     ("                level: 1\n", "                level: 3\n                font.weight: Font.DemiBold\n"),
+     ("            Layout.topMargin: Kirigami.Units.smallSpacing\n            visible: !systemTrayState", "            visible: !systemTrayState"))
+edit(tray + "HiddenItemsView.qml",
+     ("import org.kde.kirigami as Kirigami\n", "import org.kde.kirigami as Kirigami\nimport org.kde.kitemmodels as KItemModels\n"),
+     ("import QtQuick\n", "import QtQuick\nimport QtQuick.Controls as QQC2\n"),
+     ("    property alias layout: hiddenTasks\n", """    QQC2.ScrollBar.vertical.policy: hiddenTasks.contentHeight > wantedHeight ? QQC2.ScrollBar.AsNeeded : QQC2.ScrollBar.AlwaysOff   // not for a moment while the window grows
+    property alias layout: hiddenTasks
+    readonly property int cell: Kirigami.Units.iconSizes.smallMedium * 2
+    readonly property int wantedWidth: hiddenTasks.columns * cell
+    readonly property int wantedHeight: Math.min(8, Math.max(1, Math.ceil(hiddenTasks.count / hiddenTasks.columns))) * cell
+"""),
+     ("        readonly property int columns: 2\n", "        readonly property int columns: Math.max(1, Math.min(count, 5, Math.max(3, Math.ceil(Math.sqrt(count * 1.6)))))\n"),
+     ("        cellWidth: Math.floor(hiddenTasksView.availableWidth / columns)\n        cellHeight: delegateHeight\n", "        cellWidth: hiddenTasksView.cell\n        cellHeight: hiddenTasksView.cell\n"),
+     ("        highlight: PlasmaExtras.Highlight {}\n", """        highlight: Item {
+            Rectangle {
+                anchors { fill: parent; margins: 2 }
+                radius: 8
+                color: Qt.alpha(Kirigami.Theme.textColor, 0.12)
+            }
+        }
+"""),
+     # The bell next to the clock already lists them.
+     ("        model: root.hiddenModel\n", """        model: KItemModels.KSortFilterProxyModel {
+            sourceModel: root.hiddenModel
+            filterRoleName: "itemId"
+            filterRowCallback: (row, parent) => sourceModel.data(sourceModel.index(row, 0, parent), filterRole) !== "org.kde.plasma.notifications"
+        }
+"""))
+edit(tray + "AbstractItem.qml",
+     ("root.itemSize : Kirigami.Units.iconSizes.medium\n", "root.itemSize : Kirigami.Units.iconSizes.smallMedium\n"),
+     ("            visible: abstractItem.inHiddenLayout\n", "            visible: false   // the name is in the tooltip\n"))
+edit(tray + "PlasmoidItem.qml",
+     ('mainText: applet && (inVisibleLayout || (applet.toolTipMainText && applet.toolTipMainText != text)) ? applet.toolTipMainText : ""', 'mainText: applet ? (inVisibleLayout ? applet.toolTipMainText : text) : ""'),
+     ('subText: applet?.toolTipSubText ?? ""', 'subText: inVisibleLayout ? applet?.toolTipSubText ?? "" : [applet?.toolTipMainText, applet?.toolTipSubText].filter(t => t && t !== text).join("\\n")'),
+     ("(systemTrayState.activeApplet !== applet && (text != mainText || subText.length > 0))", "systemTrayState.activeApplet !== applet"))
+edit(tray + "StatusNotifierItem.qml",
+     ('mainText: inVisibleLayout || (model?.ToolTipTitle !== "" && model?.ToolTipTitle !== text) ? model?.ToolTipTitle ?? "" : ""', 'mainText: inVisibleLayout ? model?.ToolTipTitle ?? "" : model?.ToolTipTitle || text'),
+     ("active: inVisibleLayout || text != mainText || subText.length > 0", "active: true"))
+edit(tray + "BackgroundAppItem.qml",
+     ('mainText: inVisibleLayout ? text : ""', "mainText: text"),
+     ("active: inVisibleLayout || text != mainText || subText.length > 0", "active: true"))
+edit(tray + "main.qml", ('            objectName: "popupWindow"\n            visualParent: root\n', '            objectName: "popupWindow"\n            visualParent: expandedRepresentation.iconsOnly ? expander : root\n'))
+edit(tray + "ExpanderArrow.qml", ("    property bool wasExpanded\n", "    active: !systemTrayState.expanded   // the hint would cover the icons\n    property bool wasExpanded\n"))

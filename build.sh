@@ -672,6 +672,15 @@ for pair in org.kde.spectacle:Spectacle:Screenshot org.kde.filelight:Filelight:S
     # English variants (en_GB "Konsole", "Wastebin"...) go too, so every English shows the plain name.
     sed -i -e "s/^Name=$old\$/Name=$new/" -e '/^Name\[en_[A-Za-z@]*\]=/d' "/usr/share/applications/$app.desktop" 2>/dev/null || true
 done
+python3 - /usr/share/plasma/plasmoids/org.kde.kdeconnect/metadata.json <<'EOF'   # the same name in the taskbar
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1])
+d = json.loads(p.read_text())
+k = d["KPlugin"]
+assert k["Name"] == "KDE Connect", "the phone item's name moved"
+k.update({n: "Phone" for n in k if n == "Name" or n.startswith("Name[en")} | {"Name[uk]": "Телефон", "Name[de]": "Telefon"})
+p.write_text(json.dumps(d, ensure_ascii=False, indent=4))
+EOF
 # Toolbar layouts. KDE apps compile their menu/toolbar layout (KXMLGUI .rc) into the program; take that copy,
 # change only a toolbar and install it with a higher version (KXMLGUI loads the newest), so the menus always
 # stay the ones the installed app ships.
@@ -994,8 +1003,8 @@ from_source ark "$files/../src/ark-fennek/patch.py" "$(ls /usr/lib64/libkerfuffl
 # Taskbar, src/taskmanager-fennek/patch.py: "App permissions" in a taskbar button's right-click menu.
 from_source plasma-desktop "$files/../src/taskmanager-fennek/patch.py" /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.taskmanager.so:org.kde.plasma.taskmanager
 # Notification pop-ups, src/notifications-fennek/patch.py: a rounded card with its own frame, even buttons; the volume
-# and brightness pop-up is the same card.
-from_source plasma-workspace "$files/../src/notifications-fennek/patch.py" /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.notifications.so:org.kde.plasma.notifications /usr/lib64/qt6/qml/org/kde/plasma/workspace/osd/libplasmashell_osd.so:plasmashell_osd
+# and brightness pop-up is the same card; the taskbar's ^ arrow opens a small grid of icons.
+from_source plasma-workspace "$files/../src/notifications-fennek/patch.py" /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.notifications.so:org.kde.plasma.notifications /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.systemtray.so:org.kde.plasma.systemtray /usr/lib64/qt6/qml/org/kde/plasma/workspace/osd/libplasmashell_osd.so:plasmashell_osd
 # Opening an .exe: always through fennek-run-exe, whichever way it's opened and wherever it lies (src/kio-fennek).
 from_source kf6-kio "$files/../src/kio-fennek/patch.py" "$(ls /usr/lib64/libKF6KIOGui.so.*.* 2>/dev/null | head -1):KF6KIOGui"
 # Files' sidebar, src/solid-fennek/patch.py: the system's read-only layer isn't a drive (it had no name and was "full").
