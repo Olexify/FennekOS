@@ -147,6 +147,11 @@ add("preferences-system-time-symbolic", shape(circle(8, 8, 6)) + line("M8 4.4V8L
 add("printer-symbolic", line("M4.6 6V2.2H11.4V6M4.6 11.4H3.5A1.4 1.4 0 0 1 2.1 10V7.4A1.4 1.4 0 0 1 3.5 6H12.5A1.4 1.4 0 0 1 13.9 7.4V10A1.4 1.4 0 0 1 12.5 11.4H11.4M11.7 8.2H11.75") + shape("M4.6 9.6H11.4V13.8H4.6Z"))
 add("dialog-password", shape(circle(5.2, 10.8, 3)) + line("M7.4 8.6 13.6 2.4M11 5 13 7M12.6 3.4 13.9 4.7"))
 add("fennek-activity", shape(box(1.9, 3, 12.2, 10, 1.8)) + line("M4 8.6H5.9L7.3 5.6 9 10.6 10.3 8.6H12"))   # Ctrl+Alt+Del > Task Manager
+# The desktop's and the taskbar's right-click menus
+add("fennek-display", shape(box(1.9, 2.8, 12.2, 8, 1.7)) + line("M8 10.8V13.4M5.4 13.4H10.6"))
+add("fennek-terminal", shape(box(1.9, 2.8, 12.2, 10.4, 1.8)) + line("M4.6 6 6.6 8 4.6 10M8.2 10.2H11.2"))
+add("fennek-personalize", shape("M8 1.9A6.1 6.1 0 1 0 8 14.1C9.5 14.1 9.6 12.9 9.1 12.1 8.5 11.1 9.1 10 10.3 10H12A2.1 2.1 0 0 0 14.1 7.9C14.1 4.5 11.4 1.9 8 1.9Z") + line("M5 8.6H5.05M5.7 5.6H5.75M8.5 4.5H8.55M11.1 6.3H11.15"))
+add("fennek-lock", shape(box(3.4, 7, 9.2, 6.8, 1.7)) + line("M5.4 7V4.9A2.6 2.6 0 0 1 10.6 4.9V7M8 9.8V11"))
 add("device-notifier", shape("M4.6 6.5H11.4V12.3A1.7 1.7 0 0 1 9.7 14H6.3A1.7 1.7 0 0 1 4.6 12.3Z") + line("M5.9 6.5V2.1H10.1V6.5M7.2 4.3H7.25M8.8 4.3H8.85"))
 for n in ("kdeconnect-tray", "kdeconnect-tray-symbolic"):
     add(n, shape(box(4.4, 1.6, 7.2, 12.8, 1.7)) + line("M7.2 12.1H8.8"))

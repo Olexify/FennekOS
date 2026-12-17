@@ -14,9 +14,16 @@
 #include <QPointer>
 #include <QProcess>
 #include <QtAlgorithms>
+#include <libintl.h>
 
 namespace
 {
+// Fennek's catalog (src/po-fennek): the words in the language you use, English when there's no translation.
+QString fennekText(const char *text)
+{
+    return QString::fromUtf8(dgettext("fennek", text));
+}
+
 void openSettings(const QString &page)
 {
     QProcess::startDetached(QStringLiteral("fennek-app"), {QStringLiteral("settings"), page});
@@ -75,39 +82,39 @@ public:
         }
 
         if (view) {
-            view->setText(QStringLiteral("View"));
+            view->setText(fennekText("View"));
             items << view;
         }
         // Plasma took Refresh off its menus on purpose (only F5 is left), but people look for it here. It runs Folder
         // View's own refresh, the same as F5; Folder View's folder model is the parent of its actions.
         QObject *model = paste ? paste->parent() : nullptr;
         if (model && model->metaObject()->indexOfMethod("refresh()") >= 0)
-            add("view-refresh", QStringLiteral("Refresh"), [model = QPointer<QObject>(model)] { QMetaObject::invokeMethod(model.data(), "refresh"); });
+            add("view-refresh", fennekText("Refresh"), [model = QPointer<QObject>(model)] { QMetaObject::invokeMethod(model.data(), "refresh"); });
         if (paste)
             items << paste;
         if (undo)
             items << undo;
         if (newMenu) {
-            newMenu->setText(QStringLiteral("New"));
+            newMenu->setText(fennekText("New"));
             items << newMenu;
         }
         items << others;   // what this menu doesn't know yet (and Empty Trash, shown only for the trash folder)
         if (!items.isEmpty())
             separator();
 
-        add("utilities-terminal-symbolic", QStringLiteral("Open Terminal"), [] {
+        add("fennek-terminal", fennekText("Open Terminal"), [] {
             auto *job = new KTerminalLauncherJob(QString());
             job->setWorkingDirectory(QDir::homePath());
             job->start();
         });
         separator();
 
-        add("preferences-desktop-display", QStringLiteral("Display settings"), [] { openSettings(QStringLiteral("kcm_kscreen")); });
-        add("preferences-desktop-wallpaper", QStringLiteral("Personalize"), [] { openSettings(QStringLiteral("personalize")); });
+        add("fennek-display", fennekText("Display settings"), [] { openSettings(QStringLiteral("kcm_kscreen")); });
+        add("fennek-personalize", fennekText("Personalize"), [] { openSettings(QStringLiteral("personalize")); });
         Plasma::Corona *corona = c ? c->corona() : nullptr;
         if (corona) {
             QAction *edit = corona->action(QStringLiteral("edit mode"));
-            auto *a = add("document-edit", QStringLiteral("Edit desktop…"), [edit] {
+            auto *a = add("document-edit", fennekText("Edit desktop…"), [edit] {
                 if (edit)
                     edit->trigger();
             });

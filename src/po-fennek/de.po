@@ -2135,3 +2135,33 @@ msgstr "Woher die Bilder kommen"
 
 msgid "the wallpapers"
 msgstr "die Hintergrundbilder"
+
+msgid "View"
+msgstr "Ansicht"
+
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+msgid "New"
+msgstr "Neu"
+
+msgid "Open Terminal"
+msgstr "Terminal öffnen"
+
+msgid "Display settings"
+msgstr "Anzeigeeinstellungen"
+
+msgid "Edit desktop…"
+msgstr "Desktop bearbeiten…"
+
+msgid "Show task view"
+msgstr "Alle Fenster anzeigen"
+
+msgid "Show the desktop"
+msgstr "Desktop anzeigen"
+
+msgid "Lock the taskbar"
+msgstr "Taskleiste fixieren"
+
+msgid "Taskbar settings"
+msgstr "Taskleisteneinstellungen"

@@ -13,9 +13,16 @@
 #include <QIcon>
 #include <QProcess>
 #include <QStandardPaths>
+#include <libintl.h>
 
 namespace
 {
+// Fennek's catalog (src/po-fennek): the words in the language you use, English when there's no translation.
+QString fennekText(const char *text)
+{
+    return QString::fromUtf8(dgettext("fennek", text));
+}
+
 void kwinShortcut(const QString &name)
 {
     auto msg = QDBusMessage::createMethodCall(QStringLiteral("org.kde.kglobalaccel"), QStringLiteral("/component/kwin"),
@@ -63,30 +70,30 @@ public:
             m_actions << a;
         };
 
-        add("search", QStringLiteral("Search"), [] {
+        add("search", fennekText("Search"), [] {
             QDBusConnection::sessionBus().asyncCall(QDBusMessage::createMethodCall(QStringLiteral("org.kde.krunner"), QStringLiteral("/App"),
                                                                                    QStringLiteral("org.kde.krunner.App"), QStringLiteral("display")));
         });
-        add("view-grid", QStringLiteral("Show task view"), [] { kwinShortcut(QStringLiteral("Overview")); });
-        add("user-desktop", QStringLiteral("Show the desktop"), [] { kwinShortcut(QStringLiteral("Show Desktop")); });
+        add("view-grid", fennekText("Show task view"), [] { kwinShortcut(QStringLiteral("Overview")); });
+        add("fennek-display", fennekText("Show the desktop"), [] { kwinShortcut(QStringLiteral("Show Desktop")); });
         separator();
-        add("fennek-taskmanager", QStringLiteral("Task Manager"), [] { QProcess::startDetached(QStringLiteral("fennek-app"), {QStringLiteral("taskmanager")}); });
+        add("fennek-activity", fennekText("Task Manager"), [] { QProcess::startDetached(QStringLiteral("fennek-app"), {QStringLiteral("taskmanager")}); });
         separator();
 
         Plasma::Containment *c = containment();
         Plasma::Corona *corona = c ? c->corona() : nullptr;
         if (corona) {
-            auto *lock = add("object-locked", QStringLiteral("Lock the taskbar"), [corona](bool locked) {
+            auto *lock = add("fennek-lock", fennekText("Lock the taskbar"), [corona](bool locked) {
                 corona->setImmutability(locked ? Plasma::Types::UserImmutable : Plasma::Types::Mutable);
             });
             lock->setCheckable(true);
             lock->setChecked(corona->immutability() != Plasma::Types::Mutable);
             lock->setEnabled(corona->immutability() != Plasma::Types::SystemImmutable);
 
-            add("configure", QStringLiteral("Taskbar settings"), [] { QProcess::startDetached(QStringLiteral("fennek-app"), {QStringLiteral("settings"), QStringLiteral("taskbar")}); });
+            add("configure", fennekText("Taskbar settings"), [] { QProcess::startDetached(QStringLiteral("fennek-app"), {QStringLiteral("settings"), QStringLiteral("taskbar")}); });
 
             if (corona->numScreens() > 1) {   // fennek-taskbars
-                auto *all = add("view-fullscreen", QStringLiteral("Show taskbar on all displays"), [](bool on) {
+                auto *all = add("view-fullscreen", fennekText("Show taskbar on all displays"), [](bool on) {
                     QProcess::startDetached(QStringLiteral("/usr/libexec/fennek-taskbars"), {on ? QStringLiteral("--all") : QStringLiteral("--one")});
                 });
                 all->setCheckable(true);

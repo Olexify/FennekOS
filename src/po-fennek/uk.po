@@ -1607,7 +1607,7 @@ msgid "Security options"
 msgstr "Параметри безпеки"
 
 msgid "Lock, switch user, sign out, change a password, Task Manager (Ctrl+Alt+Del)"
-msgstr "Блокування, зміна користувача, вихід, зміна пароля, Менеджер завдань (Ctrl+Alt+Del)"
+msgstr "Блокування, зміна користувача, вихід, зміна пароля, Диспетчер завдань (Ctrl+Alt+Del)"
 
 msgid "Find a setting, or browse System, Devices, Network, Appearance and more"
 msgstr "Знайдіть потрібне налаштування або перегляньте «Система», «Пристрої», «Мережа», «Вигляд» тощо"
@@ -2145,3 +2145,33 @@ msgstr "Звідки брати картинки"
 
 msgid "the wallpapers"
 msgstr "шпалери"
+
+msgid "View"
+msgstr "Вигляд"
+
+msgid "Refresh"
+msgstr "Оновити"
+
+msgid "New"
+msgstr "Створити"
+
+msgid "Open Terminal"
+msgstr "Відкрити термінал"
+
+msgid "Display settings"
+msgstr "Параметри дисплея"
+
+msgid "Edit desktop…"
+msgstr "Змінити стільницю…"
+
+msgid "Show task view"
+msgstr "Показати всі вікна"
+
+msgid "Show the desktop"
+msgstr "Показати стільницю"
+
+msgid "Lock the taskbar"
+msgstr "Закріпити панель завдань"
+
+msgid "Taskbar settings"
+msgstr "Параметри панелі завдань"

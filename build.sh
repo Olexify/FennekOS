@@ -1055,6 +1055,14 @@ for po in "$files"/../src/po-fennek/*.po; do
     mkdir -p "/usr/share/locale/$lang/LC_MESSAGES"
     msgfmt --check -o "/usr/share/locale/$lang/LC_MESSAGES/fennek.mo" "$po"
 done
+# The compiled parts (right-click menus, Home page) read it too: every word they show must be in it.
+python3 - "$files/../src" <<'EOF'
+import gettext, pathlib, re, sys
+words = {w for f in pathlib.Path(sys.argv[1]).glob("*/*.cpp") for w in re.findall(r'fennekText\("([^"]+)"\)', f.read_text())}
+missing = [(lang, w) for lang in ("uk", "de") for w in words
+           if w not in gettext.translation("fennek", "/usr/share/locale", [lang])._catalog]
+assert len(words) > 12 and not missing, (len(words), missing)
+EOF
 # Fennek's entries in Start (names, descriptions, search words) come from the same catalog. The English search words stay.
 python3 - <<'EOF'
 import gettext, pathlib, re
