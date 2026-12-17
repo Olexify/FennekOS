@@ -2190,3 +2190,9 @@ msgstr "%1 хв"
 
 msgid "%1 s"
 msgstr "%1 с"
+
+msgid "See all results for “%1”"
+msgstr "Усі результати для «%1»"
+
+msgid "Open containing folder"
+msgstr "Відкрити папку з файлом"

@@ -15,6 +15,8 @@ ListView {
 	property bool showDesktopFileUrl: false
 	property int iconSize: 36 * Screen.devicePixelRatio
 
+	property int rowPadding: 0   // Fennek OS: search results have air between them
+
 	section.delegate: KickerSectionHeader {}
 
 	delegate: MenuListItem {}

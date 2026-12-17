@@ -73,6 +73,10 @@ ListModel {
 			}
 		}
 
+		// Fennek OS: a page that is also an app (Firewall, Updates...) comes from both searches: keep the app.
+		const apps = resultList.filter(r => r.favoriteId || String(r.url).endsWith(".desktop")).map(r => r.name)
+		resultList = resultList.filter(r => r.favoriteId || r.url || !apps.includes(r.name))
+
 		if (config.searchResultsCustomSort) {
 			//--- sort: runner relevance (English only)
 

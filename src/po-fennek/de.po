@@ -2180,3 +2180,9 @@ msgstr "%1 Min."
 
 msgid "%1 s"
 msgstr "%1 Sek."
+
+msgid "See all results for “%1”"
+msgstr "Alle Ergebnisse für „%1“"
+
+msgid "Open containing folder"
+msgstr "Enthaltenden Ordner öffnen"

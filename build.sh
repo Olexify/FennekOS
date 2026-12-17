@@ -1013,29 +1013,6 @@ from_source kf6-solid "$files/../src/solid-fennek/patch.py" "$(ls /usr/lib64/lib
 from_source sddm "$files/../src/sddm-fennek/patch.py" /usr/bin/sddm-greeter-qt6:sddm-greeter-qt6
 # First-run wizard, src/setup-fennek/patch.py: it welcomes to Fennek OS, with its fox and wallpaper.
 from_source plasma-setup "$files/../src/setup-fennek/patch.py" /usr/libexec/plasma-setup:plasma-setup
-# Settings in Start search (fennek-search's /settings runner): Settings' catalog as a plain list, only pages that
-# exist in this image (optional KDE pages may be missing, e.g. on ARM).
-python3 - <<'EOF'
-import glob, json, os, re
-src = open("/usr/share/fennek/apps/settings/catalog.js", encoding="utf-8").read()
-cats = json.loads(src[src.index("["):src.rindex("]") + 1])
-kcms = {os.path.basename(p)[:-3] for p in glob.glob("/usr/lib64/qt6/plugins/plasma/kcms/**/*.so", recursive=True)}
-clean = lambda x: re.sub(r"[\t\n]", " ", str(x))
-rows = []
-for c in cats:
-    for i in c["items"]:
-        if "kcm" in i:
-            if i.get("optional") and i["kcm"] not in kcms:
-                continue
-            target = i["kcm"]
-        elif "page" in i:
-            target = i["page"]
-        else:
-            target = "cmd:" + i["cmd"]
-        rows.append("\t".join(clean(x) for x in (i["name"], target, i.get("icon", ""), i.get("desc", ""), c["name"], i.get("keys", ""))))
-open("/usr/share/fennek/settings-index.tsv", "w", encoding="utf-8").write("\n".join(rows) + "\n")
-print(len(rows), "settings searchable from Start")
-EOF
 # Start speaks the languages its translations cover (they come as .po, which Plasma can't read): compiled here.
 command -v msgfmt >/dev/null || { dnf -y install gettext; added_gettext=1; }
 for po in /usr/share/plasma/plasmoids/com.github.zren.tiledmenu/translate/*.po; do
@@ -1055,6 +1032,49 @@ for po in "$files"/../src/po-fennek/*.po; do
     mkdir -p "/usr/share/locale/$lang/LC_MESSAGES"
     msgfmt --check -o "/usr/share/locale/$lang/LC_MESSAGES/fennek.mo" "$po"
 done
+# Settings in Start search (fennek-search's /settings runner): Settings' catalog as a plain list, only pages that
+# exist in this image (optional KDE pages may be missing, e.g. on ARM). One list per language, with the names
+# Settings shows (KDE's own for its pages); the English words stay searchable in every list.
+python3 - <<'EOF'
+import configparser, gettext, glob, json, os, re
+src = open("/usr/share/fennek/apps/settings/catalog.js", encoding="utf-8").read()
+cats = json.loads(src[src.index("["):src.rindex("]") + 1])
+kcms = {os.path.basename(p)[:-3] for p in glob.glob("/usr/lib64/qt6/plugins/plasma/kcms/**/*.so", recursive=True)}
+clean = lambda x: re.sub(r"[\t\n]", " ", str(x))
+
+def entry(kcm):
+    f = configparser.RawConfigParser(strict=False, delimiters=("=",))
+    f.optionxform = str
+    f.read(f"/usr/share/applications/{kcm}.desktop", encoding="utf-8")
+    return f["Desktop Entry"] if f.has_section("Desktop Entry") else {}
+
+for lang in ("", "uk", "de"):
+    tr = gettext.translation("fennek", "/usr/share/locale", [lang]).gettext if lang else str
+    rows, kde = [], 0
+    for c in cats:
+        for i in c["items"]:
+            name, desc, keys = i["name"], i.get("desc", ""), i.get("keys", "")
+            if "kcm" in i:
+                if i.get("optional") and i["kcm"] not in kcms:
+                    continue
+                target = i["kcm"]
+            elif "page" in i:
+                target = i["page"]
+            else:
+                target = "cmd:" + i["cmd"]
+            if lang:
+                e = entry(i["kcm"]) if "kcm" in i else {}
+                keys = " ".join((name, desc, c["name"], keys, e.get(f"X-KDE-Keywords[{lang}]", "")))
+                kde += f"Name[{lang}]" in e
+                name = e.get(f"Name[{lang}]") or tr(name)
+                # KDE's descriptions aren't in these files: the category then, rather than English.
+                desc = e.get(f"Comment[{lang}]") or (tr(desc) if desc and tr(desc) != desc else tr(c["name"]))
+            rows.append("\t".join(clean(x) for x in (name, target, i.get("icon", ""), desc, tr(c["name"]), keys)))
+    open(f"/usr/share/fennek/settings-index{lang and '.' + lang}.tsv", "w", encoding="utf-8").write("\n".join(rows) + "\n")
+    print(lang or "en", len(rows), "settings searchable from Start,", kde, "named by KDE")
+    if lang and kde < 40:
+        raise SystemExit(f"{lang}: KDE's page names not found (moved?)")
+EOF
 # The compiled parts (right-click menus, Home page) read it too: every word they show must be in it.
 python3 - "$files/../src" <<'EOF'
 import gettext, pathlib, re, sys

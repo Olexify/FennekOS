@@ -460,6 +460,8 @@ fn warn_replaced(n: usize, folder: &str) {
 
 struct Runner {
     index: Arc<Mutex<Index>>,
+    all: String, // "See all results for “%1”" and "Open containing folder", in the user's language
+    folder: String,
 }
 
 type Match = (String, String, String, i32, f64, HashMap<String, zbus::Variant<'static>>);
@@ -467,7 +469,7 @@ type Match = (String, String, String, i32, f64, HashMap<String, zbus::Variant<'s
 #[zbus::interface(name = "org.kde.krunner1")]
 impl Runner {
     fn actions(&self) -> Vec<(String, String, String)> {
-        vec![("folder".into(), "Open containing folder".into(), "document-open-folder".into())]
+        vec![("folder".into(), self.folder.clone(), "document-open-folder".into())]
     }
 
     #[zbus(name = "Match")]
@@ -491,7 +493,7 @@ impl Runner {
             })
             // last: the whole list in the Search window (match ids are paths, so "all:" can't be one)
             .chain((!query.trim().is_empty()).then(|| {
-                (format!("all:{query}"), format!("See all results for \u{201c}{}\u{201d}", query.trim()),
+                (format!("all:{query}"), self.all.replace("%1", query.trim()),
                  "fennek-search".to_string(), 30, 0.05, HashMap::new())
             }))
             .collect()
@@ -559,8 +561,8 @@ fn serve() -> zbus::Result<()> {
     zbus::block_on(async {
         let _conn = zbus::connection::Builder::session()
             .name("org.fennek.Search")
-            .serve_at("/runner", Runner { index: index.clone() })
-            .serve_at("/settings", settings::Runner { entries: settings::load() })
+            .serve_at("/runner", Runner { index: index.clone(), all: tr("See all results for “%1”", &[]), folder: tr("Open containing folder", &[]) })
+            .serve_at("/settings", settings::Runner { entries: settings::load(), label: tr("Settings", &[]) })
             .serve_at("/search", Finder { index })
             .build()
             .await?;

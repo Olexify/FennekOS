@@ -1,10 +1,11 @@
 //! Settings in Start search: "mouse", "wifi", "dark mode"… find the page in Fennek Settings (not KDE's own window).
 //! The list is /usr/share/fennek/settings-index.tsv, made from Settings' catalog during the image build:
 //! name, target (kcm_… / a Fennek page / cmd:…), icon, description, category and extra words, tab-separated.
+//! settings-index.uk.tsv and .de.tsv are the same list in those languages (English words still find the page).
 
 use std::collections::HashMap;
 
-pub const INDEX: &str = "/usr/share/fennek/settings-index.tsv";
+const INDEX: &str = "/usr/share/fennek/settings-index";
 
 #[derive(Clone, Debug)]
 pub struct Entry {
@@ -28,8 +29,18 @@ pub fn parse(text: &str) -> Vec<Entry> {
         .collect()
 }
 
+/// "uk" from LANGUAGE=uk:en or LANG=uk_UA.UTF-8; only letters, as it becomes part of a file name.
+fn language(values: &[Option<String>]) -> String {
+    let first = values.iter().flatten().find(|v| !v.is_empty()).map(String::as_str).unwrap_or("");
+    first.chars().take_while(|c| c.is_ascii_alphabetic()).collect::<String>().to_lowercase()
+}
+
 pub fn load() -> Vec<Entry> {
-    std::fs::read_to_string(INDEX).map(|t| parse(&t)).unwrap_or_default()
+    let lang = language(&["LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"].map(|v| std::env::var(v).ok()));
+    std::fs::read_to_string(format!("{INDEX}.{lang}.tsv"))
+        .or_else(|_| std::fs::read_to_string(format!("{INDEX}.tsv")))
+        .map(|t| parse(&t))
+        .unwrap_or_default()
 }
 
 /// Entries matching every word of the query, best first: name starting with it, name containing it, then the rest.
@@ -38,7 +49,12 @@ pub fn find<'a>(entries: &'a [Entry], query: &str, limit: usize) -> Vec<(&'a Ent
     if q.chars().count() < 2 {
         return vec![];
     }
-    let words: Vec<&str> = q.split_whitespace().collect();
+    // Word endings change in Ukrainian ("миша" finds "Мишка", "мережа" finds "мережі"): longer non-Latin words match
+    // without their last letter.
+    let words: Vec<&str> = q
+        .split_whitespace()
+        .map(|w| if w.is_ascii() || w.chars().count() < 4 { w } else { &w[..w.char_indices().last().unwrap().0] })
+        .collect();
     let mut out: Vec<(&Entry, f64)> = entries
         .iter()
         .filter(|e| words.iter().all(|w| e.hay.contains(w)))
@@ -63,6 +79,7 @@ pub fn command(target: &str) -> Option<Vec<String>> {
 
 pub struct Runner {
     pub entries: Vec<Entry>,
+    pub label: String, // "Settings", in the user's language
 }
 
 type Match = (String, String, String, i32, f64, HashMap<String, zbus::Variant<'static>>);
@@ -75,7 +92,7 @@ impl Runner {
             .into_iter()
             .map(|(e, rel)| {
                 let mut props = HashMap::new();
-                props.insert("subtext".to_string(), zbus::Variant::from(format!("Settings · {}", e.desc)));
+                props.insert("subtext".to_string(), zbus::Variant::from(if e.desc.is_empty() { self.label.clone() } else { format!("{} · {}", self.label, e.desc) }));
                 (e.target.clone(), e.name.clone(), e.icon.clone(), if rel >= 1.0 { 100 } else { 70 }, rel, props)
             })
             .collect()
@@ -96,15 +113,21 @@ pub fn selftest() {
              Display\tkcm_kscreen\tfennek-set-display\tResolution, scaling\tSystem\tscreen monitor\n\
              Dark mode\tpersonalize\tfennek-set-themes\tTheme, text size\tAppearance\tdark light theme\n\
              Storage\tcmd:filelight\tfennek-set-storage\tWhat uses space\tSystem\t\n\
+             Мишка\tkcm_mouse\tfennek-set-mouse\tПристрої\tПристрої\tSpeed, buttons\n\
              broken line\n";
     let e = parse(t);
-    assert_eq!(e.len(), 4, "a short line is skipped");
+    assert_eq!(e.len(), 5, "a short line is skipped");
     let names = |q: &str| find(&e, q, 6).into_iter().map(|(x, _)| x.name.clone()).collect::<Vec<_>>();
     assert_eq!(names("mou"), ["Mouse"]);
     assert_eq!(names("monitor"), ["Display"], "extra words count");
     assert_eq!(names("dark"), ["Dark mode"]);
+    assert_eq!(names("миша"), ["Мишка"], "another word ending");
     assert!(names("m").is_empty(), "one letter: nothing");
     assert_eq!(command("kcm_mouse").unwrap(), ["fennek-app", "settings", "kcm_mouse"]);
     assert_eq!(command("cmd:filelight").unwrap(), ["sh", "-c", "filelight"]);
+    let v = |s: &str| Some(s.to_string());
+    assert_eq!(language(&[v("uk:en"), v("de_DE.UTF-8")]), "uk");
+    assert_eq!(language(&[v(""), None, v("de_DE.UTF-8")]), "de");
+    assert_eq!(language(&[v("../x")]), "");
     assert!(command("x;rm").is_none(), "only plain page names");
 }

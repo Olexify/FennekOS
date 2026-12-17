@@ -3,6 +3,7 @@ import QtQuick
 KickerListView { // RunnerResultsList
 	highlightWithoutFocus: true
 	id: searchResultsList
+	rowPadding: 10 * Screen.devicePixelRatio
 
 	model: []
 	delegate: MenuListItem {
