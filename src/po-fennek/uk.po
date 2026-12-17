@@ -187,14 +187,8 @@ msgstr "Відновити"
 msgid "Automatic updates"
 msgstr "Автоматичні оновлення"
 
-msgid "Fennek OS:"
-msgstr "Fennek OS:"
-
 msgid "Download updates by themselves"
 msgstr "Завантажувати оновлення самостійно"
-
-msgid "When:"
-msgstr "Коли:"
 
 msgid "About once a day"
 msgstr "Приблизно раз на день"
@@ -204,9 +198,6 @@ msgstr "Щодня о"
 
 msgid "Every week on"
 msgstr "Щотижня в"
-
-msgid "Pause:"
-msgstr "Пауза:"
 
 msgid "Don't pause"
 msgstr "Не призупиняти"
@@ -220,32 +211,14 @@ msgstr "На 2 тижні"
 msgid "For 4 weeks"
 msgstr "На 4 тижні"
 
-msgid "Metered connections:"
-msgstr "Лімітні з’єднання:"
-
-msgid "Download there too (phone hotspot, mobile data)"
-msgstr "Також через них (точка доступу, мобільні дані)"
-
-msgid "Store apps:"
-msgstr "Застосунки з Магазину:"
-
-msgid "Update by themselves"
-msgstr "Оновлювати самостійно"
-
 msgid "Updates download quietly and are installed when you restart; nothing restarts on its own."
 msgstr "Оновлення тихо завантажуються й встановлюються під час перезапуску; нічого не перезапускається само."
 
 msgid "Recovery"
 msgstr "Відновлення"
 
-msgid "Something broke after an update:"
-msgstr "Щось зламалося після оновлення:"
-
 msgid "Go back to the previous version"
 msgstr "Повернутися до попередньої версії"
-
-msgid "Your files:"
-msgstr "Ваші файли:"
 
 msgid "Backup and restore"
 msgstr "Резервні копії та відновлення"
@@ -2217,3 +2190,24 @@ msgstr "Він стартує разом із сеансом — спробуй�
 
 msgid "Try fewer letters, or turn a filter off."
 msgstr "Введіть менше літер або вимкніть фільтр."
+
+msgid "When to download"
+msgstr "Коли завантажувати"
+
+msgid "Pause updates"
+msgstr "Призупинити оновлення"
+
+msgid "They go on by themselves after that"
+msgstr "Потім вони відновляться самі"
+
+msgid "Use metered connections too"
+msgstr "Також через лімітні з’єднання"
+
+msgid "Phone hotspot or mobile data. Updating by hand always works."
+msgstr "Точка доступу телефона або мобільні дані. Оновити вручну можна завжди."
+
+msgid "Store apps update by themselves"
+msgstr "Застосунки з Магазину оновлюються самі"
+
+msgid "For when something broke after an update"
+msgstr "Якщо після оновлення щось зламалося"

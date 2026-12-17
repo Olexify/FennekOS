@@ -8,6 +8,7 @@ import QtQuick.Controls as QQC2
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.kirigami as Kirigami
 import org.kde.ki18n
+import ".."   // SettingCard
 
 Item {
     id: root
@@ -174,11 +175,17 @@ Item {
                     id: statusRow
                     anchors { fill: parent; margins: Kirigami.Units.gridUnit }
                     spacing: Kirigami.Units.gridUnit
-                    Kirigami.Icon {
-                        Layout.preferredWidth: 40; Layout.preferredHeight: 40
+                    Rectangle {
+                        Layout.preferredWidth: 44; Layout.preferredHeight: 44
+                        radius: 22
+                        color: Qt.rgba(Kirigami.Theme.linkColor.r, Kirigami.Theme.linkColor.g, Kirigami.Theme.linkColor.b, 0.18)
+                        Kirigami.Icon {
+                        anchors.centerIn: parent
+                        width: 24; height: 24
                         source: root.staged ? "system-reboot" : root.state === "available" ? "update-high"
                               : root.state === "installing" ? "download" : root.state === "checking" ? "view-refresh"
                               : root.state === "failed" ? "dialog-warning" : "checkmark"
+                    }
                     }
                     ColumnLayout {
                         Layout.fillWidth: true
@@ -307,25 +314,22 @@ Item {
                 actions: [ Kirigami.Action { text: tr.i18n("Resume"); onTriggered: root.set("resume") } ]
             }
 
-            GridLayout {   // the page's other parts start at the left, and so do these
-                columns: 2
-                columnSpacing: Kirigami.Units.largeSpacing
-                rowSpacing: Kirigami.Units.smallSpacing
+            ColumnLayout {
                 Layout.fillWidth: true
-                Layout.leftMargin: Kirigami.Units.gridUnit * 2
-                Layout.rightMargin: Kirigami.Units.gridUnit * 2
-
-                Kirigami.Heading { text: tr.i18n("Automatic updates"); level: 2; type: Kirigami.Heading.Type.Primary; Layout.columnSpan: 2 }
-                QQC2.Label { text: tr.i18n("Fennek OS:"); Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter }
-                QQC2.Switch {
-                    Layout.fillWidth: true   // long translations wrap instead of pushing the page wider
-                    text: tr.i18n("Download updates by themselves")
-                    checked: root.settings.auto
-                    onToggled: root.set("auto " + (checked ? "on" : "off"))
+                spacing: Kirigami.Units.smallSpacing * 1.5
+                Kirigami.Heading { text: tr.i18n("Automatic updates"); level: 2; type: Kirigami.Heading.Type.Primary; Layout.leftMargin: Kirigami.Units.gridUnit * 2; Layout.bottomMargin: Kirigami.Units.smallSpacing }
+                SettingCard {
+                    iconName: "download"
+                    title: tr.i18n("Download updates by themselves")
+                    hint: tr.i18n("Updates download quietly and are installed when you restart; nothing restarts on its own.")
+                    isSwitch: true
+                    on: !!root.settings.auto
+                    onSwitched: value => root.set("auto " + (value ? "on" : "off"))
                 }
-                QQC2.Label { text: tr.i18n("When:"); Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter }
-                RowLayout {
-                    enabled: root.settings.auto
+                SettingCard {
+                    iconName: "preferences-system-time-symbolic"
+                    title: tr.i18n("When to download")
+                    enabled: !!root.settings.auto
                     QQC2.ComboBox { wheelEnabled: false   // the wheel scrolls the page, never changes a setting
                         id: when
                         model: [tr.i18n("About once a day"), tr.i18n("Every day at"), tr.i18n("Every week on")]
@@ -350,66 +354,56 @@ Item {
                                             : root.set("schedule weekly " + root.weekdays[dayBox.currentIndex] + " " + model[index])
                     }
                 }
-                QQC2.Label { text: tr.i18n("Pause:"); Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter }
-                QQC2.ComboBox { wheelEnabled: false   // the wheel scrolls the page, never changes a setting
-                    model: [tr.i18n("Don't pause"), tr.i18n("For 1 week"), tr.i18n("For 2 weeks"), tr.i18n("For 4 weeks")]
-                    currentIndex: 0
-                    onActivated: index => index === 0 ? root.set("resume") : root.set("pause " + [0, 7, 14, 28][index])
+                SettingCard {
+                    iconName: "media-playback-pause"
+                    title: tr.i18n("Pause updates")
+                    hint: tr.i18n("They go on by themselves after that")
+                    QQC2.ComboBox { wheelEnabled: false   // the wheel scrolls the page, never changes a setting
+                        model: [tr.i18n("Don't pause"), tr.i18n("For 1 week"), tr.i18n("For 2 weeks"), tr.i18n("For 4 weeks")]
+                        currentIndex: 0
+                        onActivated: index => index === 0 ? root.set("resume") : root.set("pause " + [0, 7, 14, 28][index])
+                    }
                 }
-                QQC2.Label { text: tr.i18n("Metered connections:"); Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter }
-                QQC2.Switch {
-                    Layout.fillWidth: true   // long translations wrap instead of pushing the page wider
-                    text: tr.i18n("Download there too (phone hotspot, mobile data)")
-                    checked: !!root.settings.on_metered
-                    onToggled: root.set("metered " + (checked ? "on" : "off"))
+                SettingCard {
+                    iconName: "network-wireless-hotspot"
+                    title: tr.i18n("Use metered connections too")
+                    hint: tr.i18n("Phone hotspot or mobile data. Updating by hand always works.")
+                    isSwitch: true
+                    on: !!root.settings.on_metered
+                    onSwitched: value => root.set("metered " + (value ? "on" : "off"))
                     QQC2.ToolTip.visible: hovered
                     QQC2.ToolTip.delay: 600
                     QQC2.ToolTip.text: tr.i18n("Off: automatic updates wait for a normal connection. Checking and installing by hand always works. Mark a Wi-Fi as metered in its network settings.")
                 }
-                QQC2.Label { text: tr.i18n("Store apps:"); Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter }
-                QQC2.Switch {
-                    Layout.fillWidth: true   // long translations wrap instead of pushing the page wider
-                    text: tr.i18n("Update by themselves")
-                    checked: root.settings.apps_auto
-                    onToggled: root.set("apps " + (checked ? "on" : "off"))
+                SettingCard {
+                    iconName: "view-list-icons"
+                    title: tr.i18n("Store apps update by themselves")
+                    isSwitch: true
+                    on: !!root.settings.apps_auto
+                    onSwitched: value => root.set("apps " + (value ? "on" : "off"))
                     QQC2.ToolTip.visible: hovered
                     QQC2.ToolTip.delay: 600
                     QQC2.ToolTip.text: tr.i18n("In a terminal, update them now:") + " flatpak update"
                 }
-                Item { implicitWidth: 1 }   // under the setting it explains
-                QQC2.Label {
-                    Layout.fillWidth: true
-                    Layout.maximumWidth: Kirigami.Units.gridUnit * 24
-                    wrapMode: Text.Wrap
-                    opacity: 0.7
-                    font: Kirigami.Theme.smallFont
-                    text: tr.i18n("Updates download quietly and are installed when you restart; nothing restarts on its own.")
-                }
-
-                Kirigami.Heading { text: tr.i18n("Recovery"); level: 2; type: Kirigami.Heading.Type.Primary; Layout.columnSpan: 2; Layout.topMargin: Kirigami.Units.largeSpacing }
-                QQC2.Label { text: tr.i18n("Something broke after an update:"); Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter }
-                QQC2.Button {
-                    icon.name: "edit-undo"
-                    text: tr.i18n("Go back to the previous version")
-                    onClicked: run.connectSource("fennek-go-back")
+            }
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: Kirigami.Units.smallSpacing * 1.5
+                Kirigami.Heading { text: tr.i18n("Recovery"); level: 2; type: Kirigami.Heading.Type.Primary; Layout.leftMargin: Kirigami.Units.gridUnit * 2; Layout.bottomMargin: Kirigami.Units.smallSpacing }
+                SettingCard {
+                    iconName: "document-revert"
+                    title: tr.i18n("Go back to the previous version")
+                    hint: tr.i18n("For when something broke after an update")
+                    onOpened: run.connectSource("fennek-go-back")
                     QQC2.ToolTip.visible: hovered
                     QQC2.ToolTip.delay: 600
                     QQC2.ToolTip.text: tr.i18n("In a terminal:") + " sudo bootc rollback"
                 }
-                QQC2.Label { text: tr.i18n("Your files:"); Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter }
-                QQC2.Button {
-                    icon.name: "drive-removable-media"
-                    text: tr.i18n("Backup and restore")
-                    onClicked: run.connectSource("fennek-app settings backup")
-                }
-                Item { implicitWidth: 1 }   // under the setting it explains
-                QQC2.Label {
-                    Layout.fillWidth: true
-                    Layout.maximumWidth: Kirigami.Units.gridUnit * 24
-                    wrapMode: Text.Wrap
-                    opacity: 0.7
-                    font: Kirigami.Theme.smallFont
-                    text: tr.i18n("An earlier version of one file: right-click it in Files, then Previous versions.")
+                SettingCard {
+                    iconName: "device-notifier"
+                    title: tr.i18n("Backup and restore")
+                    hint: tr.i18n("An earlier version of one file: right-click it in Files, then Previous versions.")
+                    onOpened: run.connectSource("fennek-app settings backup")
                 }
             }
             // Trails: the milestones of Fennek OS, yours highlighted.

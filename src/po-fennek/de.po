@@ -187,14 +187,8 @@ msgstr "Fortsetzen"
 msgid "Automatic updates"
 msgstr "Automatische Updates"
 
-msgid "Fennek OS:"
-msgstr "Fennek OS:"
-
 msgid "Download updates by themselves"
 msgstr "Updates automatisch herunterladen"
-
-msgid "When:"
-msgstr "Wann:"
 
 msgid "About once a day"
 msgstr "Etwa einmal täglich"
@@ -204,9 +198,6 @@ msgstr "Täglich um"
 
 msgid "Every week on"
 msgstr "Wöchentlich am"
-
-msgid "Pause:"
-msgstr "Pausieren:"
 
 msgid "Don't pause"
 msgstr "Nicht pausieren"
@@ -220,32 +211,14 @@ msgstr "Für 2 Wochen"
 msgid "For 4 weeks"
 msgstr "Für 4 Wochen"
 
-msgid "Metered connections:"
-msgstr "Getaktete Verbindungen:"
-
-msgid "Download there too (phone hotspot, mobile data)"
-msgstr "Auch dort herunterladen (Handy-Hotspot, mobile Daten)"
-
-msgid "Store apps:"
-msgstr "Store-Apps:"
-
-msgid "Update by themselves"
-msgstr "Automatisch aktualisieren"
-
 msgid "Updates download quietly and are installed when you restart; nothing restarts on its own."
 msgstr "Updates werden im Hintergrund heruntergeladen und beim Neustart installiert; nichts startet von selbst neu."
 
 msgid "Recovery"
 msgstr "Wiederherstellung"
 
-msgid "Something broke after an update:"
-msgstr "Nach einem Update funktioniert etwas nicht:"
-
 msgid "Go back to the previous version"
 msgstr "Zur vorherigen Version zurückkehren"
-
-msgid "Your files:"
-msgstr "Ihre Dateien:"
 
 msgid "Backup and restore"
 msgstr "Sicherung und Wiederherstellung"
@@ -2207,3 +2180,24 @@ msgstr "Sie startet mit Ihrer Sitzung. Versuchen Sie es gleich noch einmal."
 
 msgid "Try fewer letters, or turn a filter off."
 msgstr "Geben Sie weniger Buchstaben ein oder schalten Sie einen Filter aus."
+
+msgid "When to download"
+msgstr "Wann heruntergeladen wird"
+
+msgid "Pause updates"
+msgstr "Updates pausieren"
+
+msgid "They go on by themselves after that"
+msgstr "Danach geht es von selbst weiter"
+
+msgid "Use metered connections too"
+msgstr "Auch über getaktete Verbindungen"
+
+msgid "Phone hotspot or mobile data. Updating by hand always works."
+msgstr "Handy-Hotspot oder mobile Daten. Von Hand aktualisieren geht immer."
+
+msgid "Store apps update by themselves"
+msgstr "Store-Apps aktualisieren sich selbst"
+
+msgid "For when something broke after an update"
+msgstr "Falls nach einem Update etwas nicht mehr funktioniert"

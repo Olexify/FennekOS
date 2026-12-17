@@ -215,6 +215,7 @@ add("view-hidden", line(eye, 0.6) + line(circle(8, 8, 2), 0.6) + line("M2.6 2.6 
 add("document-revert", line("M3.1 10.2A5.6 5.6 0 1 0 3.6 4.6L2.4 6M2.3 2.9V6.1H5.5M8 4.9V8.1L10.3 9.5"))
 add("security-medium", shape(shield) + line("M6.5 6.3A1.6 1.6 0 1 1 8.8 7.7C8.2 8 8 8.3 8 8.9M8 11V11.05"))
 add("system-run", shape(box(2, 2.8, 12, 10.4, 1.8)) + solid("M6.6 5.6 10.4 8 6.6 10.4Z"))
+add("download", line("M8 2.3V9.7M5 6.9 8 9.9 11 6.9M2.6 10.4V12A1.6 1.6 0 0 0 4.2 13.6H11.8A1.6 1.6 0 0 0 13.4 12V10.4"))
 add("list-add", line("M8 2.8V13.2M2.8 8H13.2"))
 add("view-more-symbolic", "".join(fill(circle(x, 8, 1.1), 1) for x in (3.5, 8, 12.5)))
 add("edit-reset", icons["edit-undo"])
