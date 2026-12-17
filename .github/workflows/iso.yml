@@ -56,7 +56,7 @@ jobs:
 
       - name: Build ISO
         id: iso
-        uses: ublue-os/titanoboa@5c457c3d0518bd17e754be0fd98a60d29d26abb4  # main, 2026-05-19
+        uses: ublue-os/titanoboa@cb43b4bd9a015fa70dd12a92668fb8d928128416  # main, 2026-05-19
         with:
           image-ref: localhost/fennek-iso:latest
           iso-dest: ${{ github.workspace }}/output/${{ env.NAME }}.iso
