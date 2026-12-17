@@ -9,6 +9,7 @@ import QtQuick.Controls as QQC2
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.kirigami as Kirigami
 import org.kde.ki18n
+import ".."
 
 Item {
     id: root
@@ -34,10 +35,19 @@ Item {
     function iconFor(name) { return name.toLowerCase().replace(/\.exe$/, "") }
     function card(alpha) { return Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, alpha) }
 
-    // Long languages wrap instead of pushing the page past its edge (the style's own label cuts the text off)
-    component Choice: QQC2.RadioButton {
-        Layout.fillWidth: true
-        Component.onCompleted: contentItem.wrapMode = Text.Wrap
+    // A network choice as a card: "Home or work: other devices…" -> bold title, then the hint. Click anywhere on it.
+    component Choice: SettingCard {
+        id: ch
+        required property string label
+        required property string value
+        readonly property int cut: label.indexOf(": ")
+        title: cut > 0 ? label.slice(0, cut) : label
+        hint: cut > 0 ? label.charAt(cut + 2).toUpperCase() + label.slice(cut + 3) : ""
+        Layout.leftMargin: 0; Layout.rightMargin: 0
+        hoverEnabled: true
+        enabled: !root.busy
+        onOpened: if (root.profile !== value) { root.busy = true; run.connectSource(root.profileCmd + " " + value) }
+        QQC2.RadioButton { checked: root.profile === ch.value; onClicked: ch.opened(); Accessible.name: ch.title }
     }
 
     P5Support.DataSource {
@@ -143,24 +153,9 @@ Item {
                 Layout.rightMargin: Kirigami.Units.gridUnit * 2
                 spacing: Kirigami.Units.smallSpacing
                 Kirigami.Heading { text: tr.i18n("This network"); level: 2; type: Kirigami.Heading.Type.Primary }
-                Choice {
-                    text: tr.i18n("Home or work: other devices can find printers and pair your phone")
-                    checked: root.profile === "home"
-                    enabled: !root.busy
-                    onClicked: if (root.profile !== "home") { root.busy = true; run.connectSource(root.profileCmd + " home") }
-                }
-                Choice {
-                    text: tr.i18n("Home, sharing folders: other computers here can open folders you share")
-                    checked: root.profile === "sharing"
-                    enabled: !root.busy
-                    onClicked: if (root.profile !== "sharing") { root.busy = true; run.connectSource(root.profileCmd + " sharing") }
-                }
-                Choice {
-                    text: tr.i18n("Public (café, airport, hotel): nothing can connect to this PC")
-                    checked: root.profile === "public"
-                    enabled: !root.busy
-                    onClicked: if (root.profile !== "public") { root.busy = true; run.connectSource(root.profileCmd + " public") }
-                }
+                Choice { value: "home"; iconName: "go-home"; label: tr.i18n("Home or work: other devices can find printers and pair your phone") }
+                Choice { value: "sharing"; iconName: "document-share"; label: tr.i18n("Home, sharing folders: other computers here can open folders you share") }
+                Choice { value: "public"; iconName: "network-wireless-hotspot"; label: tr.i18n("Public (café, airport, hotel): nothing can connect to this PC") }
             }
 
             // Apps online, each can be opened up.
@@ -171,11 +166,12 @@ Item {
                 spacing: Kirigami.Units.smallSpacing
                 Kirigami.Heading { text: tr.i18n("Using the internet now"); level: 2; type: Kirigami.Heading.Type.Primary }
                 QQC2.Label { Layout.fillWidth: true; wrapMode: Text.Wrap; text: tr.i18n("Click an app to see where it lives, its processes and each connection."); opacity: 0.7; font: Kirigami.Theme.smallFont }
-                Kirigami.PlaceholderMessage {
-                    Layout.fillWidth: true
+                SettingCard {
+                    Layout.leftMargin: 0; Layout.rightMargin: 0
                     visible: root.online.length === 0
-                    icon.name: "fennek-online-symbolic"
-                    text: tr.i18n("No app is online right now")
+                    iconName: "fennek-online-symbolic"
+                    title: tr.i18n("No app is online right now")
+                    Item {}
                 }
                 Repeater {
                     model: root.online
@@ -251,12 +247,13 @@ Item {
                 Layout.rightMargin: Kirigami.Units.gridUnit * 2
                 spacing: Kirigami.Units.smallSpacing
                 Kirigami.Heading { text: tr.i18n("Apps without internet"); level: 2; type: Kirigami.Heading.Type.Primary }
-                Kirigami.PlaceholderMessage {
-                    Layout.fillWidth: true
+                SettingCard {
+                    Layout.leftMargin: 0; Layout.rightMargin: 0
                     visible: root.blocked.length === 0
-                    icon.name: "security-high"
-                    text: tr.i18n("No app is blocked")
-                    explanation: tr.i18n("Every app can use the internet. Block one above, or by name below.")
+                    iconName: "security-high"
+                    title: tr.i18n("No app is blocked")
+                    hint: tr.i18n("Every app can use the internet. Block one above, or by name below.")
+                    Item {}
                 }
                 Repeater {
                     model: root.blocked

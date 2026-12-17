@@ -28,7 +28,7 @@ QQC2.ItemDelegate {
     hoverEnabled: !plain
     focusPolicy: plain || isSwitch ? Qt.NoFocus : Qt.StrongFocus
     Accessible.name: title
-    onClicked: if (isSwitch) switched(!on); else if (!plain) opened()
+    onClicked: if (isSwitch) switched(!on); else opened()   // a card with own controls may still listen
     background: Rectangle {
         radius: 10
         color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, card.hovered ? 0.10 : 0.05)
