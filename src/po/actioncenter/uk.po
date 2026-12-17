@@ -60,3 +60,6 @@ msgstr[2] "%1 нових"
 
 msgid "Remove"
 msgstr "Прибрати"
+
+msgid "Mobile data"
+msgstr "Мобільні дані"
