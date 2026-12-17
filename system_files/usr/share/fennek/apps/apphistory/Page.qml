@@ -36,7 +36,7 @@ Item {
     }
     function duration(ms) {
         const s = Math.round(ms / 1000)
-        return s < 60 ? s + " s" : s < 3600 ? Math.round(s / 60) + " min" : (s / 3600).toFixed(1) + " h"
+        return s < 60 ? tr.i18n("%1 s", s) : s < 3600 ? tr.i18n("%1 min", Math.round(s / 60)) : tr.i18n("%1 h", (s / 3600).toLocaleString(Qt.locale(), "f", 1))
     }
 
     QQC2.Page {
@@ -101,7 +101,7 @@ Item {
                         }
                         QQC2.Label { text: root.duration(modelData.cpu_ms); Layout.preferredWidth: Kirigami.Units.gridUnit * 4; horizontalAlignment: Text.AlignRight }
                         QQC2.Label {
-                            text: Math.round(modelData.mem / 1048576) + " MB"
+                            text: Qt.locale().formattedDataSize(modelData.mem, modelData.mem >= 1073741824 ? 1 : 0, Locale.DataSizeTraditionalFormat)
                             opacity: 0.7
                             Layout.preferredWidth: Kirigami.Units.gridUnit * 4.5
                             horizontalAlignment: Text.AlignRight

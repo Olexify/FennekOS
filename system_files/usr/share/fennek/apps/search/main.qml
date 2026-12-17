@@ -28,10 +28,7 @@ QQC2.ApplicationWindow {
 
     function q(s) { return "'" + String(s).replace(/'/g, "'\\''") + "'" }
     function size(b) {
-        if (b >= 1073741824) return (b / 1073741824).toFixed(1) + " GB"
-        if (b >= 1048576) return (b / 1048576).toFixed(1) + " MB"
-        if (b >= 1024) return Math.round(b / 1024) + " KB"
-        return b + " bytes"
+        return Qt.locale().formattedDataSize(b, b >= 1048576 ? 1 : 0, Locale.DataSizeTraditionalFormat)
     }
     function when(t) { return t ? Qt.formatDateTime(new Date(t * 1000), "dd.MM.yyyy HH:mm") : "" }
     function shown() {

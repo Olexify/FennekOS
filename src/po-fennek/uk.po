@@ -2175,3 +2175,18 @@ msgstr "Закріпити панель завдань"
 
 msgid "Taskbar settings"
 msgstr "Параметри панелі завдань"
+
+msgid "%1/s"
+msgstr "%1/с"
+
+msgid "%1 d"
+msgstr "%1 д"
+
+msgid "%1 h"
+msgstr "%1 год"
+
+msgid "%1 min"
+msgstr "%1 хв"
+
+msgid "%1 s"
+msgstr "%1 с"

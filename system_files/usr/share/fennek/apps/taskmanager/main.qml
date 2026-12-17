@@ -62,14 +62,14 @@ QQC2.ApplicationWindow {
 
     function q(s) { return "'" + String(s).replace(/'/g, "'\\''") + "'" }
     function size(b) {
-        if (b >= 1073741824) return (b / 1073741824).toFixed(1) + " GB"
-        if (b >= 1048576) return (b / 1048576).toFixed(b >= 104857600 ? 0 : 1) + " MB"
-        return Math.round(b / 1024) + " KB"
+        if (!(b >= 1024)) return size(1024).replace("1", "0")   // "0 KB" in your language, also before the first reading
+        return Qt.locale().formattedDataSize(b, b >= 1073741824 || b >= 1048576 && b < 104857600 ? 1 : 0, Locale.DataSizeTraditionalFormat)
     }
-    function rate(b) { return b < 1024 ? Math.round(b) + " B/s" : size(b) + "/s" }
+    function rate(b) { return tr.i18n("%1/s", size(b)) }
+    function percent(v) { return v.toLocaleString(Qt.locale(), "f", 1) + "%" }
     function upTime(s) {
         const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60)
-        return (d ? d + " d " : "") + h + " h " + m + " min"
+        return (d ? tr.i18n("%1 d", d) + " " : "") + tr.i18n("%1 h", h) + " " + tr.i18n("%1 min", m)
     }
     function push(list, v) { const l = list.concat([v]); return l.length > 60 ? l.slice(l.length - 60) : l }
     function matches(text) { return root.filter === "" || String(text).toLowerCase().indexOf(root.filter.toLowerCase()) >= 0 }
@@ -407,7 +407,7 @@ QQC2.ApplicationWindow {
                                             }
                                         }
                                         QQC2.Label {
-                                            text: row.modelData.cpu.toFixed(1) + "%"
+                                            text: root.percent(row.modelData.cpu)
                                             Layout.preferredWidth: Kirigami.Units.gridUnit * 5
                                             horizontalAlignment: Text.AlignRight
                                             color: row.modelData.cpu >= 25 ? Kirigami.Theme.neutralTextColor : Kirigami.Theme.textColor
@@ -418,7 +418,7 @@ QQC2.ApplicationWindow {
                                             horizontalAlignment: Text.AlignRight
                                         }
                                         QQC2.Label {
-                                            text: row.modelData.disk ? root.rate(row.modelData.disk) : "0 MB/s"
+                                            text: row.modelData.disk ? root.rate(row.modelData.disk) : root.rate(0)
                                             opacity: row.modelData.disk ? 1 : 0.5
                                             Layout.preferredWidth: Kirigami.Units.gridUnit * 5
                                             horizontalAlignment: Text.AlignRight
@@ -603,7 +603,7 @@ QQC2.ApplicationWindow {
                             Kirigami.Icon { source: "user-identity"; Layout.preferredWidth: Kirigami.Units.iconSizes.medium; Layout.preferredHeight: Kirigami.Units.iconSizes.medium }
                             QQC2.Label { textFormat: Text.PlainText; text: modelData.name + (modelData.you ? " (" + tr.i18n("you") + ")" : ""); Layout.fillWidth: true; elide: Text.ElideRight }
                             QQC2.Label { text: modelData.procs; Layout.preferredWidth: Kirigami.Units.gridUnit * 5; horizontalAlignment: Text.AlignRight }
-                            QQC2.Label { text: modelData.cpu.toFixed(1) + "%"; Layout.preferredWidth: Kirigami.Units.gridUnit * 5; horizontalAlignment: Text.AlignRight }
+                            QQC2.Label { text: root.percent(modelData.cpu); Layout.preferredWidth: Kirigami.Units.gridUnit * 5; horizontalAlignment: Text.AlignRight }
                             QQC2.Label { text: root.size(modelData.mem); Layout.preferredWidth: Kirigami.Units.gridUnit * 8; horizontalAlignment: Text.AlignRight }
                         }
                     }
@@ -655,7 +655,7 @@ QQC2.ApplicationWindow {
                         QQC2.Label { text: modelData.pid; Layout.preferredWidth: Kirigami.Units.gridUnit * 4 }
                         QQC2.Label { text: tr.i18n(modelData.status); Layout.preferredWidth: Kirigami.Units.gridUnit * 5 }
                         QQC2.Label { textFormat: Text.PlainText; text: modelData.user; elide: Text.ElideRight; Layout.preferredWidth: Kirigami.Units.gridUnit * 6 }
-                        QQC2.Label { text: modelData.cpu.toFixed(1) + "%"; Layout.preferredWidth: Kirigami.Units.gridUnit * 6 }
+                        QQC2.Label { text: root.percent(modelData.cpu); Layout.preferredWidth: Kirigami.Units.gridUnit * 6 }
                         QQC2.Label { text: root.size(modelData.mem); Layout.preferredWidth: Kirigami.Units.gridUnit * 8 }
                         QQC2.Label { textFormat: Text.PlainText; text: modelData.cmd; elide: Text.ElideRight; opacity: 0.6; Layout.fillWidth: true }
                     }

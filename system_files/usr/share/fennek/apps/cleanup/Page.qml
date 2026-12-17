@@ -20,9 +20,7 @@ Item {
     property string busy: ""        // the key being cleaned
 
     function size(b) {
-        if (b >= 1073741824) return (b / 1073741824).toFixed(1) + " GB"
-        if (b >= 1048576) return Math.round(b / 1048576) + " MB"
-        if (b >= 1024) return Math.round(b / 1024) + " KB"
+        if (b >= 1024) return Qt.locale().formattedDataSize(b, b >= 1073741824 ? 1 : 0, Locale.DataSizeTraditionalFormat)
         return b > 0 ? tr.i18n("%1 bytes", b) : tr.i18n("Nothing")
     }
     readonly property real total: items.filter(i => i.action === "clean").reduce((a, i) => a + i.bytes, 0)

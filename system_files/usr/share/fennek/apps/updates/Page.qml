@@ -46,7 +46,7 @@ Item {
     property var prog: ({ stage: "checking", done: 0, total: 0, size: 0 })
     property bool autoRun: false    // an automatic update is running (started by the system, not this window)
     readonly property int step: root.staged ? 3 : ({ checking: 0, idle: 0, downloading: 1, installing: 2, ready: 3 })[prog.stage] ?? 0
-    function size(mb) { return mb >= 1000 ? (mb / 1000).toFixed(1) + " GB" : Math.round(mb) + " MB" }
+    function size(mb) { return Qt.locale().formattedDataSize(mb * 1000000, mb >= 1000 ? 1 : 0, Locale.DataSizeSIFormat) }
     Timer {
         interval: 1000
         repeat: true

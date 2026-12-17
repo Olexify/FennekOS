@@ -2165,3 +2165,18 @@ msgstr "Taskleiste fixieren"
 
 msgid "Taskbar settings"
 msgstr "Taskleisteneinstellungen"
+
+msgid "%1/s"
+msgstr "%1/s"
+
+msgid "%1 d"
+msgstr "%1 T."
+
+msgid "%1 h"
+msgstr "%1 Std."
+
+msgid "%1 min"
+msgstr "%1 Min."
+
+msgid "%1 s"
+msgstr "%1 Sek."

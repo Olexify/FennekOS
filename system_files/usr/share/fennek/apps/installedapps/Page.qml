@@ -22,10 +22,7 @@ Item {
     property var pending: null
 
     function size(b) {
-        if (b >= 1000000000) return (b / 1000000000).toFixed(1) + " GB"
-        if (b >= 1000000) return Math.round(b / 1000000) + " MB"
-        if (b > 0) return Math.max(1, Math.round(b / 1000)) + " KB"
-        return ""
+        return b > 0 ? Qt.locale().formattedDataSize(Math.max(b, 1000), b >= 1000000000 ? 1 : 0, Locale.DataSizeSIFormat) : ""
     }
     readonly property var shown: {
         const q = search.trim().toLowerCase()
