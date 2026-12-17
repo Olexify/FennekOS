@@ -3,7 +3,8 @@
 card with its own frame and shadow (branding/make-notification-frame.py), laid out by DelegatePopup.qml next to
 this file, with even buttons and closer to the corner of the screen. The volume and brightness pop-up gets the same
 card (OsdItem.qml). The taskbar's ^ arrow opens a small grid of icons, as big as its icons need. Removable devices:
-every drive on its own card (DriveCard.qml), and "Remove All" with more than one.
+every drive on its own card (DriveCard.qml), and "Remove All" with more than one. Media player: a rounded cover, a
+round violet Play button, and Shuffle and Repeat smaller than the rest.
 
 If a new Plasma version changed a piece looked for, the build stops here with the piece named.
 
@@ -207,4 +208,60 @@ edit(drives + "qml/FullRepresentation.qml",
                     leftPadding: Kirigami.Units.smallSpacing * 3
                     topPadding: Kirigami.Units.largeSpacing
                     bottomPadding: Kirigami.Units.smallSpacing
+"""))
+
+# Media player.
+media = "../mediacontroller/"
+edit(media + "AlbumArtStackView.qml",
+     ("import QtQuick.Controls\n", "import QtQuick.Controls\nimport Qt5Compat.GraphicalEffects\n"),
+     ("            Image { // Album Art\n", """            Image { // Album Art
+                id: cover
+                // Rounded corners; the cover keeps its shape, so the mask follows what is painted.
+                layer.enabled: !container.inCompactRepresentation && GraphicsInfo.api !== GraphicsInfo.Software
+                layer.effect: OpacityMask {
+                    maskSource: Item {
+                        width: cover.width
+                        height: cover.height
+                        Rectangle {
+                            anchors.centerIn: parent
+                            width: cover.paintedWidth
+                            height: cover.paintedHeight
+                            radius: 12
+                        }
+                    }
+                }
+"""))
+small = """                    icon.width: expandedRepresentation.controlSize
+                    icon.height: expandedRepresentation.controlSize
+                    checked: root."""
+edit(media + "ExpandedRepresentation.qml",
+     ("id: songTitle\n                    level: 1\n", "id: songTitle\n                    level: 2\n                    font.weight: Font.DemiBold\n"),
+     ("visible: root.artist\n                    level: 2\n", "visible: root.artist\n                    level: 4\n                    opacity: 0.9\n"),
+     ("                    level: 3\n                    opacity: 0.75\n", "                    level: 5\n                    opacity: 0.7\n"),
+     *((small + s, small.replace("controlSize", "controlSize * 0.75") + s) for s in ("shuffle ===", "loopStatus !==")),
+     ("""                    id: playPauseButton
+                    icon.width: expandedRepresentation.controlSize
+                    icon.height: expandedRepresentation.controlSize
+""", """                    id: playPauseButton
+                    implicitWidth: Kirigami.Units.gridUnit * 2.6
+                    implicitHeight: implicitWidth
+                    Layout.leftMargin: Kirigami.Units.smallSpacing
+                    Layout.rightMargin: Kirigami.Units.smallSpacing
+                    opacity: enabled ? 1 : 0.5
+                    background: Rectangle {
+                        radius: height / 2
+                        color: playPauseButton.down ? Qt.darker(Kirigami.Theme.highlightColor, 1.15) : playPauseButton.hovered ? Qt.lighter(Kirigami.Theme.highlightColor, 1.12) : Kirigami.Theme.highlightColor
+                        border.width: playPauseButton.visualFocus ? 2 : 0
+                        border.color: Kirigami.Theme.textColor
+                    }
+                    contentItem: Item {
+                        Kirigami.Icon {
+                            anchors.centerIn: parent
+                            width: Kirigami.Units.iconSizes.smallMedium
+                            height: width
+                            source: playPauseButton.icon.name
+                            isMask: true
+                            color: Kirigami.Theme.highlightedTextColor
+                        }
+                    }
 """))

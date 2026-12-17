@@ -106,6 +106,23 @@ shield = "M8 1.7 13.2 3.6V7.6C13.2 10.9 11.1 13.2 8 14.4 4.9 13.2 2.8 10.9 2.8 7
 add("security-high", shape(shield) + line("M5.7 8 7.4 9.7 10.5 6.4", ink="PositiveText"))
 add("security-low", shape(shield) + line("M8 5V8.6M8 10.9V10.95", ink="NeutralText"))
 
+# Media buttons: solid shapes with round corners, Shuffle and Repeat as lines
+def solid(d):
+    return fill(d, 1) + line(d)
+
+
+add("media-playback-start media-playback-playing", solid("M5.2 3.6 12.2 8 5.2 12.4Z"))
+add("media-playback-pause media-playback-paused", solid(box(4.5, 3.8, 1.9, 8.4, 0.6)) + solid(box(9.6, 3.8, 1.9, 8.4, 0.6)))
+add("media-playback-stop media-playback-stopped", solid(box(4.2, 4.2, 7.6, 7.6, 1.2)))
+add("media-skip-forward", solid("M3.8 4.4 9.4 8 3.8 11.6Z") + line("M12.4 4V12"))
+add("media-skip-backward", solid("M12.2 4.4 6.6 8 12.2 11.6Z") + line("M3.6 4V12"))
+add("media-seek-forward", solid("M2.6 5 7 8 2.6 11Z") + solid("M8.8 5 13.2 8 8.8 11Z"))
+add("media-seek-backward", solid("M13.4 5 9 8 13.4 11Z") + solid("M7.2 5 2.8 8 7.2 11Z"))
+add("media-playlist-shuffle", line("M2 4.6H4.2C7.4 4.6 7.8 11.4 11 11.4H13.8M2 11.4H4.2C5.4 11.4 6.2 10.5 6.8 9.4M8.4 6.6C9 5.5 9.8 4.6 11 4.6H13.8M12 2.8 13.8 4.6 12 6.4M12 9.6 13.8 11.4 12 13.2"))
+repeat = line("M2.8 7.6V6.6A2 2 0 0 1 4.8 4.6H13.2M11.4 2.8 13.2 4.6 11.4 6.4M13.2 8.4V9.4A2 2 0 0 1 11.2 11.4H2.8M4.6 9.6 2.8 11.4 4.6 13.2")
+add("media-playlist-repeat", repeat)
+add("media-playlist-repeat-song", repeat + line("M7.3 7.2 8.3 6.6V9.5"))
+
 # Battery
 bolt = "M8.6 2.6 4.9 8.6H7.5L6.6 13.4 10.6 7.2H7.9Z"
 for level in range(0, 101, 10):

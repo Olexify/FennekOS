@@ -363,6 +363,8 @@ n=/usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.printmanager.so
 for i in audio-headphones-battery audio-headset-symbolic input-mouse-symbolic network-connect-symbolic; do [ -s "/usr/share/icons/Fennek/scalable/actions/$i.svg" ] || fail "device icon $i"; done
 n=/usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.devicenotifier.so
 { rpm -Vf "$n" || true; } | grep -q "^..5.* $n$" && grep -aq DriveCard "$n" || fail "USB drives panel: the cards"
+n=/usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.mediacontroller.so
+{ rpm -Vf "$n" || true; } | grep -q "^..5.* $n$" && [ -s /usr/share/icons/Fennek/scalable/actions/media-playback-start.svg ] || fail "media player: the cover and the Play button"
 for l in fennek-dark fennek-light; do zcat "/usr/share/plasma/desktoptheme/$l/widgets/scrollbar.svgz" | grep -q no-separator || fail "panels' scroll bar without a line ($l)"; done
 s=$(ls /usr/lib64/libKF6Solid.so.*.* | head -1)
 { rpm -Vf "$s" || true; } | grep -q "^..5.* $s$" || fail "Files' sidebar: the system layer isn't a drive (patched Solid)"
