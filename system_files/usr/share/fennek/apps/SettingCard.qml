@@ -41,8 +41,8 @@ QQC2.ItemDelegate {
         ColumnLayout {
             Layout.fillWidth: true
             spacing: 0
-            QQC2.Label { text: card.title; font.weight: Font.DemiBold; Layout.fillWidth: true; wrapMode: Text.Wrap }
-            QQC2.Label { visible: text !== ""; text: card.hint; opacity: 0.7; Layout.fillWidth: true; wrapMode: Text.Wrap }
+            QQC2.Label { text: card.title; textFormat: Text.PlainText; font.weight: Font.DemiBold; Layout.fillWidth: true; wrapMode: Text.Wrap }
+            QQC2.Label { visible: text !== ""; text: card.hint; textFormat: Text.PlainText; opacity: 0.7; Layout.fillWidth: true; wrapMode: Text.Wrap }
         }
         RowLayout { id: own; visible: card.plain; spacing: Kirigami.Units.smallSpacing }
         QQC2.Switch {

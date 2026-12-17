@@ -6,6 +6,7 @@ import QtQuick.Controls as QQC2
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.kirigami as Kirigami
 import org.kde.ki18n
+import ".."
 
 Item {
     id: root
@@ -81,17 +82,14 @@ Item {
         anchors.fill: parent
         spacing: Kirigami.Units.largeSpacing
 
-        ColumnLayout {
-            Layout.margins: Kirigami.Units.gridUnit * 2
-            Layout.topMargin: Kirigami.Units.gridUnit
-            Layout.bottomMargin: 0
-            spacing: Kirigami.Units.smallSpacing
-            Kirigami.Heading {
-                text: !root.loaded ? tr.i18n("Looking…") : tr.i18np("%1 app", "%1 apps", root.apps.length)
-                level: 1; type: Kirigami.Heading.Type.Primary
-            }
-            QQC2.Label { text: tr.i18n("Apps you added. What Fennek OS itself needs doesn't show here and can't be removed by accident."); opacity: 0.7; wrapMode: Text.Wrap; Layout.fillWidth: true }
-            QQC2.Label { visible: root.error !== ""; text: root.error; color: Kirigami.Theme.negativeTextColor; wrapMode: Text.Wrap; Layout.fillWidth: true }
+        StatusCard {
+            iconName: "view-list-icons"
+            title: !root.loaded ? tr.i18n("Looking…") : tr.i18np("%1 app", "%1 apps", root.apps.length)
+            hint: tr.i18n("Apps you added. What Fennek OS itself needs doesn't show here and can't be removed by accident.")
+        }
+        QQC2.Label {
+            visible: root.error !== ""; text: root.error; color: Kirigami.Theme.negativeTextColor; wrapMode: Text.Wrap
+            Layout.fillWidth: true; Layout.leftMargin: Kirigami.Units.gridUnit * 2; Layout.rightMargin: Kirigami.Units.gridUnit * 2
         }
 
         RowLayout {
@@ -122,48 +120,25 @@ Item {
                 spacing: Kirigami.Units.smallSpacing
                 Repeater {
                     model: root.shown
-                    delegate: QQC2.Pane {
+                    delegate: SettingCard {
                         id: row
                         required property var modelData
-                        Layout.fillWidth: true
-                        Layout.leftMargin: Kirigami.Units.gridUnit * 2
-                        Layout.rightMargin: Kirigami.Units.gridUnit * 2
-                        padding: Kirigami.Units.largeSpacing
-                        background: Rectangle { radius: 10; color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.05) }
-                      contentItem: RowLayout {
-                        spacing: Kirigami.Units.largeSpacing
-                        Kirigami.Icon {
-                            source: row.modelData.icon
-                            fallback: "application-x-executable"
-                            Layout.preferredWidth: Kirigami.Units.iconSizes.medium
-                            Layout.preferredHeight: Kirigami.Units.iconSizes.medium
-                        }
-                        ColumnLayout {
-                            spacing: 0
-                            Layout.fillWidth: true
-                            QQC2.Label { textFormat: Text.PlainText; text: row.modelData.name; font.weight: Font.DemiBold; elide: Text.ElideRight; Layout.fillWidth: true }
-                            QQC2.Label {
-                                text: row.modelData.kind === "classic" ? tr.i18n("Classic program, in its sandbox") : row.modelData.kind === "trusted" ? tr.i18n("Classic program, trusted") : row.modelData.kind === "extra" ? tr.i18n("Added by Fennek OS on request") : tr.i18n("From the Store")
-                                opacity: 0.6
-                                elide: Text.ElideRight
-                                Layout.fillWidth: true
-                            }
-                        }
+                        iconName: modelData.icon
+                        title: modelData.name
+                        hint: modelData.kind === "classic" ? tr.i18n("Classic program, in its sandbox") : modelData.kind === "trusted" ? tr.i18n("Classic program, trusted") : modelData.kind === "extra" ? tr.i18n("Added by Fennek OS on request") : tr.i18n("From the Store")
                         QQC2.Label { text: root.size(row.modelData.size + (row.modelData.data || 0)); opacity: 0.85 }
                         QQC2.Button {
                             text: root.busy === row.modelData.id ? tr.i18n("Removing…") : tr.i18n("Remove")
                             enabled: root.busy === ""
                             onClicked: { deleteData.checked = false; root.pending = row.modelData; confirm.open() }
                         }
-                      }
                     }
                 }
-                Kirigami.PlaceholderMessage {
+                SettingCard {
                     visible: root.loaded && root.shown.length === 0
-                    Layout.fillWidth: true
-                    Layout.margins: Kirigami.Units.gridUnit * 2
-                    icon.name: "fennek-set-defaultapps"
-                    text: root.search === "" ? tr.i18n("No apps added yet") : tr.i18n("No app by that name")
+                    iconName: root.search === "" ? "fennek-set-defaultapps" : "edit-find"
+                    title: root.search === "" ? tr.i18n("No apps added yet") : tr.i18n("No app by that name")
+                    Item {}
                 }
             }
         }
