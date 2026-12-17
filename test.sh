@@ -357,6 +357,7 @@ v=/usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.volume.so
 { rpm -Vf "$v" || true; } | grep -q "^..5.* $v$" && python3 -c 'import sys; sys.exit("fennekSoundCard".encode("utf-16-le") not in open(sys.argv[1], "rb").read())' "$v" || fail "sound panel: the cards"
 n=/usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.bluetooth.so
 { rpm -Vf "$n" || true; } | grep -q "^..5.* $n$" && grep -aq PanelTile "$n" || fail "Bluetooth panel: the tiles"
+grep -q PanelTile /usr/share/plasma/plasmoids/org.kde.kdeconnect/contents/ui/DeviceDelegate.qml || fail "Phone panel: the tiles"
 n=/usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.printmanager.so
 { rpm -Vf "$n" || true; } | grep -q "^..5.* $n$" || fail "Printers panel: the cards"
 for i in audio-headphones-battery audio-headset-symbolic input-mouse-symbolic network-connect-symbolic; do [ -s "/usr/share/icons/Fennek/scalable/actions/$i.svg" ] || fail "device icon $i"; done

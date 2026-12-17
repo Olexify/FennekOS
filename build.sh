@@ -693,6 +693,7 @@ assert k["Name"] == "KDE Connect", "the phone item's name moved"
 k.update({n: "Phone" for n in k if n == "Name" or n.startswith("Name[en")} | {"Name[uk]": "Телефон", "Name[de]": "Telefon"})
 p.write_text(json.dumps(d, ensure_ascii=False, indent=4))
 EOF
+python3 "$files/../src/phone-fennek/patch.py" /usr/share/plasma/plasmoids/org.kde.kdeconnect   # its panel: cards and tiles
 # Toolbar layouts. KDE apps compile their menu/toolbar layout (KXMLGUI .rc) into the program; take that copy,
 # change only a toolbar and install it with a higher version (KXMLGUI loads the newest), so the menus always
 # stay the ones the installed app ships.
