@@ -20,9 +20,34 @@ PlasmaComponents3.TextField {
 			return i18n("Type here to search")
 		}
 	}
+	// Fennek OS: a soft rounded box in the menu's own colours with a magnifier; the accent edge only once you type
+	// (the box always has the keyboard, so it would be lit all the time).
+	color: config.menuTextColor
+	placeholderTextColor: Qt.alpha(config.menuTextColor, 0.6)
+	leftPadding: 46
+	rightPadding: 20
+	background: Item {
+		Rectangle {
+			id: box
+			anchors { fill: parent; leftMargin: 4; rightMargin: 8; topMargin: 5; bottomMargin: 7 }
+			radius: 10
+			color: Qt.alpha(config.menuTextColor, searchField.hovered ? 0.10 : 0.07)
+			border.width: searchField.text ? 1.5 : 1
+			border.color: searchField.text ? Kirigami.Theme.highlightColor : Qt.alpha(config.menuTextColor, 0.14)
+			Kirigami.Icon {
+				anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
+				width: 18
+				height: 18
+				source: "edit-find-symbolic"
+				isMask: true
+				color: config.menuTextColor
+				opacity: 0.7
+			}
+		}
+	}
 	property int topMargin: 0
 	property int bottomMargin: 0
-	property int defaultFontSize: 16 * Screen.devicePixelRatio // Not the same as pointSize=16
+	property int defaultFontSize: 15 * Screen.devicePixelRatio // Not the same as pointSize=16
 	property int styleMaxFontSize: height - topMargin - bottomMargin
 	font.pixelSize: Math.min(defaultFontSize, styleMaxFontSize)
 

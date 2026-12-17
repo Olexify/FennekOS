@@ -88,7 +88,7 @@ Repeater {
 				var s = model.url.toString()
 				if (endsWith(s, '.desktop')) {
 					if (endsWith(s, '/org.kde.dolphin.desktop')) {
-						return 'folder-open-symbolic'
+						return 'folder-symbolic'   // Fennek OS: an outline like its neighbours, not Breeze's filled one
 					} else if (endsWith(s, '/systemsettings.desktop') || endsWith(s, '/fennek-settings.desktop')) {
 						return 'fennek-gear-symbolic'   // Fennek OS: a plain gear, not the app's colour icon
 					}

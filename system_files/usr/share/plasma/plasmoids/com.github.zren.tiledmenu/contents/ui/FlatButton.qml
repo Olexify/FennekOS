@@ -33,7 +33,9 @@ QQC2.ToolButton {
 
 	// Fennek OS: draw icon and label ourselves in the panel theme's text colour (the desktop button style
 	// tinted symbolic icons, e.g. Power, with the light app scheme's dark text: invisible on the dark menu).
+	property real contentOpacity: 1
 	contentItem: RowLayout {
+		opacity: flatButton.contentOpacity
 		spacing: Kirigami.Units.largeSpacing
 		Kirigami.Icon {
 			source: flatButton.icon.name || flatButton.icon.source
