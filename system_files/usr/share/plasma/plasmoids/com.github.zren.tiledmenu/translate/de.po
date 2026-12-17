@@ -590,3 +590,6 @@ msgstr "Herunterfahren oder abmelden"
 
 msgid "Desktop"
 msgstr "Desktop"
+
+msgid "Clear"
+msgstr "Leeren"

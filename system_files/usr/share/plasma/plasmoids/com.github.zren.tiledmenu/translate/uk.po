@@ -394,3 +394,6 @@ msgstr "Робочий стіл"
 msgctxt "default group label"
 msgid "Group"
 msgstr "Група"
+
+msgid "Clear"
+msgstr "Очистити"

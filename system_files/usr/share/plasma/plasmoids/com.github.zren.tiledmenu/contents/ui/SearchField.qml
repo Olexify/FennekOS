@@ -20,29 +20,60 @@ PlasmaComponents3.TextField {
 			return i18n("Type here to search")
 		}
 	}
-	// Fennek OS: a soft rounded box in the menu's own colours with a magnifier; the accent edge only once you type
-	// (the box always has the keyboard, so it would be lit all the time).
+	// Fennek OS: a soft pill in the menu's own colours. Nothing lights up while it waits (the box always has the keyboard);
+	// once you type, the magnifier takes the accent colour and a small cross to clear appears.
 	color: config.menuTextColor
-	placeholderTextColor: Qt.alpha(config.menuTextColor, 0.6)
-	leftPadding: 46
-	rightPadding: 20
+	placeholderTextColor: Qt.alpha(config.menuTextColor, 0.55)
+	leftPadding: 44
+	rightPadding: 44
 	background: Item {
 		Rectangle {
 			id: box
 			anchors { fill: parent; leftMargin: 4; rightMargin: 8; topMargin: 5; bottomMargin: 7 }
-			radius: 10
-			color: Qt.alpha(config.menuTextColor, searchField.hovered ? 0.10 : 0.07)
-			border.width: searchField.text ? 1.5 : 1
-			border.color: searchField.text ? Kirigami.Theme.highlightColor : Qt.alpha(config.menuTextColor, 0.14)
+			radius: height / 2
+			// White on the light menu, a lighter patch on the dark one.
+			color: config.menuTextColor.hslLightness < 0.5 ? Qt.rgba(1, 1, 1, searchField.text || searchField.hovered ? 0.85 : 0.6)
+				: Qt.alpha(config.menuTextColor, searchField.text || searchField.hovered ? 0.10 : 0.06)
+			border.width: 1
+			border.color: searchField.text ? Qt.alpha(Kirigami.Theme.linkColor, 0.45) : Qt.alpha(config.menuTextColor, 0.10)
+			Behavior on color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
+			Behavior on border.color { ColorAnimation { duration: Kirigami.Units.shortDuration } }
 			Kirigami.Icon {
-				anchors { left: parent.left; leftMargin: 12; verticalCenter: parent.verticalCenter }
-				width: 18
-				height: 18
+				anchors { left: parent.left; leftMargin: 13; verticalCenter: parent.verticalCenter }
+				width: 16
+				height: 16
 				source: "edit-find-symbolic"
 				isMask: true
-				color: config.menuTextColor
-				opacity: 0.7
+				color: searchField.text ? Kirigami.Theme.linkColor : config.menuTextColor
+				opacity: searchField.text ? 1 : 0.6
 			}
+		}
+	}
+	Rectangle {
+		visible: searchField.text !== ""
+		anchors { right: parent.right; rightMargin: 13; verticalCenter: parent.verticalCenter; verticalCenterOffset: -1 }
+		width: 26
+		height: 26
+		radius: 13
+		color: Qt.alpha(config.menuTextColor, clear.containsMouse ? 0.12 : 0)
+		Kirigami.Icon {
+			anchors.centerIn: parent
+			width: 16
+			height: 16
+			source: "edit-clear-locationbar-rtl"
+			isMask: true
+			color: config.menuTextColor
+			opacity: clear.containsMouse ? 1 : 0.6
+		}
+		MouseArea {
+			id: clear
+			anchors.fill: parent
+			hoverEnabled: true
+			cursorShape: Qt.ArrowCursor
+			Accessible.role: Accessible.Button
+			Accessible.name: i18n("Clear")
+			Accessible.onPressAction: clicked(null)
+			onClicked: { searchField.clear(); searchField.forceActiveFocus() }
 		}
 	}
 	property int topMargin: 0

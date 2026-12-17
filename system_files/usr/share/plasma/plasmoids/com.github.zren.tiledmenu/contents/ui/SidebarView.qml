@@ -11,6 +11,7 @@ import "Utils.js" as Utils
 Item {
 	id: sidebarView
 	anchors.left: parent.left
+	anchors.leftMargin: -4   // Fennek OS: over the menu's edge, so the icons stand exactly above the Start button's
 	anchors.top: parent.top
 	anchors.bottom: parent.bottom
 	z: 1

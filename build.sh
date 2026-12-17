@@ -278,7 +278,7 @@ j["KPlugin"] = {k: v for k, v in j["KPlugin"].items() if not k.startswith(("Name
 m.write_text(json.dumps(j, indent=2, ensure_ascii=False))
 EOF
 if [ -f "$lt/colors" ]; then   # its own colours (else it follows the Fennek Light scheme, violet already)
-    sed -i "s/61,174,233/109,69,184/g; s/29,153,243/109,69,184/g" "$lt/colors"
+    sed -i "s/61,174,233/109,69,184/g; s/29,153,243/109,69,184/g; s/41,128,185/109,69,184/g" "$lt/colors"
     for g in Button Complementary Header View Window Tooltip Selection; do
         kwriteconfig6 --file "$lt/colors" --group "Colors:$g" --key DecorationFocus 109,69,184
         kwriteconfig6 --file "$lt/colors" --group "Colors:$g" --key DecorationHover 109,69,184
