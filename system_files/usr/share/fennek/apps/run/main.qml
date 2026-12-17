@@ -149,7 +149,10 @@ QQC2.ApplicationWindow {
             QQC2.TextField {
                 id: field
                 Layout.fillWidth: true
-                font.pixelSize: Kirigami.Theme.defaultFont.pixelSize * 1.25
+                implicitHeight: Kirigami.Units.gridUnit * 2.4
+                leftPadding: 12
+                rightPadding: 12
+                font.pixelSize: Kirigami.Theme.defaultFont.pixelSize * 1.15
                 placeholderText: "calc, notepad, ~/Documents, kitsumi.org…"
                 focus: true
                 onAccepted: root.go()

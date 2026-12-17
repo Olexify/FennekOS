@@ -151,6 +151,7 @@ QQC2.ApplicationWindow {
                     Kirigami.SearchField {
                         id: search
                         Layout.fillWidth: true
+                        implicitHeight: Kirigami.Units.gridUnit * 2.1   // as tall as the rows under it
                         Layout.bottomMargin: Kirigami.Units.largeSpacing
                         placeholderText: tr.i18n("Find a setting")
                         onTextChanged: root.query = text

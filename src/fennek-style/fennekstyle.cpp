@@ -464,11 +464,22 @@ private:
         p->save();
         p->setRenderHint(QPainter::Antialiasing);
         const QRectF box = QRectF(opt->rect).adjusted(0.5, 0.5, -0.5, -0.5);
-        const QColor edge = changed(opt->styleObject) ? changedColor : focus ? opt->palette.color(QPalette::Highlight)
-                                                                             : mix(base, ink, !on ? 0.10 : hover ? 0.36 : 0.22);
-        p->setPen(QPen(edge, focus ? 2 : 1));
-        p->setBrush(base);
-        p->drawRoundedRect(focus ? box.adjusted(0.5, 0.5, -0.5, -0.5) : box, 6, 6);
+        // Dark: a soft raised grey instead of a black hole. Light: white. Typing: an accent edge with a faint glow inside it.
+        const bool dark = isDark(opt->palette);
+        const QColor accent = mix(opt->palette.color(QPalette::Highlight), dark ? Qt::white : Qt::black, dark ? 0.18 : 0);
+        const QColor edge = changed(opt->styleObject) ? changedColor : focus ? accent : mix(base, ink, !on ? 0.10 : hover ? 0.36 : dark ? 0.24 : 0.18);
+        p->setPen(Qt::NoPen);
+        p->setBrush(dark ? mix(base, ink, !on ? 0.05 : hover && !focus ? 0.15 : 0.12) : base);
+        p->drawRoundedRect(box, 8, 8);
+        p->setBrush(Qt::NoBrush);
+        if (focus) {
+            QColor glow = accent;
+            glow.setAlphaF(0.20);
+            p->setPen(QPen(glow, 3));
+            p->drawRoundedRect(box.adjusted(1.5, 1.5, -1.5, -1.5), 6.5, 6.5);
+        }
+        p->setPen(QPen(edge, focus ? 1.5 : 1));
+        p->drawRoundedRect(box, 8, 8);
         p->restore();
         return true;
     }
