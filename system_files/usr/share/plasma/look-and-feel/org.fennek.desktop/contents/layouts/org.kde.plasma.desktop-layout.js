@@ -44,7 +44,6 @@ tray.currentConfigGroup = ["General"]
 var shown = ["org.kde.plasma.networkmanagement", "org.kde.plasma.volume", "org.kde.plasma.battery"]
 var hidden = ["org.kde.plasma.notifications", "org.kde.plasma.clipboard", "org.kde.plasma.devicenotifier", "org.kde.kdeconnect",
               "org.kde.plasma.bluetooth", "org.kde.plasma.printmanager",
-              "org.kde.plasma.mediacontroller",
               "org.kde.plasma.cameraindicator", "org.kde.plasma.manage-inputmethod",
               "org.kde.plasma.keyboardindicator"]
 tray.writeConfig("shownItems", shown)
@@ -52,7 +51,8 @@ tray.writeConfig("hiddenItems", hidden)
 // Exactly these tray items exist: the stock language indicator never loads (Fennek's sits next to the clock),
 // nor Brightness & Color (brightness, Night light and Dark mode are in the action center). A new tray has just enabled
 // every stock item and marked it known, so this takes the others out and they stay out at the next sign-in.
-tray.writeConfig("extraItems", shown.concat(hidden))
+// The media player is on neither list: it shows next to the sound icon while something plays, and hides again after.
+tray.writeConfig("extraItems", shown.concat(hidden, ["org.kde.plasma.mediacontroller"]))
 // Input language (ENG, УКР) next to the clock, like the classic taskbar; hidden with only one language.
 panel.addWidget("org.fennek.keyboard")
 // Clock: time with the date underneath; click for the calendar panel.

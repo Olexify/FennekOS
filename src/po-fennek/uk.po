@@ -2268,3 +2268,6 @@ msgstr "Копія на накопичувачі залишиться."
 
 msgid "%1 used the processor most"
 msgstr "%1 найбільше використовує процесор"
+
+msgid "Move to Recycle Bin"
+msgstr "Перемістити до кошика"

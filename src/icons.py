@@ -8,7 +8,7 @@ import sys
 
 HEAD = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><defs>'
         '<style type="text/css" id="current-color-scheme">.ColorScheme-Text{color:#232629;}'
-        '.ColorScheme-NegativeText{color:#da4453;}.ColorScheme-NeutralText{color:#f67400;}.ColorScheme-PositiveText{color:#27ae60;}</style></defs>')
+        '.ColorScheme-NegativeText{color:#da4453;}.ColorScheme-NeutralText{color:#f67400;}.ColorScheme-PositiveText{color:#27ae60;}.ColorScheme-Highlight{color:#3daee9;}</style></defs>')
 
 
 def line(d, opacity=1, ink="Text"):
@@ -93,10 +93,11 @@ add("network-wired-activated-limited", shape(top) + shape(left) + line("M8 5.6V7
 add("network-wired-activated-locked", tree + LOCK)
 add("network-wired-disconnected network-wired-unavailable", line(top, 0.5) + line(left, 0.5) + line("M8 5.6V7.9M4.1 10.2V8.7A.8 .8 0 0 1 4.9 7.9H10.6", 0.5) + CROSS)
 add("network-flightmode-on network-flightmode-off", shape("M8 1.7C8.8 1.7 9.2 2.6 9.2 3.6V6.2L14.2 9.2V10.7L9.2 9.3V12L10.9 13.2V14.2L8 13.4 5.1 14.2V13.2L6.8 12V9.3L1.8 10.7V9.2L6.8 6.2V3.6C6.8 2.6 7.2 1.7 8 1.7Z"))
-rune = "M4.6 5.1 11.2 10.9 8 13.8V2.2L11.2 5.1 4.6 10.9"
+rune = "M5 5.4 10.9 10.6 8 13.3V2.7L10.9 5.4 5 10.6"   # slim, even arms, round joints
+arcs = "M3.1 6.2A2.6 2.6 0 0 0 3.1 9.8M12.9 6.2A2.6 2.6 0 0 1 12.9 9.8"   # signal on both sides: a device is connected
 add("network-bluetooth network-wireless-bluetooth network-bluetooth-symbolic preferences-system-bluetooth-symbolic", line(rune))
-add("network-bluetooth-activated preferences-system-bluetooth-activated-symbolic", line(rune) + fill(circle(2.6, 8, 0.9), 1) + fill(circle(13.2, 8, 0.9), 1))
-add("network-bluetooth-inactive-symbolic preferences-system-bluetooth-inactive-symbolic", line(rune, 0.5))
+add("network-bluetooth-activated preferences-system-bluetooth-activated-symbolic", line(rune) + line(arcs, 0.75, "Highlight"))
+add("network-bluetooth-inactive-symbolic preferences-system-bluetooth-inactive-symbolic", line(rune, 0.45) + line("M3 3 13 13"))
 
 globe = circle(8, 8, 6)
 lines = "M2 8H14M8 2C10.2 4 10.7 6 10.7 8S10.2 12 8 14C5.8 12 5.3 10 5.3 8S5.8 4 8 2"

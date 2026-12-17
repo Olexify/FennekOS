@@ -368,5 +368,6 @@ patch("../dolphinmainwindow.cpp", 'terminalService ? terminalService->icon() : Q
 patch("../dolphinmainwindow.cpp", 'QStringLiteral("filelight")', 'QLatin1String("fennek-diskusage")')
 patch("../views/dolphinviewactionhandler.cpp", "    auto trashAction = KStandardAction::moveToTrash(this, &DolphinViewActionHandler::slotTrashActivated, m_actionCollection);\n",
       "    auto trashAction = KStandardAction::moveToTrash(this, &DolphinViewActionHandler::slotTrashActivated, m_actionCollection);\n"
-      "    trashAction->setIcon(QIcon::fromTheme(QStringLiteral(\"edit-delete\")));\n")
+      "    trashAction->setIcon(QIcon::fromTheme(QStringLiteral(\"edit-delete\")));\n"
+      "    trashAction->setText(i18nd(\"fennek\", \"Move to Recycle Bin\")); /* Fennek OS: the classic name */\n")
 print("dolphin: Fennek changes applied")
