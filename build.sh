@@ -987,6 +987,8 @@ from_source dolphin "$files/../src/dolphin-fennek/patch.py" "$(ls /usr/lib64/lib
 from_source ark "$files/../src/ark-fennek/patch.py" "$(ls /usr/lib64/libkerfuffle.so.*.* 2>/dev/null | head -1):kerfuffle" /usr/lib64/qt6/plugins/kerfuffle/kerfuffle_libzip.so:kerfuffle_libzip /usr/lib64/qt6/plugins/kf6/kfileitemaction/compressfileitemaction.so:compressfileitemaction
 # Taskbar, src/taskmanager-fennek/patch.py: "App permissions" in a taskbar button's right-click menu.
 from_source plasma-desktop "$files/../src/taskmanager-fennek/patch.py" /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.taskmanager.so:org.kde.plasma.taskmanager
+# Notification pop-ups, src/notifications-fennek/patch.py: a rounded card with its own frame, even buttons.
+from_source plasma-workspace "$files/../src/notifications-fennek/patch.py" /usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.notifications.so:org.kde.plasma.notifications
 # Opening an .exe: always through fennek-run-exe, whichever way it's opened and wherever it lies (src/kio-fennek).
 from_source kf6-kio "$files/../src/kio-fennek/patch.py" "$(ls /usr/lib64/libKF6KIOGui.so.*.* 2>/dev/null | head -1):KF6KIOGui"
 # Files' sidebar, src/solid-fennek/patch.py: the system's read-only layer isn't a drive (it had no name and was "full").

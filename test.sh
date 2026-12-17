@@ -673,6 +673,8 @@ echo "services:       $(systemctl list-unit-files --type=service --state=enabled
 echo "user services:  $(systemctl --global list-unit-files --type=service --state=enabled --no-legend 2>/dev/null | awk '{print $1}' | tr '\n' ' ')"
 echo "start menu apps: $(grep -L -E '^(NoDisplay|Hidden)=true' /usr/share/applications/*.desktop | xargs -n1 basename | tr '\n' ' ')"
 echo "firefox: $(rpm -q firefox 2>/dev/null || echo 'not installed (rpm)')"
+python3 -c 'import sys; sys.exit("fennek/notification".encode("utf-16-le") not in open("/usr/lib64/qt6/plugins/plasma/applets/org.kde.plasma.notifications.so", "rb").read())' && grep -q 'id="shadow-hint-bottom-margin"' /usr/share/plasma/desktoptheme/default/fennek/notification.svg || fail "notification pop-ups: Fennek's card and its frame"
+XDG_RUNTIME_DIR=$(mktemp -d) QT_QPA_PLATFORM=offscreen QT_FORCE_STDERR_LOGGING=1 timeout 12 dbus-run-session plasmawindowed org.kde.plasma.notifications 2>&1 | grep "error when loading applet" && fail "notification pop-ups load"
 echo "notification popup files: $(ls /usr/share/plasma/plasmoids/org.kde.plasma.notifications/contents/ui 2>&1 | tr '\n' ' ' | cut -c1-400)"
 echo "printing/scanning: $(rpm -q cups print-manager sane-backends ipp-usb avahi cups-filters 2>&1 | tr '\n' ' ')"
 # For the action center's Clipboard tab: what the clipboard module offers.

@@ -173,7 +173,7 @@ PlasmoidItem {
             Layout.leftMargin: Kirigami.Units.smallSpacing   // in line with the tiles below
             Layout.rightMargin: Kirigami.Units.smallSpacing
             clip: true
-            spacing: Kirigami.Units.smallSpacing
+            spacing: Kirigami.Units.smallSpacing * 2
             model: root.expanded ? history : null
             delegate: Rectangle {
                 id: noteCard
@@ -182,8 +182,8 @@ PlasmoidItem {
                 // An app that doesn't close its own notification would otherwise keep buttons that no longer do anything.
                 readonly property int closeAfter: model.resident ? NotificationManager.Notifications.None : NotificationManager.Notifications.Close
                 width: ListView.view.width
-                height: card.implicitHeight + Kirigami.Units.largeSpacing * 2
-                radius: 8
+                height: card.implicitHeight + Kirigami.Units.smallSpacing * 6
+                radius: 12
                 color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, noteMouse.containsMouse ? 0.12 : 0.06)
                 MouseArea {   // a click opens what it's about
                     id: noteMouse
@@ -199,78 +199,100 @@ PlasmoidItem {
                         root.expanded = false
                     }
                 }
-                RowLayout {
+                // Laid out like the pop-up (src/notifications-fennek): icon, small app name, title, text, picture, buttons.
+                ColumnLayout {
                     id: card
-                    anchors { fill: parent; margins: Kirigami.Units.largeSpacing }
-                    spacing: Kirigami.Units.largeSpacing
-                    Kirigami.Icon {
-                        source: model.applicationIconName || model.iconName || "fennek-set-notifications"
-                        Layout.preferredWidth: Kirigami.Units.iconSizes.medium
-                        Layout.preferredHeight: Layout.preferredWidth
-                        Layout.alignment: Qt.AlignTop
-                    }
-                    ColumnLayout {
-                        spacing: 2
-                        Layout.fillWidth: true
-                        RowLayout {
-                            opacity: 0.7
-                            PC3.Label { text: model.applicationName || ""; font: Kirigami.Theme.smallFont; Layout.fillWidth: true; elide: Text.ElideRight }
-                            PC3.Label {   // when it came: the time today, the date before that
-                                readonly property var when: model.updated || model.created
-                                font: Kirigami.Theme.smallFont
-                                text: !when ? "" : when.toDateString() === new Date().toDateString() ? when.toLocaleTimeString(Qt.locale(), Locale.ShortFormat)
-                                                                                                    : when.toLocaleDateString(Qt.locale(), Locale.ShortFormat)
+                    anchors { fill: parent; margins: Kirigami.Units.smallSpacing * 3 }
+                    spacing: Kirigami.Units.smallSpacing * 3
+                    RowLayout {
+                        spacing: Kirigami.Units.smallSpacing * 3
+                        Kirigami.Icon {
+                            // a square picture is a person or an album: it takes the icon's place
+                            source: carried.nativeWidth > 0 && !carried.wide ? model.image : /^battery/.test(model.iconName) ? "fennek-battery-low" : model.applicationIconName || model.iconName || "fennek-set-notifications"
+                            Layout.preferredWidth: 36
+                            Layout.preferredHeight: 36
+                            Layout.alignment: Qt.AlignTop
+                            Layout.topMargin: 2
+                        }
+                        ColumnLayout {
+                            spacing: 2
+                            Layout.fillWidth: true
+                            RowLayout {
+                                Layout.preferredHeight: Kirigami.Units.gridUnit   // the cross is taller: it reaches into the card's edge
+                                Layout.rightMargin: -Kirigami.Units.smallSpacing * 2
+                                PC3.Label { text: model.applicationName || ""; font: Kirigami.Theme.smallFont; opacity: 0.7; Layout.fillWidth: true; elide: Text.ElideRight }
+                                PC3.Label {   // when it came: the time today, the date before that
+                                    readonly property var when: model.updated || model.created
+                                    font: Kirigami.Theme.smallFont
+                                    opacity: 0.7
+                                    text: !when ? "" : when.toDateString() === new Date().toDateString() ? when.toLocaleTimeString(Qt.locale(), Locale.ShortFormat)
+                                                                                                        : when.toLocaleDateString(Qt.locale(), Locale.ShortFormat)
+                                }
+                                PC3.ToolButton {
+                                    icon.color: Kirigami.Theme.textColor   // symbolic icons follow the panel's text colour
+                                    icon.name: "dialog-close"
+                                    icon.width: 16
+                                    icon.height: 16
+                                    opacity: hovered || visualFocus ? 1 : 0.6
+                                    Accessible.name: i18n("Remove")
+                                    onClicked: history.close(history.index(index, 0))
+                                }
                             }
+                            PC3.Label { text: model.summary || ""; font.weight: Font.DemiBold; Layout.fillWidth: true; wrapMode: Text.Wrap }
+                            PC3.Label { text: model.body || ""; visible: text !== ""; opacity: 0.85; Layout.fillWidth: true; wrapMode: Text.Wrap
+                                        maximumLineCount: 3; elide: Text.ElideRight; textFormat: Text.StyledText }
                         }
-                        PC3.Label { text: model.summary || ""; font.weight: Font.DemiBold; Layout.fillWidth: true; wrapMode: Text.Wrap }
-                        PC3.Label { text: model.body || ""; visible: text !== ""; Layout.fillWidth: true; wrapMode: Text.Wrap
-                                    maximumLineCount: 3; elide: Text.ElideRight; textFormat: Text.StyledText }
-                        // A saved screenshot (or any picture the notification points to): its preview, like the classic snip toast.
-                        Image {
-                            readonly property string pic: (model.urls || []).map(String).filter(u => /\.(png|jpe?g|webp)$/i.test(u))[0] || ""
-                            visible: pic !== ""
-                            source: pic
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: visible ? Kirigami.Units.gridUnit * 7 : 0
-                            fillMode: Image.PreserveAspectFit
-                            horizontalAlignment: Image.AlignLeft
-                            asynchronous: true
-                            sourceSize.height: Kirigami.Units.gridUnit * 14
-                        }
-                        // A snip only on the clipboard has no file: the picture the notification itself carries.
-                        KQuickAddons.QImageItem {
-                            visible: nativeWidth > 0
-                            image: noteCard.model.image
-                            fillMode: KQuickAddons.QImageItem.PreserveAspectFit
-                            Layout.fillWidth: true
-                            Layout.maximumWidth: nativeHeight > 0 ? Layout.preferredHeight * nativeWidth / nativeHeight : 0   // starts where the text does
-                            Layout.preferredHeight: visible ? Kirigami.Units.gridUnit * 7 : 0
-                        }
-                        Flow {   // its buttons (Save, Annotate, ...) stay usable after the pop-up has gone
-                            Layout.fillWidth: true
-                            Layout.topMargin: Kirigami.Units.smallSpacing
-                            visible: (noteCard.model.actionNames || []).length > 0
-                            spacing: Kirigami.Units.smallSpacing
-                            Repeater {
-                                model: noteCard.model.actionNames || []
-                                PC3.Button {
-                                    required property int index
-                                    required property string modelData
-                                    text: noteCard.model.actionLabels[index]
-                                    onClicked: {
-                                        history.invokeAction(history.index(noteCard.index, 0), modelData, noteCard.closeAfter)
-                                        root.expanded = false
-                                    }
+                    }
+                    // A saved screenshot (or any picture the notification points to): its preview, like the classic snip toast.
+                    Image {
+                        readonly property string pic: (model.urls || []).map(String).filter(u => /\.(png|jpe?g|webp)$/i.test(u))[0] || ""
+                        visible: pic !== ""
+                        source: pic
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: visible ? Kirigami.Units.gridUnit * 8 : 0
+                        fillMode: Image.PreserveAspectFit
+                        asynchronous: true
+                        sourceSize.height: Kirigami.Units.gridUnit * 16
+                    }
+                    // A snip only on the clipboard has no file: the picture the notification itself carries.
+                    KQuickAddons.QImageItem {
+                        id: carried
+                        readonly property bool wide: nativeWidth > nativeHeight * 1.2
+                        visible: wide
+                        image: noteCard.model.image
+                        fillMode: KQuickAddons.QImageItem.PreserveAspectFit
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: wide ? Math.min(Kirigami.Units.gridUnit * 11, width * nativeHeight / nativeWidth) : 0
+                    }
+                    RowLayout {   // its buttons (Save, Annotate, ...) stay usable after the pop-up has gone
+                        visible: actions.count > 0
+                        spacing: Kirigami.Units.smallSpacing * 2
+                        uniformCellSizes: actions.count < 4
+                        Repeater {
+                            id: actions
+                            model: noteCard.model.actionNames || []
+                            PC3.ToolButton {
+                                required property int index
+                                required property string modelData
+                                text: noteCard.model.actionLabels[index]
+                                Layout.fillWidth: true
+                                leftPadding: Kirigami.Units.smallSpacing * 3
+                                rightPadding: leftPadding
+                                topPadding: 0
+                                bottomPadding: 0
+                                background: Rectangle {
+                                    implicitHeight: 34
+                                    radius: 8
+                                    color: Qt.alpha(Kirigami.Theme.textColor, parent.down ? 0.22 : parent.hovered ? 0.16 : 0.09)
+                                    border.width: parent.visualFocus ? 2 : 0
+                                    border.color: Kirigami.Theme.focusColor
+                                }
+                                onClicked: {
+                                    history.invokeAction(history.index(noteCard.index, 0), modelData, noteCard.closeAfter)
+                                    root.expanded = false
                                 }
                             }
                         }
-                    }
-                    PC3.ToolButton {
-                        icon.color: Kirigami.Theme.textColor   // symbolic icons follow the panel's text colour
-                        icon.name: "dialog-close"
-                        Layout.alignment: Qt.AlignTop
-                        Accessible.name: i18n("Remove")
-                        onClicked: history.close(history.index(index, 0))
                     }
                 }
             }
